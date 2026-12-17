@@ -885,6 +885,183 @@
   .cr-v.mono{ font-family:var(--mono); letter-spacing:-.02em }
   .cr-v a{ border-bottom:1px solid rgba(255,255,255,.32) }
 
+  /* ───────── 간편 상담 문의 폼 ───────── */
+  .contact-in{ padding-bottom:28px }
+  @media (min-width:920px){ .contact-in{ padding-bottom:38px } }
+
+  #consult{ scroll-margin-top:calc(var(--header-h) + 24px) }
+  .consult{ padding-bottom:6px }
+
+  .consult-card{
+    position:relative; border-radius:22px; padding:24px 20px 26px;
+    background:var(--paper); color:var(--ink);
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 44px 80px -44px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  @media (min-width:720px){ .consult-card{ padding:32px 34px 30px } }
+
+  .consult-head{ margin-bottom:18px }
+  .ci-kicker{
+    display:flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:10.5px; font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--blue);
+  }
+  .ci-kicker::before{ content:""; flex:none; width:20px; height:1px; background:currentColor; opacity:.6 }
+  .consult-card .consult-head h3{
+    margin-top:8px; font-size:clamp(19px,3.4vw,24px); line-height:1.35;
+    font-weight:850; letter-spacing:-.025em; color:var(--ink);
+  }
+  .consult-card .consult-head p{
+    margin-top:7px; max-width:none; font-size:13px; line-height:1.7; color:var(--muted);
+  }
+
+  .consult-card .ci-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:4px }
+  @media (min-width:680px){ .consult-card .ci-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px } }
+  .ci-span{ grid-column:1 / -1 }
+  .ci-field{ display:flex; flex-direction:column; gap:6px; min-width:0 }
+  .ci-label{ display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:750; color:var(--ink-2) }
+  .ci-tag{
+    font-style:normal; font-size:10px; font-weight:800; letter-spacing:.02em;
+    padding:2px 6px; border-radius:999px; line-height:1.5;
+  }
+  .ci-tag.req{ color:#c8392d; background:rgba(216,72,60,.1) }
+  .ci-tag.opt{ color:var(--muted); background:var(--paper-2) }
+  @media (prefers-color-scheme: dark){
+    .ci-tag.req{ color:#ff9d93; background:rgba(255,143,132,.13) }
+    .ci-tag.opt{ color:var(--on-dark-3); background:rgba(255,255,255,.08) }
+  }
+
+  .consult-card .ci-input,
+  .consult-card textarea{
+    width:100%; font-family:inherit; font-size:15px; font-weight:600; color:var(--ink);
+    background:var(--paper-soft); border:1.5px solid var(--line); border-radius:12px;
+    padding:12px 14px; line-height:1.5; -webkit-appearance:none; appearance:none;
+    transition:border-color .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease);
+  }
+  .consult-card textarea{ resize:vertical; min-height:88px; font-weight:500; line-height:1.66 }
+  .consult-card .ci-input::placeholder,
+  .consult-card textarea::placeholder{ color:var(--muted); font-weight:500 }
+  .consult-card .ci-input:focus,
+  .consult-card textarea:focus{
+    outline:none; border-color:var(--blue); background:var(--paper);
+    box-shadow:0 0 0 3px rgba(47,107,240,.18);
+  }
+  .ci-field.has-error .ci-input,
+  .ci-field.has-error textarea{ border-color:#e0554a; background:rgba(224,85,74,.055) }
+  .ci-err{ font-size:11.5px; font-weight:650; line-height:1.5; color:#c8392d }
+  @media (prefers-color-scheme: dark){ .ci-err{ color:#ff9d93 } }
+  .ci-err:empty{ display:none }
+
+  .ci-cond{ display:flex; flex-direction:column; gap:8px }
+  @media (min-width:620px){
+    .ci-cond{ flex-direction:row; align-items:stretch }
+    .ci-cond .ci-input{ flex:1 1 auto; min-width:0 }
+  }
+  .ci-load{
+    flex:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-height:48px; padding:0 14px; border-radius:12px; cursor:pointer;
+    border:1.5px solid var(--blue-line); background:var(--blue-soft);
+    color:var(--blue-deep); font-size:12.5px; font-weight:800; letter-spacing:-.01em;
+    transition:border-color .18s var(--ease), background .18s var(--ease), transform .1s var(--ease);
+  }
+  .ci-load:hover{ border-color:var(--blue) }
+  .ci-load:active{ transform:scale(.985) }
+  .ci-load svg{ flex:none }
+  .ci-hint{ font-size:11.5px; font-weight:650; line-height:1.5; color:var(--blue) }
+  .ci-hint::before{ content:"✓ "; font-weight:900 }
+
+  .ci-consent{ display:flex; flex-direction:column; gap:6px; margin-top:2px; min-width:0 }
+  .ci-chk{ display:flex; align-items:flex-start; gap:10px; cursor:pointer }
+  .ci-chk input[type="checkbox"]{
+    flex:none; width:19px; height:19px; margin:2px 0 0; accent-color:var(--blue); cursor:pointer;
+  }
+  .ci-chk-txt{ font-size:12.5px; line-height:1.65; font-weight:650; color:var(--ink-2) }
+  .ci-chk-txt b{ color:var(--blue-deep); font-weight:850 }
+  .ci-privacy{ margin-left:29px }
+  .ci-privacy summary{
+    display:inline-flex; align-items:center; gap:4px; cursor:pointer; list-style:none;
+    font-size:11.5px; font-weight:700; color:var(--muted);
+  }
+  .ci-privacy summary::-webkit-details-marker{ display:none }
+  .ci-privacy summary::after{ content:"+"; font-weight:800; font-size:12px; line-height:1 }
+  .ci-privacy[open] summary::after{ content:"–" }
+  .ci-privacy ul{ margin-top:7px; display:grid; gap:4px }
+  .ci-privacy li{ position:relative; padding-left:9px; font-size:11.5px; line-height:1.65; color:var(--muted) }
+  .ci-privacy li::before{ content:"·"; position:absolute; left:0; top:0 }
+
+  .ci-submit{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; max-width:420px; margin:18px auto 0;
+    min-height:54px; padding:0 24px; border-radius:14px; border:0; cursor:pointer;
+    background:linear-gradient(180deg,#4a86ff,#2f6bf0 60%,#2559d6); color:#fff;
+    font-family:inherit; font-size:15.5px; font-weight:850; letter-spacing:-.01em;
+    box-shadow:0 18px 34px -22px rgba(47,107,240,.95), inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .1s var(--ease), filter .18s var(--ease), opacity .18s var(--ease);
+  }
+  .ci-submit:hover{ filter:brightness(1.06) }
+  .ci-submit:active{ transform:scale(.99) }
+  .ci-submit[disabled]{ opacity:.62; cursor:progress; filter:none }
+  .ci-submit .ci-sp{
+    display:none; flex:none; width:15px; height:15px; border-radius:50%;
+    border:2px solid rgba(255,255,255,.42); border-top-color:#fff;
+    animation:ciSpin .8s linear infinite;
+  }
+  .ci-submit.is-loading .ci-sp{ display:block }
+  @keyframes ciSpin{ to{ transform:rotate(360deg) } }
+
+  .consult-card .ci-status{
+    margin-top:12px; max-width:none; text-align:center;
+    font-size:12px; line-height:1.65; font-weight:650; color:var(--muted);
+  }
+  .consult-card .ci-status.is-error{ color:#c8392d }
+  @media (prefers-color-scheme: dark){ .consult-card .ci-status.is-error{ color:#ff9d93 } }
+  .consult-card .ci-status:empty{ display:none }
+
+  .ci-fallback{
+    margin-top:14px; padding:14px 16px; border-radius:14px;
+    border:1.5px dashed rgba(224,85,74,.42); background:rgba(224,85,74,.06);
+  }
+  .consult-card .ci-fallback p{
+    margin-top:0; max-width:none; font-size:12.5px; line-height:1.7; color:var(--ink-2);
+  }
+  .consult-card .ci-fallback p b{ color:var(--ink); font-weight:800 }
+  .ci-fallback .fb-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+  .ci-fallback .fb-btns a{
+    display:inline-flex; align-items:center; gap:6px; min-height:42px; padding:0 14px; border-radius:10px;
+    font-size:12.5px; font-weight:800; color:var(--ink);
+    border:1.5px solid var(--line-strong); background:var(--paper-soft);
+  }
+  .ci-fallback .fb-btns a.fb-kakao{ background:#fee500; border-color:#e6cf00; color:#191600 }
+  .ci-fallback .fb-btns a.fb-tel{ background:var(--paper) }
+  .ci-fallback .fb-btns a svg{ flex:none }
+  .ci-honey{ position:absolute !important; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none }
+
+  .consult-done{ display:flex; flex-direction:column; align-items:center; text-align:center; padding:44px 24px 40px }
+  .consult-done .done-ico{
+    display:grid; place-items:center; width:58px; height:58px; border-radius:50%;
+    background:var(--blue-soft); color:var(--blue); box-shadow:0 0 0 7px rgba(47,107,240,.07);
+  }
+  .consult-done h3{
+    margin-top:16px; font-size:clamp(19px,3.2vw,22px); line-height:1.4;
+    font-weight:850; letter-spacing:-.025em; color:var(--ink);
+  }
+  .consult-card.consult-done p{
+    margin-top:8px; max-width:30em; font-size:13.5px; line-height:1.78; color:var(--muted);
+  }
+  .consult-done .done-btns{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:22px; width:100%; max-width:420px }
+  @media (min-width:480px){
+    .consult-done .done-btns .btn{ width:auto; flex:1 1 0; min-width:170px; }
+  }
+
+  /* 견적 카드에서 상담 폼으로 */
+  .q-to-consult{
+    display:inline-flex; align-items:center; gap:5px; margin-top:10px;
+    font-size:12.5px; font-weight:800; color:var(--blue);
+    border-bottom:1px solid var(--blue-line); padding-bottom:1px;
+  }
+  .q-to-consult:hover{ border-color:var(--blue) }
+  .q-to-consult svg{ flex:none }
+
   /* ───────── 푸터 ───────── */
   .footer{
     background:var(--navy-950); color:var(--on-dark-3);
@@ -1481,6 +1658,10 @@
                 <div class="spec-row"><span class="spec-k">총 납입 예상</span><span class="spec-v mono" id="specTotal">약 3,864만원</span></div>
               </div>
               <p class="quote-note">실제 견적은 <b>트림·옵션·신용등급·당월 프로모션·지역</b>에 따라 달라집니다. 위 금액은 참고용 예상 범위입니다.</p>
+              <p><a class="q-to-consult" href="#consult" data-quote-to-form>
+                <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v11H4z"/><path d="M4 7l8 6 8-6"/></svg>
+                이 조건으로 상담 문의 남기기
+              </a></p>
               <p class="consult-flow">
                 <span class="cf-no" aria-hidden="true">1</span> 선택 조건 복사
                 <span class="cf-arrow" aria-hidden="true">→</span>
@@ -1664,6 +1845,7 @@
           <h2 id="contact-title">차종과 조건만 알려주시면<br><span class="hl">비교 견적</span>을 준비합니다</h2>
           <p>
             카카오톡 오픈채팅에 문의를 남기시거나 전화로 연락 주세요.
+            아래 <b style="color:#fff; font-weight:800;">간편 상담 문의</b>에 연락처와 조건을 남겨주셔도 확인 후 연락드립니다.
             관심 차종, 계약 기간, 초기비용, 개인·사업자 여부를 함께 알려주시면 더 빠르게 답변드릴 수 있습니다.
           </p>
           <div class="contact-btns">
@@ -1715,6 +1897,104 @@
               <span class="cr-k">상담 가능 내용</span>
               <span class="cr-v" style="font-size:13.5px; font-weight:700;">신차 장기렌트 · 리스 견적 / 사업자 비용처리</span>
             </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 간편 상담 문의 폼 ── -->
+      <div class="consult" id="consult">
+        <form class="consult-card" id="consultForm" action="https://formsubmit.co/pds9310@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="[DSP커뮤니케이션] 새 상담 문의가 도착했습니다">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://dsp-comm-pds.github.io/#consult">
+          <input class="ci-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="consult-head">
+            <p class="ci-kicker">Simple Inquiry</p>
+            <h3>간편 상담 문의</h3>
+            <p>전화가 어려우실 때 아래에 남겨주세요. 확인 후 빠르게 연락드리겠습니다.</p>
+          </div>
+
+          <div class="ci-grid">
+            <div class="ci-field">
+              <label class="ci-label" for="ciName">성함 <i class="ci-tag req">필수</i></label>
+              <input class="ci-input" id="ciName" name="성함" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동" required aria-required="true">
+              <span class="ci-err" data-err-for="ciName" aria-live="polite"></span>
+            </div>
+
+            <div class="ci-field">
+              <label class="ci-label" for="ciPhone">연락처 <i class="ci-tag req">필수</i></label>
+              <input class="ci-input" id="ciPhone" name="연락처" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-0000-0000" required aria-required="true">
+              <span class="ci-err" data-err-for="ciPhone" aria-live="polite"></span>
+            </div>
+
+            <div class="ci-field ci-span">
+              <label class="ci-label" for="ciCondition">관심 차종 / 조건 <i class="ci-tag opt">선택</i></label>
+              <div class="ci-cond">
+                <input class="ci-input" id="ciCondition" name="관심 차종·조건" type="text" maxlength="120" autocomplete="off" placeholder="예: 그랜저 하이브리드 / 48개월 / 무보증 (간편 견적에서 불러올 수 있어요)">
+                <button class="ci-load" type="button" id="ciLoadQuote">
+                  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 0 1 13.6-4.6L20 8"/><path d="M20 4v4h-4"/><path d="M20 14a8 8 0 0 1-13.6 4.6L4 16"/><path d="M4 20v-4h4"/></svg>
+                  현재 견적 조건 불러오기
+                </button>
+              </div>
+              <span class="ci-hint" id="ciCondHint" hidden></span>
+            </div>
+
+            <div class="ci-field ci-span">
+              <label class="ci-label" for="ciMemo">문의 내용 / 메모 <i class="ci-tag opt">선택</i></label>
+              <textarea id="ciMemo" name="문의 내용" rows="3" maxlength="1000" placeholder="궁금한 점이나 원하시는 조건을 자유롭게 적어주세요."></textarea>
+              <span class="ci-err" data-err-for="ciMemo" aria-live="polite"></span>
+            </div>
+
+            <div class="ci-consent ci-span">
+              <label class="ci-chk" for="ciAgree">
+                <input id="ciAgree" name="개인정보 동의" type="checkbox" required aria-required="true">
+                <span class="ci-chk-txt"><b>[필수]</b> 상담 연락 목적의 개인정보 수집·이용에 동의합니다.</span>
+              </label>
+              <details class="ci-privacy">
+                <summary>수집 항목과 이용 목적 보기</summary>
+                <ul>
+                  <li>수집 항목: 성함, 연락처, 관심 차종·조건, 문의 내용</li>
+                  <li>이용 목적: 상담 응대 및 견적 안내</li>
+                  <li>보유 기간: 상담 완료 후 1년 이내 파기</li>
+                  <li>동의를 거부하실 수 있으며, 이 경우 온라인 접수만 제한됩니다. 카카오톡·전화 상담은 동의 없이도 이용하실 수 있습니다.</li>
+                </ul>
+              </details>
+              <span class="ci-err" data-err-for="ciAgree" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <button class="ci-submit" type="submit" id="ciSubmit">
+            <span class="ci-sp" aria-hidden="true"></span>
+            <span class="ci-submit-txt">상담 문의 남기기</span>
+          </button>
+
+          <p class="ci-status" id="ciStatus" role="status" aria-live="polite"></p>
+
+          <div class="ci-fallback" id="ciFallback" hidden>
+            <p><b>온라인 접수가 완료되지 않았습니다.</b> 잠시 후 다시 시도하시거나, 아래 카카오톡·전화로 연락 주시면 바로 도와드리겠습니다.</p>
+            <div class="fb-btns">
+              <a class="fb-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/></svg>
+                카카오톡 오픈채팅
+              </a>
+              <a class="fb-tel" href="tel:01094919310">
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 4h3.4l1.6 4-2 1.5a12.3 12.3 0 0 0 5.9 5.9l1.5-2 4 1.6v3.4c0 1-.8 1.8-1.8 1.7C11 20.7 3.3 13 3.5 5.8 3.5 4.8 4.3 4 5.2 4Z"/></svg>
+                전화 010-9491-9310
+              </a>
+            </div>
+          </div>
+        </form>
+
+        <div class="consult-card consult-done" id="ciDone" hidden>
+          <span class="done-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-11"/></svg>
+          </span>
+          <h3>상담 문의가 접수되었습니다.</h3>
+          <p>확인 후 빠르게 연락드리겠습니다.<br>급하신 경우 아래 카카오톡이나 전화로 바로 문의하실 수 있습니다.</p>
+          <div class="done-btns">
+            <a class="btn btn-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a>
+            <a class="btn btn-tel" href="tel:01094919310">전화 010-9491-9310</a>
           </div>
         </div>
       </div>
@@ -2346,6 +2626,17 @@ var DSP = (function () {
   applyToForm();
   render();
 
+  // ── 상담 문의 폼 연동 — 지금 고른 견적 조건을 한 줄로 읽어갈 수 있게 최소한만 노출 ──
+  window.DSPQuote = {
+    summary: function () {
+      var m = DSP.compute(state);
+      return DSP.PRODUCT_LABEL[state.productType] + ' ' + m.car.name + ' · ' +
+        m.term + '개월 · ' + DSP.UPFRONT_LABEL[state.upfront] + ' · ' +
+        DSP.MILEAGE_LABEL[state.mileage] + ' · ' + DSP.CUSTOMER_LABEL[state.customerType] +
+        ' (참고 월 ' + m.low + '만~' + m.high + '만원)';
+    }
+  };
+
   // ── 현재 섹션 내비 표시 (지원되는 브라우저에서만) ──
   try {
     if ('IntersectionObserver' in window && typeof document.querySelectorAll === 'function') {
@@ -2373,6 +2664,307 @@ var DSP = (function () {
       }
     }
   } catch (e) {}
+})();
+</script>
+
+<!-- ═══════════ 간편 상담 문의 폼 동작 ═══════════ -->
+<script>
+(function () {
+  'use strict';
+
+  var form = document.getElementById('consultForm');
+  if (!form) return;
+
+  var ENDPOINT = 'https://formsubmit.co/ajax/pds9310@gmail.com';
+  var SUBJECT = '[DSP커뮤니케이션] 새 상담 문의가 도착했습니다';
+
+  var nameEl = document.getElementById('ciName');
+  var phoneEl = document.getElementById('ciPhone');
+  var condEl = document.getElementById('ciCondition');
+  var memoEl = document.getElementById('ciMemo');
+  var agreeEl = document.getElementById('ciAgree');
+  var statusEl = document.getElementById('ciStatus');
+  var fallbackEl = document.getElementById('ciFallback');
+  var loadBtn = document.getElementById('ciLoadQuote');
+  var condHint = document.getElementById('ciCondHint');
+  var submitBtn = document.getElementById('ciSubmit');
+  var submitTxt = submitBtn ? submitBtn.querySelector('.ci-submit-txt') : null;
+  var doneEl = document.getElementById('ciDone');
+  var toastEl = document.getElementById('toast');
+  var fieldEls = [nameEl, phoneEl, condEl, memoEl, agreeEl];
+
+  var sending = false;
+  var toastTimer = null;
+
+  function digits(v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); }
+
+  function fmtPhone(v) {
+    var d = digits(v).slice(0, 11);
+    if (!d) return '';
+    if (d.indexOf('02') === 0) {
+      if (d.length <= 2) return d;
+      if (d.length <= 5) return '02-' + d.slice(2);
+      if (d.length <= 9) return '02-' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+      return '02-' + d.slice(2, 6) + '-' + d.slice(6, 10);
+    }
+    if (d.length < 4) return d;
+    if (d.length < 7) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length < 11) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+
+  function boxOf(el) {
+    if (!el || !el.closest) return null;
+    return el.closest('.ci-field, .ci-consent');
+  }
+
+  function errOf(el) {
+    return el ? form.querySelector('[data-err-for="' + el.id + '"]') : null;
+  }
+
+  function setError(el, msg) {
+    if (!el) return;
+    var box = boxOf(el);
+    if (box) box.classList.add('has-error');
+    var err = errOf(el);
+    if (err) err.textContent = msg;
+    el.setAttribute('aria-invalid', 'true');
+  }
+
+  function clearError(el) {
+    if (!el) return;
+    var box = boxOf(el);
+    if (box) box.classList.remove('has-error');
+    var err = errOf(el);
+    if (err) err.textContent = '';
+    el.removeAttribute('aria-invalid');
+  }
+
+  function clearAll() {
+    for (var i = 0; i < fieldEls.length; i++) clearError(fieldEls[i]);
+    if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('is-error'); }
+    if (fallbackEl) fallbackEl.hidden = true;
+  }
+
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+
+  function validate() {
+    var ok = true;
+    var first = null;
+
+    var nm = nameEl ? nameEl.value.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') : '';
+    if (!nm) { setError(nameEl, '성함을 입력해 주세요.'); ok = false; first = first || nameEl; }
+
+    var ph = digits(phoneEl ? phoneEl.value : '');
+    if (!ph) { setError(phoneEl, '연락처를 입력해 주세요.'); ok = false; first = first || phoneEl; }
+    else if (ph.length < 9 || ph.length > 11) {
+      setError(phoneEl, '연락처를 정확히 입력해 주세요. 예: 010-0000-0000');
+      ok = false; first = first || phoneEl;
+    }
+
+    if (agreeEl && !agreeEl.checked) {
+      setError(agreeEl, '개인정보 수집·이용에 동의해 주세요.');
+      ok = false; first = first || agreeEl;
+    }
+
+    return { ok: ok, first: first };
+  }
+
+  function stamp() {
+    var now = new Date();
+    try {
+      return now.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', hour12: false }) + ' (KST)';
+    } catch (e) {
+      return now.toISOString();
+    }
+  }
+
+  function payload() {
+    return {
+      _subject: SUBJECT,
+      _template: 'table',
+      _captcha: 'false',
+      '성함': nameEl ? nameEl.value.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '') : '',
+      '연락처': phoneEl ? phoneEl.value.replace(/^\s+|\s+$/g, '') : '',
+      '관심 차종·조건': (condEl && condEl.value.replace(/^\s+|\s+$/g, '')) || '미입력',
+      '문의 내용': (memoEl && memoEl.value.replace(/^\s+|\s+$/g, '')) || '미입력',
+      '개인정보 수집·이용 동의': '동의함',
+      '접수 시각': stamp(),
+      '접수 페이지': location.href.split('#')[0]
+    };
+  }
+
+  function setSending(on) {
+    sending = !!on;
+    if (!submitBtn) return;
+    submitBtn.disabled = !!on;
+    submitBtn.classList.toggle('is-loading', !!on);
+    submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+    if (submitTxt) submitTxt.textContent = on ? '보내는 중…' : '상담 문의 남기기';
+  }
+
+  function showFailure(reason) {
+    if (statusEl) {
+      statusEl.textContent = '지금은 온라인 접수가 어렵습니다. 아래 방법으로도 연락하실 수 있습니다.';
+      statusEl.classList.add('is-error');
+    }
+    if (fallbackEl) fallbackEl.hidden = false;
+    if (window.console && console.warn) console.warn('[DSP 상담폼] 전송 실패:', reason);
+  }
+
+  function showDone() {
+    clearAll();
+    if (doneEl) {
+      form.hidden = true;
+      doneEl.hidden = false;
+      try { doneEl.setAttribute('tabindex', '-1'); doneEl.focus({ preventScroll: true }); } catch (e) {}
+      try { doneEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+    } else {
+      if (statusEl) statusEl.textContent = '상담 문의가 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.';
+    }
+  }
+
+  function handleSuccess(data) {
+    setSending(false);
+    // FormSubmit 첫 사용 시에는 전송 전에 수신 확인(활성화)이 필요해 "확인 필요" 응답이 올 수 있습니다.
+    var msg = String((data && data.message) || '');
+    if (data && (data.success === false || data.success === 'false') && /activat|confirm/i.test(msg)) {
+      showFailure('activation pending: ' + msg);
+      return;
+    }
+    showDone();
+  }
+
+  function handleResponse(text, statusCode, ok) {
+    var data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+    var isOk = !!ok && !!data && (data.success === true || data.success === 'true');
+    if (isOk) { handleSuccess(data); return; }
+    if (data && (data.success === false || data.success === 'false')) {
+      var m = String(data.message || '');
+      if (/activat|confirm/i.test(m)) { setSending(false); showFailure('activation pending: ' + m); return; }
+    }
+    setSending(false);
+    showFailure('HTTP ' + statusCode + ' / ' + String(text || '').slice(0, 160));
+  }
+
+  function send(body) {
+    if (typeof window.fetch === 'function') {
+      window.fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: body
+      }).then(function (res) {
+        return res.text().then(function (text) {
+          handleResponse(text, res.status, res.ok);
+        });
+      }).catch(function (err) {
+        setSending(false);
+        showFailure('network error: ' + (err && err.message ? err.message : err));
+      });
+      return;
+    }
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', ENDPOINT, true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      xhr.setRequestHeader('Accept', 'application/json');
+      xhr.onload = function () {
+        handleResponse(xhr.responseText, xhr.status, xhr.status >= 200 && xhr.status < 300);
+      };
+      xhr.onerror = function () { setSending(false); showFailure('network error'); };
+      xhr.send(body);
+    } catch (e) {
+      setSending(false);
+      showFailure('xhr error: ' + (e && e.message ? e.message : e));
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    clearAll();
+    var v = validate();
+    if (!v.ok) {
+      if (v.first && v.first.focus) v.first.focus();
+      return;
+    }
+    setSending(true);
+    try {
+      send(JSON.stringify(payload()));
+    } catch (e) {
+      setSending(false);
+      showFailure('build error: ' + (e && e.message ? e.message : e));
+    }
+  });
+
+  if (nameEl) {
+    nameEl.addEventListener('input', function () { clearError(nameEl); });
+  }
+
+  if (phoneEl) {
+    phoneEl.addEventListener('input', function () {
+      var next = fmtPhone(phoneEl.value);
+      if (next !== phoneEl.value) {
+        phoneEl.value = next;
+        try { phoneEl.setSelectionRange(next.length, next.length); } catch (e) {}
+      }
+      clearError(phoneEl);
+    });
+    phoneEl.addEventListener('blur', function () {
+      if (phoneEl.value) phoneEl.value = fmtPhone(phoneEl.value);
+    });
+  }
+
+  if (condEl) condEl.addEventListener('input', function () { clearError(condEl); });
+  if (memoEl) memoEl.addEventListener('input', function () { clearError(memoEl); });
+  if (agreeEl) {
+    agreeEl.addEventListener('change', function () {
+      if (agreeEl.checked) clearError(agreeEl);
+    });
+  }
+
+  function fillFromQuote(focusField) {
+    var q = window.DSPQuote;
+    if (!q || typeof q.summary !== 'function' || !condEl) return false;
+    var text = '';
+    try { text = String(q.summary() || ''); } catch (e) { return false; }
+    if (!text) return false;
+    condEl.value = text.length > 120 ? text.slice(0, 119) + '…' : text;
+    clearError(condEl);
+    if (condHint) {
+      condHint.hidden = false;
+      condHint.textContent = '간편 견적에서 고른 조건을 불러왔습니다. 필요하면 수정하세요.';
+    }
+    if (focusField) {
+      try {
+        var y = condEl.getBoundingClientRect().top + window.pageYOffset - 140;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      } catch (e) {}
+      try { condEl.focus({ preventScroll: true }); } catch (e2) {}
+    }
+    return true;
+  }
+
+  if (loadBtn) {
+    loadBtn.addEventListener('click', function () {
+      if (!fillFromQuote(true)) toast('견적 조건을 불러오지 못했습니다. 직접 입력해 주세요.');
+    });
+  }
+
+  var jumpers = document.querySelectorAll('[data-quote-to-form]');
+  for (var i = 0; i < jumpers.length; i++) {
+    jumpers[i].addEventListener('click', function () {
+      // 앵커 이동은 그대로 두고 조건만 미리 채워 둡니다.
+      setTimeout(function () { fillFromQuote(true); }, 320);
+    });
+  }
 })();
 </script>
 </body>
