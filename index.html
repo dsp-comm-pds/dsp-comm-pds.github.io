@@ -2841,7 +2841,8 @@ var DSP = (function () {
     showDone();
   }
 
-  function handleResponse(text, statusCode, ok) {
+  function handleResponse(r) {
+    var text = r.text, statusCode = r.status, ok = r.ok;
     var data = null;
     try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
     var isOk = !!ok && !!data && (data.success === true || data.success === 'true');
@@ -2856,17 +2857,36 @@ var DSP = (function () {
 
   function send(body) {
     if (typeof window.fetch === 'function') {
-      window.fetch(ENDPOINT, {
+      var opts = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: body
-      }).then(function (res) {
+      };
+      var timer = null;
+      var settled = false;
+      var done = function (fn, arg) {
+        if (settled) return;
+        settled = true;
+        if (timer) { clearTimeout(timer); timer = null; }
+        fn(arg);
+      };
+      if (typeof window.AbortController === 'function') {
+        var ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function () {
+          try { ctrl.abort(); } catch (e) {}
+        }, 30000);
+      }
+      window.fetch(ENDPOINT, opts).then(function (res) {
         return res.text().then(function (text) {
-          handleResponse(text, res.status, res.ok);
+          done(handleResponse, { text: text, status: res.status, ok: res.ok });
         });
       }).catch(function (err) {
-        setSending(false);
-        showFailure('network error: ' + (err && err.message ? err.message : err));
+        done(function (e) {
+          setSending(false);
+          var aborted = e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')));
+          showFailure(aborted ? 'timeout — 응답 없음' : ('network error: ' + (e && e.message ? e.message : e)));
+        }, err);
       });
       return;
     }
@@ -2876,7 +2896,7 @@ var DSP = (function () {
       xhr.setRequestHeader('Content-Type', 'application/json');
       xhr.setRequestHeader('Accept', 'application/json');
       xhr.onload = function () {
-        handleResponse(xhr.responseText, xhr.status, xhr.status >= 200 && xhr.status < 300);
+        handleResponse({ text: xhr.responseText, status: xhr.status, ok: xhr.status >= 200 && xhr.status < 300 });
       };
       xhr.onerror = function () { setSending(false); showFailure('network error'); };
       xhr.send(body);
