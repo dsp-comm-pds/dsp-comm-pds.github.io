@@ -968,7 +968,6 @@
   .ci-load:active{ transform:scale(.985) }
   .ci-load svg{ flex:none }
   .ci-hint{ font-size:11.5px; font-weight:650; line-height:1.5; color:var(--blue) }
-  .ci-hint::before{ content:"✓ "; font-weight:900 }
 
   .ci-consent{ display:flex; flex-direction:column; gap:6px; margin-top:2px; min-width:0 }
   .ci-chk{ display:flex; align-items:flex-start; gap:10px; cursor:pointer }
@@ -2960,7 +2959,7 @@ var DSP = (function () {
     clearError(condEl);
     if (condHint) {
       condHint.hidden = false;
-      condHint.textContent = '간편 견적에서 고른 조건을 불러왔습니다. 필요하면 수정하세요.';
+      condHint.textContent = '✓ 간편 견적에서 고른 조건을 불러왔습니다. 필요하면 수정하세요.';
     }
     if (focusField) {
       try {
