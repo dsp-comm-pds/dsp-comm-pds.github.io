@@ -52,11 +52,21 @@
     --q-fg:#ffb800;
     --header-bg:rgba(255,255,255,.94);
 
+    /* 상단 메뉴 알약(pill) 버튼 */
+    --nav-pill-bg:#f3f4f6;
+    --nav-pill-line:#e5e7eb;
+    --nav-pill-bg-hover:#e9ebef;
+    --nav-pill-line-hover:#d1d5db;
+    --nav-pill-ink:#3d4046;
+    --nav-active-bg:#191919;
+    --nav-active-ink:#ffffff;
+    --nav-active-dot:#ffb800;
+
     --shadow-sm:0 1px 2px rgba(25,25,25,.04);
     --shadow:0 14px 34px -22px rgba(25,25,25,.28);
     --shadow-lg:0 26px 60px -32px rgba(25,25,25,.36);
 
-    --header-h:100px;
+    --header-h:110px;
     --wrap-pad:20px;
     --ease:cubic-bezier(.22,.61,.36,1);
   }
@@ -64,7 +74,7 @@
     :root{ --wrap-pad:28px; }
   }
   @media (min-width:900px){
-    :root{ --header-h:114px; }
+    :root{ --header-h:124px; }
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -95,6 +105,14 @@
       --q-bg:#ffb800;
       --q-fg:#191919;
       --header-bg:rgba(18,19,22,.92);
+      --nav-pill-bg:#23262c;
+      --nav-pill-line:#333843;
+      --nav-pill-bg-hover:#2b2f37;
+      --nav-pill-line-hover:#434a57;
+      --nav-pill-ink:#d5d8de;
+      --nav-active-bg:#f2f3f5;
+      --nav-active-ink:#191919;
+      --nav-active-dot:#ffb800;
       --shadow-sm:0 1px 2px rgba(0,0,0,.4);
       --shadow:0 14px 34px -22px rgba(0,0,0,.8);
       --shadow-lg:0 26px 60px -32px rgba(0,0,0,.9);
@@ -211,24 +229,40 @@
 
   .nav-strip{ border-top:1px solid var(--line); background:var(--header-bg) }
   .nav-strip-in{
-    display:flex; align-items:center; gap:22px; height:42px;
+    display:flex; align-items:center; gap:8px; height:50px;
     overflow-x:auto; white-space:nowrap;
     scrollbar-width:none; -webkit-overflow-scrolling:touch;
   }
   .nav-strip-in::-webkit-scrollbar{ display:none }
   .nav-strip a{
-    position:relative; flex:none; padding:5px 0;
-    font-size:13.5px; font-weight:700; letter-spacing:-.01em; color:var(--muted);
-    transition:color .15s var(--ease);
+    position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    padding:6px 13px; border-radius:999px;
+    border:1px solid var(--nav-pill-line); background:var(--nav-pill-bg);
+    color:var(--nav-pill-ink);
+    font-size:13.5px; font-weight:600; letter-spacing:-.01em; line-height:1.25;
+    box-shadow:0 1px 2px rgba(25,25,25,.06), inset 0 -1px 0 rgba(25,25,25,.04);
+    transition:background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .1s var(--ease), box-shadow .15s var(--ease);
   }
-  .nav-strip a:hover{ color:var(--ink) }
-  .nav-strip a[aria-current="true"]{ color:var(--ink); font-weight:800 }
-  .nav-strip a[aria-current="true"]::after{
-    content:""; position:absolute; left:0; right:0; bottom:0; height:2.5px;
-    border-radius:2px; background:var(--yellow);
+  .nav-strip a:hover{ background:var(--nav-pill-bg-hover); border-color:var(--nav-pill-line-hover); color:var(--ink) }
+  .nav-strip a:active{ transform:scale(.97) }
+  .nav-strip a[aria-current="true"],
+  .nav-strip a.active{
+    background:var(--nav-active-bg); border-color:var(--nav-active-bg);
+    color:var(--nav-active-ink); font-weight:800;
+    box-shadow:0 4px 10px -4px rgba(25,25,25,.45);
   }
+  .nav-strip a[aria-current="true"]::before,
+  .nav-strip a.active::before{
+    content:""; flex:none; width:6px; height:6px; border-radius:50%;
+    background:var(--nav-active-dot);
+  }
+  .nav-strip a[aria-current="true"]:hover,
+  .nav-strip a.active:hover{ background:var(--nav-active-bg); color:var(--nav-active-ink) }
+  .nav-strip a[aria-current="true"]:active,
+  .nav-strip a.active:active{ transform:scale(.97) }
   @media (min-width:900px){
-    .nav-strip-in{ gap:34px; height:46px; justify-content:center; font-size:14.5px }
+    .nav-strip-in{ gap:10px; height:54px; justify-content:center }
+    .nav-strip a{ padding:7px 14px; font-size:14px }
   }
 
   .mono{ font-family:var(--mono); letter-spacing:-.01em }
