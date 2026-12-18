@@ -711,6 +711,12 @@
   .btn-tel{ background:var(--paper-soft); border-color:var(--line-strong); color:var(--ink) }
   .btn-tel:hover{ border-color:var(--blue) }
   .btn-tel svg{ color:var(--blue) }
+  .btn-consult{
+    background:linear-gradient(180deg, #4a84ff 0%, #2f6bf0 58%, #1f55cf 100%);
+    color:#fff; border-color:#1c4dc0;
+    box-shadow:0 12px 24px -16px rgba(31,85,207,.9), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .btn-consult:hover{ filter:brightness(1.04) }
   .btn-copy{ background:var(--blue-soft); border-color:var(--blue-line); color:var(--ink) }
   .btn-copy:hover{ border-color:var(--blue) }
   .btn-copy svg{ color:var(--blue) }
@@ -1058,14 +1064,7 @@
     .consult-done .done-btns .btn{ width:auto; flex:1 1 0; min-width:170px; }
   }
 
-  /* 견적 카드에서 상담 폼으로 */
-  .q-to-consult{
-    display:inline-flex; align-items:center; gap:5px; margin-top:10px;
-    font-size:12.5px; font-weight:800; color:var(--blue);
-    border-bottom:1px solid var(--blue-line); padding-bottom:1px;
-  }
-  .q-to-consult:hover{ border-color:var(--blue) }
-  .q-to-consult svg{ flex:none }
+  /* 견적 카드에서 상담 폼으로 (버튼은 .btn-consult) */
 
   /* ───────── 푸터 ───────── */
   .footer{
@@ -1160,9 +1159,9 @@
         <nav class="nav" id="nav" aria-label="주요 메뉴">
           <a href="#about">소개</a>
           <a href="#quote">간편견적</a>
+          <a href="#contact">상담문의</a>
           <a href="#process">이용절차</a>
           <a href="#faq">자주묻는질문</a>
-          <a href="#contact">빠른상담</a>
         </nav>
         <div class="header-actions">
         <a class="h-btn h-tel" href="tel:01094919310" aria-label="전화 상담 010-9491-9310">
@@ -1185,9 +1184,9 @@
     <a href="#about">소개</a>
     <a href="#compare">렌트vs리스</a>
     <a href="#quote">간편견적</a>
+    <a href="#contact">상담문의</a>
     <a href="#process">이용절차</a>
     <a href="#faq">자주묻는질문</a>
-    <a href="#contact">빠른상담</a>
   </div>
 </header>
 
@@ -1663,10 +1662,6 @@
                 <div class="spec-row"><span class="spec-k">총 납입 예상</span><span class="spec-v mono" id="specTotal">약 3,864만원</span></div>
               </div>
               <p class="quote-note">실제 견적은 <b>트림·옵션·신용등급·당월 프로모션·지역</b>에 따라 달라집니다. 위 금액은 참고용 예상 범위입니다.</p>
-              <p><a class="q-to-consult" href="#consult" data-quote-to-form>
-                <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v11H4z"/><path d="M4 7l8 6 8-6"/></svg>
-                이 조건으로 상담 문의 남기기
-              </a></p>
               <p class="consult-flow">
                 <span class="cf-no" aria-hidden="true">1</span> 선택 조건 복사
                 <span class="cf-arrow" aria-hidden="true">→</span>
@@ -1678,6 +1673,12 @@
                     <path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/>
                   </svg>
                   카카오톡 오픈채팅 상담
+                </a>
+                <a class="btn btn-consult" href="#consult" data-quote-to-form>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M4 7.5l8 5.7 8-5.7"/>
+                  </svg>
+                  이 조건으로 상담 문의 남기기
                 </a>
                 <button type="button" class="btn btn-copy" data-copy>
                   <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
