@@ -4,73 +4,107 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0b1a2b">
-<meta name="description" content="DSP커뮤니케이션 - 신차 장기렌트·리스 전문 중개. 전 금융사·렌트사 조건 비교, 초기비용 0원 맞춤 설계, 법인·개인사업자 비용처리 상담, 전국 출고. 간편 견적으로 예상 월 납입액을 확인하세요.">
-<title>DSP커뮤니케이션 홈페이지</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="DSP커뮤니케이션 - 신차 장기렌트·오토리스 전문 중개. 전 금융사·렌트사 조건 비교, 초기비용 0원 맞춤 설계, 법인·개인사업자 비용처리 상담, 전국 출고. 간편 견적으로 예상 월 납입액을 확인하세요.">
+<title>DSP커뮤니케이션 | 신차 장기렌트·오토리스 간편 견적</title>
 <style>
   /* ============================================================
-     DSP커뮤니케이션 — 공식 홈페이지 (단일 HTML)
-     톤: 네이비 / 다크슬레이트 + 화이트 / 블루 포인트
+     DSP커뮤니케이션 — 공식 홈페이지 (단일 HTML · 외부 리소스 0)
+     톤: 밝은 화이트 + 연한 그레이 카드 + 다크 차콜 글씨
+         포인트: 블랙 버튼(#191919) · 포인트 옐로우(#FFB800) · 신뢰 블루(#2F6BF0)
      ============================================================ */
   :root{
     --ui: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-    /* 브랜드 다크 (히어로·헤더·다크 밴드·푸터) */
-    --navy-950: #060d18;
-    --navy-900: #0b1a2b;
-    --navy-800: #102338;
-    --navy-700: #17304a;
-    --navy-line: rgba(255,255,255,.13);
-    --navy-line-soft: rgba(255,255,255,.07);
-    --on-dark: #f2f6fc;
-    --on-dark-2: #b9c9dc;
-    --on-dark-3: #8ea3bb;
-    --sky: #8fb8ff;
-    --sky-strong: #5b93ff;
+    /* 서피스 · 잉크 */
+    --paper:#ffffff;
+    --surface:#f5f6f8;
+    --surface-2:#f8f9fb;
+    --card:#ffffff;
+    --ink:#191919;
+    --ink-2:#3d4046;
+    --muted:#666666;
+    --muted-2:#8b9099;
+    --line:#e8eaee;
+    --line-2:#d9dde4;
 
-    /* 라이트 서피스 */
-    --paper: #ffffff;
-    --paper-soft: #f4f7fb;
-    --paper-2: #eef3f9;
-    --line: #dde5ef;
-    --line-strong: #c2d0e1;
-    --ink: #0c1a29;
-    --ink-2: #31445a;
-    --muted: #6a7d93;
+    /* 포인트 */
+    --blue:#2f6bf0;
+    --blue-soft:#edf3ff;
+    --blue-line:#cfe0ff;
+    --yellow:#ffb800;
+    --yellow-soft:#fff6dc;
+    --yellow-line:#ffe39a;
+    --yellow-ink:#9a6a00;
+    --coral:#ff6b4a;
+    --coral-soft:#ffefea;
+    --coral-line:#ffd3c7;
+    --coral-ink:#d9492b;
+    --mint-soft:#e7f8f2;
+    --purple-soft:#f1edff;
 
-    /* 포인트 (블루) */
-    --blue: #2f6bf0;
-    --blue-deep: #1f55cf;
-    --blue-soft: #eaf1ff;
-    --blue-line: #c2d6ff;
-    --blue-ink: #ffffff;
+    /* 버튼 · 선택 상태 */
+    --btn-bg:#191919;
+    --btn-ink:#ffffff;
+    --sel-bg:#fff9e6;
+    --q-bg:#191919;
+    --q-fg:#ffb800;
+    --header-bg:rgba(255,255,255,.94);
 
-    --radius: 18px;
-    --radius-sm: 12px;
-    --shadow: 0 1px 2px rgba(12,26,41,.05), 0 18px 40px -28px rgba(12,26,41,.45);
-    --shadow-lg: 0 2px 4px rgba(12,26,41,.05), 0 30px 60px -34px rgba(12,26,41,.5);
+    --shadow-sm:0 1px 2px rgba(25,25,25,.04);
+    --shadow:0 14px 34px -22px rgba(25,25,25,.28);
+    --shadow-lg:0 26px 60px -32px rgba(25,25,25,.36);
 
-    --header-h: 60px;
-    --ease: cubic-bezier(.22,.61,.36,1);
+    --header-h:100px;
+    --wrap-pad:20px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  @media (min-width:720px){
+    :root{ --wrap-pad:28px; }
+  }
+  @media (min-width:900px){
+    :root{ --header-h:114px; }
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --paper: #0b1524;
-      --paper-soft: #0e1c2d;
-      --paper-2: #13233a;
-      --line: #21334b;
-      --line-strong: #2e4864;
-      --ink: #e9f0f9;
-      --ink-2: #c2d1e2;
-      --muted: #8da2ba;
-      --blue: #6a99ff;
-      --blue-deep: #8ab0ff;
-      --blue-soft: #14263c;
-      --blue-line: #2a4a76;
-      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -28px rgba(0,0,0,.9);
-      --shadow-lg: 0 2px 4px rgba(0,0,0,.45), 0 30px 60px -34px rgba(0,0,0,.95);
+      --paper:#121316;
+      --surface:#191b1f;
+      --surface-2:#1d2025;
+      --card:#1c1f24;
+      --ink:#f2f3f5;
+      --ink-2:#c9ccd2;
+      --muted:#9aa0a8;
+      --muted-2:#7c828b;
+      --line:#2a2e34;
+      --line-2:#3a3f47;
+      --blue:#6c9bff;
+      --blue-soft:#17233a;
+      --blue-line:#283b5e;
+      --yellow-soft:#2b2410;
+      --yellow-line:#4c3e16;
+      --yellow-ink:#ffc233;
+      --coral-soft:#301d17;
+      --coral-line:#53301f;
+      --coral-ink:#ff8a6b;
+      --mint-soft:#132a24;
+      --purple-soft:#211d38;
+      --btn-bg:#f2f3f5;
+      --btn-ink:#191919;
+      --sel-bg:#2a2512;
+      --q-bg:#ffb800;
+      --q-fg:#191919;
+      --header-bg:rgba(18,19,22,.92);
+      --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+      --shadow:0 14px 34px -22px rgba(0,0,0,.8);
+      --shadow-lg:0 26px 60px -32px rgba(0,0,0,.9);
     }
+    .ic-yellow{ color:#ffc233 }
+    .ic-mint{ color:#2bd3a4 }
+    .ic-coral{ color:#ff8a6b }
+    .ic-gray{ color:#c3c8d0 }
+    .ic-purple{ color:#a391ff }
+    .pc-visual{ background:linear-gradient(160deg,#23262c 0%,#1a1d22 100%) }
   }
 
   *,*::before,*::after{ box-sizing:border-box }
@@ -97,357 +131,375 @@
     position:absolute; width:1px; height:1px; padding:0; margin:-1px;
     overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
   }
-  :focus-visible{ outline:2px solid var(--sky-strong); outline-offset:3px; border-radius:6px }
+  :focus-visible{ outline:2px solid var(--blue); outline-offset:3px; border-radius:6px }
 
   /* ───────── 레이아웃 ───────── */
-  .wrap{ width:100%; max-width:1160px; margin:0 auto; padding:0 20px }
-  @media (min-width:720px){ .wrap{ padding:0 32px } }
+  .wrap{ width:100%; max-width:1180px; margin:0 auto; padding:0 var(--wrap-pad) }
 
-  .section{ padding:64px 0 }
-  @media (min-width:900px){ .section{ padding:96px 0 } }
-  .section[id]{ scroll-margin-top:calc(var(--header-h) + 54px) }
-  @media (min-width:900px){ .section[id]{ scroll-margin-top:calc(var(--header-h) + 12px) } }
+  .section{ padding:56px 0 }
+  @media (min-width:900px){ .section{ padding:88px 0 } }
+  .section-soft{ background:var(--surface) }
+  .section[id], #consult{ scroll-margin-top:calc(var(--header-h) + 10px) }
 
-  /* 섹션 머리말 */
-  .s-head{ max-width:44em }
+  /* 섹션 머리말 (가운데 정렬 · 오프린트미 가이드 톤) */
+  .s-head{ max-width:720px; margin:0 auto; text-align:center }
   .s-kicker{
-    display:flex; align-items:center; gap:10px; margin-bottom:14px;
-    font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.18em;
-    color:var(--blue); text-transform:uppercase;
+    display:inline-flex; align-items:center; gap:6px; margin:0 0 14px;
+    padding:5px 12px; border-radius:999px;
+    background:var(--blue-soft); color:var(--blue);
+    font-size:11.5px; font-weight:800; letter-spacing:.06em; line-height:1.4;
   }
-  .s-kicker::before{
-    content:""; flex:none; width:26px; height:1px; background:currentColor; opacity:.55;
-  }
+  .s-kicker.yellow{ background:var(--yellow-soft); color:var(--yellow-ink) }
+  .s-kicker.coral{ background:var(--coral-soft); color:var(--coral-ink) }
+  .s-kicker.dark{ background:var(--btn-bg); color:var(--btn-ink) }
   .s-title{
-    font-size:clamp(24px, 3.4vw, 36px); line-height:1.28; font-weight:800;
-    letter-spacing:-.025em;
+    font-size:clamp(23px, 3.6vw, 34px); line-height:1.3; font-weight:900;
+    letter-spacing:-.03em; color:var(--ink);
   }
-  .s-lead{ margin-top:12px; font-size:15px; line-height:1.75; color:var(--muted) }
+  .s-lead{ margin-top:12px; font-size:15px; line-height:1.72; color:var(--muted) }
   @media (min-width:720px){ .s-lead{ font-size:16px } }
-  .s-head--dark .s-title{ color:var(--on-dark) }
-  .s-head--dark .s-lead{ color:var(--on-dark-3) }
-  .s-head--dark .s-kicker{ color:var(--sky) }
+  .hl{
+    background:linear-gradient(180deg, transparent 56%, rgba(255,184,0,.42) 56%);
+    padding:0 2px;
+  }
 
   /* ───────── 헤더 ───────── */
   .header{
     position:sticky; top:0; z-index:60;
-    background:rgba(9,20,34,.9);
-    -webkit-backdrop-filter:saturate(140%) blur(14px);
-    backdrop-filter:saturate(140%) blur(14px);
-    border-bottom:1px solid rgba(255,255,255,.09);
-    color:var(--on-dark);
+    background:var(--header-bg);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid var(--line);
+    color:var(--ink);
   }
   .header-in{
-    display:flex; align-items:center; gap:14px;
-    height:var(--header-h);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    height:56px;
   }
-  .brand{ display:flex; align-items:center; gap:10px; min-width:0; flex:none }
+  @media (min-width:900px){ .header-in{ height:66px } }
+  .brand{ display:flex; align-items:center; gap:10px; min-width:0 }
   .brand-mark{
-    flex:none; display:grid; place-items:center;
-    width:34px; height:34px; border-radius:9px;
-    background:linear-gradient(150deg, #3568d8, #2f6bf0 55%, #4d86ff);
-    color:#fff; font-family:var(--mono); font-size:12px; font-weight:800; letter-spacing:-.04em;
-    box-shadow:0 6px 16px -8px rgba(47,107,240,.9), inset 0 1px 0 rgba(255,255,255,.28);
+    flex:none; display:grid; place-items:center; width:38px; height:38px;
+    border-radius:11px; background:var(--btn-bg); color:var(--btn-ink);
+    font-size:12.5px; font-weight:900; letter-spacing:.03em; line-height:1;
+    box-shadow:inset 0 -3px 0 var(--yellow), 0 8px 16px -10px rgba(25,25,25,.5);
   }
-  .brand-txt{ display:flex; flex-direction:column; line-height:1.15; min-width:0 }
-  .brand-name{
-    font-size:15px; font-weight:800; letter-spacing:-.02em; color:#fff; white-space:nowrap;
-  }
-  .brand-sub{
-    font-family:var(--mono); font-size:9px; font-weight:600; letter-spacing:.12em;
-    color:var(--on-dark-3); white-space:nowrap;
-  }
-  @media (max-width:430px){ .brand-sub{ display:none } }
-  .header-right{ display:flex; align-items:center; gap:8px; margin-left:auto; min-width:0 }
-  .nav{ display:none; align-items:center; gap:2px }
-  @media (min-width:900px){ .nav{ display:flex } }
-  .nav a{
-    position:relative; display:inline-flex; align-items:center; height:36px; padding:0 13px;
-    border-radius:8px; font-size:14px; font-weight:650; letter-spacing:-.01em;
-    color:var(--on-dark-2); transition:color .16s var(--ease), background .16s var(--ease);
-  }
-  .nav a:hover{ color:#fff; background:rgba(255,255,255,.07) }
-  .nav a[aria-current="true"]{ color:#fff }
-  .nav a[aria-current="true"]::after{
-    content:""; position:absolute; left:13px; right:13px; bottom:5px; height:2px;
-    border-radius:2px; background:var(--sky-strong);
-  }
+  .brand-txt{ display:flex; flex-direction:column; min-width:0 }
+  .brand-name{ font-size:16px; font-weight:800; letter-spacing:-.025em; line-height:1.25; white-space:nowrap }
+  .brand-sub{ font-size:10.5px; font-weight:600; color:var(--muted-2); letter-spacing:.01em; line-height:1.4; white-space:nowrap }
+  @media (max-width:400px){ .brand-sub{ display:none } }
+
   .header-actions{ display:flex; align-items:center; gap:8px; flex:none }
   .h-btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:7px;
-    height:38px; padding:0 14px; border-radius:9px;
-    font-size:13.5px; font-weight:750; letter-spacing:-.01em;
-    border:1px solid transparent; white-space:nowrap;
-    transition:transform .1s var(--ease), filter .16s var(--ease), background .16s var(--ease), border-color .16s var(--ease);
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    height:40px; padding:0 14px; border-radius:999px;
+    border:1.5px solid var(--line-2); background:var(--card); color:var(--ink);
+    font-size:12.5px; font-weight:800; letter-spacing:-.01em; line-height:1;
+    transition:border-color .15s var(--ease), transform .1s var(--ease), filter .15s var(--ease);
   }
-  .h-btn:active{ transform:scale(.98) }
-  .h-tel{ color:var(--on-dark); border-color:rgba(255,255,255,.2); background:rgba(255,255,255,.05) }
-  .h-tel:hover{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.32) }
-  .h-kakao{
-    background:#fee500; color:#191600; border-color:#e6cf00;
-    box-shadow:0 8px 18px -12px rgba(254,229,0,.9);
-  }
-  .h-kakao:hover{ filter:brightness(1.04) }
+  .h-btn:hover{ border-color:var(--muted-2) }
+  .h-btn:active{ transform:scale(.97) }
+  .h-btn svg{ flex:none }
+  .h-tel svg{ color:var(--blue) }
+  .h-kakao{ background:#fee500; border-color:#ebd000; color:#191919 }
+  .h-kakao:hover{ filter:brightness(.97) }
   .h-label{ display:none }
-  @media (min-width:560px){ .h-label{ display:inline } }
-  .h-tel .h-label{ display:none }
-  @media (min-width:1080px){ .h-tel .h-label{ display:inline } }
+  @media (min-width:620px){ .h-label{ display:inline } }
+  @media (max-width:619px){
+    .h-btn{ width:40px; padding:0; border-radius:50% }
+  }
 
-  /* 모바일 내비 스트립 */
-  .nav-strip{
-    display:flex; gap:6px; overflow-x:auto; scrollbar-width:none;
-    padding:0 20px 10px; margin-top:-2px;
-    -webkit-overflow-scrolling:touch;
+  .nav-strip{ border-top:1px solid var(--line); background:var(--header-bg) }
+  .nav-strip-in{
+    display:flex; align-items:center; gap:22px; height:42px;
+    overflow-x:auto; white-space:nowrap;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
   }
-  .nav-strip::-webkit-scrollbar{ display:none }
+  .nav-strip-in::-webkit-scrollbar{ display:none }
   .nav-strip a{
-    flex:none; display:inline-flex; align-items:center; height:32px; padding:0 12px;
-    border-radius:999px; font-size:12.5px; font-weight:700; color:var(--on-dark-2);
-    border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04);
+    position:relative; flex:none; padding:5px 0;
+    font-size:13.5px; font-weight:700; letter-spacing:-.01em; color:var(--muted);
+    transition:color .15s var(--ease);
   }
-  .nav-strip a:active{ background:rgba(255,255,255,.14) }
-  @media (min-width:900px){ .nav-strip{ display:none } }
+  .nav-strip a:hover{ color:var(--ink) }
+  .nav-strip a[aria-current="true"]{ color:var(--ink); font-weight:800 }
+  .nav-strip a[aria-current="true"]::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:2.5px;
+    border-radius:2px; background:var(--yellow);
+  }
+  @media (min-width:900px){
+    .nav-strip-in{ gap:34px; height:46px; justify-content:center; font-size:14.5px }
+  }
+
+  .mono{ font-family:var(--mono); letter-spacing:-.01em }
 
   /* ───────── 히어로 ───────── */
   .hero{
-    position:relative; overflow:hidden;
-    color:var(--on-dark);
+    position:relative; overflow:hidden; padding:40px 0 10px;
     background:
-      radial-gradient(900px 460px at 78% -18%, rgba(77,134,255,.26), transparent 66%),
-      radial-gradient(700px 420px at -8% 108%, rgba(38,86,150,.34), transparent 62%),
-      linear-gradient(168deg, #08131f 0%, #0c1d2f 46%, #112a43 100%);
+      radial-gradient(720px 380px at 10% -12%, rgba(47,107,240,.09), transparent 60%),
+      radial-gradient(640px 360px at 92% 0%, rgba(255,184,0,.14), transparent 62%),
+      var(--paper);
   }
-  .hero::before{
-    content:""; position:absolute; inset:0; pointer-events:none;
-    background-image:
-      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-    background-size:56px 56px;
-    -webkit-mask-image:radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 78%);
-    mask-image:radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 78%);
-  }
-  .hero-in{
-    position:relative; z-index:1;
-    display:grid; grid-template-columns:minmax(0,1fr); gap:34px;
-    padding:46px 0 54px;
-  }
-  @media (min-width:940px){
-    .hero-in{
-      grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
-      gap:48px; align-items:center; padding:74px 0 82px;
-    }
-  }
+  @media (min-width:900px){ .hero{ padding:68px 0 12px } }
+  .hero-in{ position:relative; text-align:center; max-width:860px; margin:0 auto }
   .hero-eyebrow{
-    display:inline-flex; align-items:center; gap:8px;
-    padding:5px 11px 5px 7px; border-radius:999px;
-    border:1px solid rgba(143,184,255,.3); background:rgba(143,184,255,.08);
-    font-size:11.5px; font-weight:700; letter-spacing:-.01em; color:#c9dcff;
+    display:inline-flex; align-items:center; gap:8px; padding:7px 14px;
+    border-radius:999px; background:var(--card); border:1px solid var(--line);
+    font-size:12.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink-2);
+    box-shadow:var(--shadow-sm);
   }
   .hero-eyebrow .dot{
-    width:6px; height:6px; border-radius:50%; background:var(--sky-strong); flex:none;
-    box-shadow:0 0 0 3px rgba(91,147,255,.22);
+    width:7px; height:7px; border-radius:50%; background:var(--yellow);
+    box-shadow:0 0 0 3px rgba(255,184,0,.22); flex:none;
   }
   .hero h1{
-    margin-top:18px;
-    font-size:clamp(30px, 5.6vw, 52px); line-height:1.16; font-weight:850; letter-spacing:-.035em;
-    color:#fff;
-  }
-  .hero h1 .hl{
-    color:var(--sky);
-    background:linear-gradient(180deg, transparent 62%, rgba(91,147,255,.24) 62%);
-    padding-bottom:2px;
+    margin-top:18px; font-size:clamp(25px, 5.4vw, 46px); line-height:1.26;
+    font-weight:900; letter-spacing:-.035em; color:var(--ink);
   }
   .hero-sub{
-    margin-top:18px; max-width:32em; font-size:15px; line-height:1.8; color:var(--on-dark-2);
+    margin:16px auto 0; max-width:600px; font-size:15px; line-height:1.72; color:var(--muted);
   }
-  @media (min-width:720px){ .hero-sub{ font-size:16px } }
-  .hero-sub strong{ color:#fff; font-weight:750 }
-  .hero-cta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:26px }
-  .cta{
-    display:inline-flex; align-items:center; justify-content:center; gap:9px;
-    min-height:52px; padding:0 22px; border-radius:12px;
-    font-size:15px; font-weight:800; letter-spacing:-.015em; border:1.5px solid transparent;
-    transition:transform .1s var(--ease), filter .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+  @media (min-width:720px){ .hero-sub{ font-size:16.5px } }
+  .hero-sub strong{ color:var(--ink-2); font-weight:800 }
+  .hero-cta{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:26px }
+  @media (max-width:479px){
+    .hero-cta{ flex-direction:column; align-items:stretch; max-width:340px; margin-left:auto; margin-right:auto }
   }
-  .cta:active{ transform:scale(.985) }
-  .cta-primary{
-    background:linear-gradient(180deg, #4a86ff, #2f6bf0 60%, #2559d6);
-    color:#fff; border-color:#2a5fdc;
-    box-shadow:0 16px 32px -18px rgba(47,107,240,.95), inset 0 1px 0 rgba(255,255,255,.28);
-  }
-  .cta-primary:hover{ filter:brightness(1.06) }
-  .cta-kakao{
-    background:#fee500; color:#191600; border-color:#e6cf00;
-    box-shadow:0 16px 32px -20px rgba(214,193,0,.95), inset 0 1px 0 rgba(255,255,255,.5);
-  }
-  .cta-kakao:hover{ filter:brightness(1.04) }
-  .cta-ghost{
-    background:rgba(255,255,255,.06); color:var(--on-dark);
-    border-color:rgba(255,255,255,.22);
-  }
-  .cta-ghost:hover{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.34) }
-  .cta-line{
-    background:transparent; color:var(--on-dark); border-color:rgba(255,255,255,.3);
-  }
-  .cta-line:hover{ background:rgba(255,255,255,.08) }
-
   .hero-facts{
-    display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:26px;
-    padding-top:20px; border-top:1px solid rgba(255,255,255,.1);
+    display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px;
+    margin:22px auto 0; max-width:680px;
   }
   .hero-fact{
-    display:inline-flex; align-items:center; gap:7px;
-    font-size:12.5px; font-weight:650; color:var(--on-dark-2);
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; font-weight:700; color:var(--ink-2); line-height:1.4;
   }
-  .hero-fact svg{ flex:none; color:var(--sky-strong) }
+  .hero-fact svg{ flex:none; color:var(--blue) }
 
-  /* 히어로 카드 — 상담 한 번에 받아보는 것 */
-  .hero-card{
-    position:relative; border-radius:20px; overflow:hidden;
-    border:1px solid rgba(255,255,255,.14);
-    background:linear-gradient(165deg, rgba(255,255,255,.09), rgba(255,255,255,.035));
-    box-shadow:0 40px 70px -50px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.16);
-    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  /* 공통 CTA 버튼 */
+  .cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:52px; padding:0 22px; border-radius:14px;
+    border:1.5px solid transparent;
+    font-size:15.5px; font-weight:800; letter-spacing:-.015em; line-height:1.2;
+    white-space:nowrap; cursor:pointer;
+    transition:transform .12s var(--ease), filter .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease);
   }
-  .hero-card-head{
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    padding:16px 18px; border-bottom:1px solid rgba(255,255,255,.1);
+  .cta:active{ transform:scale(.98) }
+  .cta svg{ flex:none }
+  .cta-primary{
+    background:var(--btn-bg); color:var(--btn-ink);
+    box-shadow:0 14px 26px -18px rgba(25,25,25,.7);
   }
-  .hc-title{ font-size:13.5px; font-weight:800; letter-spacing:-.015em; color:#fff }
-  .hc-badge{
-    flex:none; font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.1em;
-    color:var(--sky); border:1px solid rgba(143,184,255,.36); background:rgba(143,184,255,.1);
-    padding:2px 8px; border-radius:999px;
-  }
-  .hc-list{ padding:6px 18px 18px }
-  .hc-item{
-    display:flex; align-items:flex-start; gap:11px;
-    padding:13px 0; border-bottom:1px dashed rgba(255,255,255,.1);
-  }
-  .hc-item:last-child{ border-bottom:0; padding-bottom:4px }
-  .hc-ico{
-    flex:none; display:grid; place-items:center; width:26px; height:26px; margin-top:1px;
-    border-radius:8px; background:rgba(143,184,255,.14); color:var(--sky);
-  }
-  .hc-txt b{ display:block; font-size:13.5px; font-weight:750; color:#fff; letter-spacing:-.01em }
-  .hc-txt span{ display:block; margin-top:2px; font-size:12px; line-height:1.55; color:var(--on-dark-3) }
-  .hero-card-foot{
-    display:flex; align-items:center; gap:8px;
-    padding:12px 18px; border-top:1px solid rgba(255,255,255,.1);
-    background:rgba(0,0,0,.16);
-    font-size:11.5px; color:var(--on-dark-3);
-  }
-  .hero-card-foot b{ color:var(--on-dark) }
+  .cta-primary:hover{ filter:brightness(1.14) }
+  .cta-kakao{ background:#fee500; color:#191919; border-color:#ebd000 }
+  .cta-kakao:hover{ filter:brightness(.97) }
+  .cta-ghost{ background:var(--card); color:var(--ink); border-color:var(--line-2) }
+  .cta-ghost:hover{ border-color:var(--ink) }
+  .cta-line{ background:var(--card); color:var(--ink); border-color:var(--line-2) }
+  .cta-line:hover{ border-color:var(--ink) }
 
-  /* 히어로 하단 도로 모티프 */
-  .hero-road{
-    position:relative; z-index:1; height:26px;
-    border-top:1px solid rgba(255,255,255,.1);
-    background:
-      repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 24px, transparent 24px 56px) center/100% 2px no-repeat;
+  /* 히어로 가로 배너 3종 (오프린트미형 컬러 카드) */
+  .banners{
+    display:flex; gap:12px; margin:32px calc(-1 * var(--wrap-pad)) 0;
+    padding:4px var(--wrap-pad) 10px;
+    overflow-x:auto; scroll-snap-type:x mandatory;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
   }
-
-  /* ───────── 강점 ───────── */
-  .grid-strength{
-    display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:38px;
-  }
-  @media (min-width:640px){ .grid-strength{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px } }
-  @media (min-width:1020px){ .grid-strength{ grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:48px } }
-  .card{
-    position:relative; min-width:0; padding:24px 20px 22px;
-    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  .banners::-webkit-scrollbar{ display:none }
+  .banner{
+    position:relative; flex:0 0 84%; min-width:0; scroll-snap-align:start;
+    display:flex; flex-direction:column; align-items:flex-start;
+    min-height:152px; padding:18px 18px 16px; border-radius:16px; overflow:hidden;
     box-shadow:var(--shadow);
-    transition:transform .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+    transition:transform .18s var(--ease), box-shadow .18s var(--ease), filter .18s var(--ease);
   }
-  @media (min-width:720px){ .card{ padding:26px 24px 24px } }
-  .card:hover{ transform:translateY(-2px); border-color:var(--line-strong); box-shadow:var(--shadow-lg) }
-  .card-ico{
-    display:grid; place-items:center; width:42px; height:42px; border-radius:12px;
-    background:var(--blue-soft); border:1px solid var(--blue-line); color:var(--blue);
+  .banner:hover{ transform:translateY(-2px); filter:brightness(1.02) }
+  .banner:active{ transform:scale(.99) }
+  @media (min-width:900px){
+    .banners{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:44px 0 0; padding:0; overflow:visible }
+    .banner{ flex:none; min-height:178px; padding:22px 22px 20px }
+  }
+  .banner-yellow{ background:linear-gradient(135deg,#ffd84d 0%,#ffb800 100%); color:#191919 }
+  .banner-blue{ background:linear-gradient(135deg,#4c84ff 0%,#2f6bf0 55%,#1f55cf 100%); color:#ffffff }
+  .banner-coral{ background:linear-gradient(135deg,#ff8c6b 0%,#ff6b4a 55%,#ef4e2c 100%); color:#ffffff }
+  .bn-tag{
+    display:inline-flex; align-items:center; height:24px; padding:0 10px;
+    border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.02em; line-height:1;
+    background:rgba(255,255,255,.24); color:#ffffff;
+  }
+  .banner-yellow .bn-tag{ background:rgba(25,25,25,.9); color:#ffd84d }
+  .bn-title{
+    display:block; margin-top:10px; max-width:64%;
+    font-size:19px; font-weight:900; letter-spacing:-.03em; line-height:1.25;
+  }
+  .bn-sub{ display:block; margin-top:5px; max-width:60%; font-size:12.5px; line-height:1.5; opacity:.88 }
+  .bn-link{
+    display:inline-flex; align-items:center; gap:4px; margin-top:auto; padding-top:12px;
+    font-size:12px; font-weight:800; letter-spacing:-.01em;
+    border-bottom:1.5px solid currentColor; padding-bottom:1px; line-height:1.2;
+  }
+  .bn-art{ position:absolute; right:8px; bottom:6px; width:108px; height:80px; pointer-events:none }
+  @media (min-width:900px){
+    .bn-title{ font-size:21px }
+    .bn-art{ width:122px; height:90px; right:14px; bottom:12px }
+  }
+
+  /* ───────── 카테고리 퀵 아이콘 칩 ───────── */
+  .quick{ padding:20px 0 4px; background:var(--paper) }
+  @media (min-width:900px){ .quick{ padding:34px 0 8px } }
+  .chips{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px 6px }
+  @media (min-width:900px){ .chips{ grid-template-columns:repeat(10,minmax(0,1fr)); gap:10px } }
+  .chip{
+    display:flex; flex-direction:column; align-items:center; gap:7px;
+    padding:2px 0; border:0; background:none; cursor:pointer; min-width:0; text-align:center;
+  }
+  .chip-ico{
+    display:grid; place-items:center; width:52px; height:52px; border-radius:16px;
+    transition:transform .16s var(--ease), box-shadow .16s var(--ease);
+  }
+  .chip:hover .chip-ico{ transform:translateY(-2px); box-shadow:0 10px 18px -12px rgba(25,25,25,.35) }
+  .chip:active .chip-ico{ transform:scale(.95) }
+  .chip-label{ font-size:11.5px; font-weight:700; letter-spacing:-.02em; color:var(--ink-2); line-height:1.3 }
+  @media (min-width:900px){
+    .chip-ico{ width:58px; height:58px; border-radius:18px }
+    .chip-label{ font-size:12.5px }
+  }
+  .ic-blue{ background:var(--blue-soft); color:var(--blue) }
+  .ic-purple{ background:var(--purple-soft); color:#7c5cff }
+  .ic-yellow{ background:var(--yellow-soft); color:#b57f00 }
+  .ic-mint{ background:var(--mint-soft); color:#0e9f76 }
+  .ic-coral{ background:var(--coral-soft); color:#e8553a }
+  .ic-gray{ background:var(--surface); color:#4b5563 }
+
+  /* ───────── 지금 인기 차종 카드 ───────── */
+  .pop-grid{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:30px;
+  }
+  @media (min-width:760px){ .pop-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-top:44px } }
+  .pop-card{
+    display:flex; flex-direction:column; min-width:0;
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    overflow:hidden; color:inherit; box-shadow:var(--shadow-sm);
+    transition:transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease);
+  }
+  .pop-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); border-color:var(--line-2) }
+  .pop-card:active{ transform:scale(.985) }
+  .pc-visual{
+    position:relative; display:block; height:126px; overflow:hidden;
+    background:linear-gradient(160deg,#f4f6fa 0%,#e9edf4 100%);
+  }
+  @media (min-width:760px){ .pc-visual{ height:150px } }
+  .pc-car{ position:absolute; left:50%; bottom:6px; transform:translateX(-50%); width:88%; max-width:224px; height:auto }
+  .pc-badge{
+    position:absolute; left:10px; top:10px; z-index:1;
+    display:inline-flex; align-items:center; height:24px; padding:0 9px;
+    border-radius:999px; font-size:10.5px; font-weight:900; letter-spacing:.04em; line-height:1;
+  }
+  .pc-badge.best{ background:#ffb800; color:#191919 }
+  .pc-badge.hot{ background:var(--card); color:var(--blue); border:1px solid var(--blue-line) }
+  .pc-body{ display:flex; flex-direction:column; flex:1 1 auto; gap:3px; padding:13px 13px 14px; min-width:0 }
+  @media (min-width:760px){ .pc-body{ padding:15px 16px 16px } }
+  .pc-cls{ font-size:11px; font-weight:700; letter-spacing:-.01em; color:var(--muted-2); line-height:1.4 }
+  .pc-name{ font-size:15.5px; font-weight:800; letter-spacing:-.025em; line-height:1.35; color:var(--ink) }
+  @media (max-width:359px){ .pc-name{ font-size:14px } }
+  .pc-price{ margin-top:6px; font-size:13.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.3 }
+  .pc-price b{ font-size:21px; font-weight:900; letter-spacing:-.035em; color:var(--blue) }
+  .pc-meta{ margin-top:3px; font-size:11px; color:var(--muted); line-height:1.45 }
+  .pc-alt{ font-size:11px; color:var(--muted-2); line-height:1.45 }
+  .pop-note{ margin-top:16px; text-align:center; font-size:11.5px; line-height:1.6; color:var(--muted-2) }
+  @media (min-width:760px){ .pop-note{ margin-top:22px } }
+
+  /* ───────── 강점 카드 (All about) ───────── */
+  .grid-strength{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:32px }
+  @media (min-width:640px){ .grid-strength{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px } }
+  @media (min-width:1020px){ .grid-strength{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-top:44px } }
+  .card{
+    position:relative; padding:22px 20px; min-width:0;
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    box-shadow:var(--shadow-sm);
   }
   .card-no{
-    position:absolute; top:22px; right:22px;
-    font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em;
-    color:var(--line-strong);
+    position:absolute; top:20px; right:20px;
+    font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--muted-2);
   }
-  .card h3{
-    margin-top:18px; font-size:16.5px; font-weight:800; letter-spacing:-.02em; line-height:1.4;
+  .card-ico{
+    display:grid; place-items:center; width:46px; height:46px; border-radius:14px;
+    background:var(--blue-soft); color:var(--blue);
   }
-  .card p{ margin-top:9px; font-size:13.5px; line-height:1.72; color:var(--muted) }
+  .card h3{ margin-top:16px; font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.4; color:var(--ink) }
+  .card p{ margin-top:8px; font-size:13.5px; line-height:1.7; color:var(--muted) }
 
-  /* ───────── 비교 표 ───────── */
-  .cmp-shell{ margin-top:38px }
-  @media (min-width:900px){ .cmp-shell{ margin-top:48px } }
-  .cmp-table{
-    width:100%; border-collapse:separate; border-spacing:0;
-    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
-    overflow:hidden; font-size:13.5px; box-shadow:var(--shadow);
+  /* ───────── 비교표 ───────── */
+  .cmp-shell{
+    margin-top:32px; background:var(--card); border:1px solid var(--line);
+    border-radius:18px; overflow:hidden; box-shadow:var(--shadow-sm);
   }
-  .cmp-table th,.cmp-table td{
-    padding:15px 18px; text-align:left; vertical-align:top;
-    border-bottom:1px solid var(--line); line-height:1.6;
-  }
-  .cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{ border-bottom:0 }
+  @media (min-width:900px){ .cmp-shell{ margin-top:44px } }
+  .cmp-table{ width:100%; border-collapse:collapse }
   .cmp-table thead th{
-    background:var(--paper-2); font-size:12px; font-weight:800; letter-spacing:.06em;
-    color:var(--ink-2); border-bottom:1.5px solid var(--line-strong);
+    padding:14px 16px; text-align:left; font-size:13px; font-weight:800; letter-spacing:-.01em;
+    background:var(--surface-2); color:var(--ink-2); border-bottom:1px solid var(--line);
   }
-  .cmp-table thead th.c-rent{ color:var(--blue) }
-  .cmp-table thead th.c-lease{ color:var(--ink-2) }
+  .cmp-table thead th:first-child{ width:23%; color:var(--muted) }
+  .cmp-table thead th.c-rent{ background:var(--blue-soft); color:var(--blue) }
+  .cmp-table thead th.c-lease{ background:var(--yellow-soft); color:var(--yellow-ink) }
   .cmp-table tbody th{
-    width:19%; min-width:104px; background:var(--paper-2);
-    font-size:12.5px; font-weight:750; color:var(--ink);
+    padding:15px 16px; text-align:left; vertical-align:top;
+    font-size:13.5px; font-weight:800; letter-spacing:-.01em; line-height:1.55; color:var(--ink);
+    border-top:1px solid var(--line);
   }
-  .cmp-table td{ color:var(--ink-2) }
-  .cmp-table td b{ color:var(--ink); font-weight:750 }
-  .cmp-note{ margin-top:12px; font-size:12px; line-height:1.65; color:var(--muted) }
+  .cmp-table tbody td{
+    padding:15px 16px; vertical-align:top;
+    font-size:13.5px; line-height:1.68; color:var(--ink-2); border-top:1px solid var(--line);
+  }
+  .cmp-table tbody td b{ color:var(--ink); font-weight:800 }
+  .cmp-table tbody tr:first-child th, .cmp-table tbody tr:first-child td{ border-top:0 }
+  .cmp-note{
+    padding:14px 16px; font-size:12px; line-height:1.65; color:var(--muted-2);
+    background:var(--surface-2); border-top:1px solid var(--line);
+  }
   @media (max-width:700px){
-    .cmp-table{ border:0; border-radius:0; background:transparent; box-shadow:none; overflow:visible }
-    .cmp-table,.cmp-table tbody,.cmp-table tr,.cmp-table th,.cmp-table td{ display:block; width:100% }
-    .cmp-table thead{
-      position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);
-    }
-    .cmp-table tbody tr{
-      margin-bottom:12px; padding:16px 18px;
-      background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-sm);
-      box-shadow:var(--shadow);
-    }
-    .cmp-table tbody th{
-      background:transparent; padding:0 0 10px; font-size:14.5px; border:0; width:auto;
-    }
+    .cmp-table, .cmp-table tbody, .cmp-table tr, .cmp-table th, .cmp-table td{ display:block; width:auto }
+    .cmp-table thead{ display:none }
+    .cmp-table tbody tr{ padding:16px 16px 12px; border-top:1px solid var(--line) }
+    .cmp-table tbody tr:first-child{ border-top:0 }
+    .cmp-table tbody th{ padding:0 0 10px; border:0; font-size:14px }
     .cmp-table tbody td{
-      display:grid; grid-template-columns:70px minmax(0,1fr); gap:10px;
-      padding:5px 0; border:0;
+      position:relative; margin-top:8px; padding:28px 12px 11px; border:0; border-radius:12px;
+      background:var(--yellow-soft);
     }
     .cmp-table tbody td::before{
-      content:attr(data-label); font-size:11px; font-weight:800; letter-spacing:.02em;
-      padding-top:2px; color:var(--muted);
+      content:attr(data-label); position:absolute; left:12px; top:8px;
+      font-size:10.5px; font-weight:800; letter-spacing:.02em; color:var(--yellow-ink);
     }
+    .cmp-table tbody td.td-rent{ background:var(--blue-soft) }
     .cmp-table tbody td.td-rent::before{ color:var(--blue) }
   }
 
   /* ───────── 견적 계산기 ───────── */
-  .quote-sec{ background:var(--paper-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line) }
+  .quote-sec{ background:var(--surface) }
   .quote-layout{
-    display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin-top:34px; align-items:start;
+    display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin-top:32px; align-items:start;
   }
   @media (min-width:980px){
-    .quote-layout{ grid-template-columns:minmax(0,1fr) 372px; gap:24px; margin-top:44px }
+    .quote-layout{ grid-template-columns:minmax(0,1fr) 376px; gap:24px; margin-top:44px }
   }
   .calc{ display:flex; flex-direction:column; gap:12px; min-width:0 }
   .block{
-    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
-    padding:18px 16px; min-width:0; box-shadow:var(--shadow);
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:18px 16px; min-width:0; box-shadow:var(--shadow-sm);
   }
-  @media (min-width:640px){ .block{ padding:20px 22px } }
-  .block-head{ display:flex; align-items:baseline; gap:9px; margin-bottom:14px; min-width:0 }
+  @media (min-width:640px){ .block{ padding:22px 22px } }
+  .block-head{ display:flex; align-items:center; gap:9px; margin-bottom:14px; min-width:0 }
   .block-no{
-    flex:none; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em;
-    color:var(--blue);
+    flex:none; display:grid; place-items:center; min-width:27px; height:22px; padding:0 6px;
+    border-radius:7px; background:var(--btn-bg); color:var(--btn-ink);
+    font-size:10.5px; font-weight:800; letter-spacing:.04em;
   }
   .block-title{ font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.35 }
   .block-sub{
-    margin-left:auto; padding-left:8px; flex:none; font-size:11.5px; color:var(--muted); text-align:right;
+    margin-left:auto; padding-left:8px; flex:none; font-size:11.5px; color:var(--muted-2); text-align:right;
   }
   @media (max-width:430px){ .block-sub{ display:none } }
 
@@ -457,30 +509,28 @@
   .opt input{ position:absolute; width:1px; height:1px; margin:0; opacity:0; pointer-events:none }
   .opt-box{
     display:flex; flex-direction:column; gap:4px; height:100%; min-width:0;
-    padding:13px 13px 12px; background:var(--paper-soft);
-    border:1.5px solid var(--line); border-radius:12px; color:var(--ink);
-    transition:background .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease), box-shadow .16s var(--ease), transform .1s var(--ease);
+    padding:13px 13px 12px; background:var(--card);
+    border:1.5px solid var(--line-2); border-radius:13px; color:var(--ink);
+    transition:background .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease), transform .1s var(--ease);
   }
-  .opt:hover .opt-box{ border-color:var(--line-strong) }
+  .opt:hover .opt-box{ border-color:var(--muted-2) }
   .opt input:active + .opt-box{ transform:scale(.985) }
   .opt input:checked + .opt-box{
-    background:var(--navy-800); border-color:var(--navy-700); color:#fff;
-    box-shadow:0 12px 24px -18px rgba(12,26,41,.85);
+    background:var(--sel-bg); border-color:var(--btn-bg);
+    box-shadow:0 10px 20px -16px rgba(25,25,25,.45);
   }
   .opt input:focus-visible + .opt-box{ outline:2px solid var(--blue); outline-offset:2px }
   .opt-top{ display:flex; align-items:center; justify-content:space-between; gap:6px; min-width:0 }
   .opt-name{ font-size:15px; font-weight:800; letter-spacing:-.015em; line-height:1.3; min-width:0 }
   .opt-sub{ font-size:12px; font-weight:600; color:var(--ink-2); line-height:1.45 }
   .opt-meta{ font-size:11.5px; color:var(--muted); line-height:1.45 }
-  .opt input:checked + .opt-box .opt-sub{ color:#c8d7e9 }
-  .opt input:checked + .opt-box .opt-meta{ color:#9fb4cc }
   .tick{
-    flex:none; width:19px; height:19px; border-radius:50%;
-    border:1.5px solid var(--line-strong); display:grid; place-items:center;
-    color:#0b1a2b; transition:background .15s, border-color .15s;
+    flex:none; width:20px; height:20px; border-radius:50%;
+    border:1.5px solid var(--line-2); display:grid; place-items:center;
+    color:var(--btn-ink); transition:background .15s, border-color .15s;
   }
   .tick svg{ opacity:0; transition:opacity .15s }
-  .opt input:checked + .opt-box .tick{ background:var(--sky-strong); border-color:var(--sky-strong) }
+  .opt input:checked + .opt-box .tick{ background:var(--btn-bg); border-color:var(--btn-bg) }
   .opt input:checked + .opt-box .tick svg{ opacity:1 }
 
   .diff{
@@ -489,7 +539,7 @@
   }
   .diff-title{ font-size:11.5px; font-weight:800; color:var(--blue); margin-right:2px }
   .diff-chip{
-    font-size:11.5px; font-weight:650; color:var(--ink-2);
+    font-size:11.5px; font-weight:700; color:var(--ink-2);
     background:var(--blue-soft); border:1px solid var(--blue-line);
     padding:3px 9px; border-radius:999px;
   }
@@ -502,24 +552,18 @@
   .car-filter::-webkit-scrollbar{ display:none }
   .f-tab{
     flex:none; display:inline-flex; align-items:center; gap:6px;
-    min-height:38px; padding:7px 13px; border-radius:999px; cursor:pointer;
-    border:1.5px solid var(--line); background:var(--paper-soft); color:var(--ink-2);
-    font-size:13px; font-weight:750; letter-spacing:-.01em;
+    min-height:38px; padding:7px 14px; border-radius:999px; cursor:pointer;
+    border:1.5px solid var(--line-2); background:var(--card); color:var(--ink-2);
+    font-size:13px; font-weight:700; letter-spacing:-.01em;
     transition:background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
   }
-  .f-tab:hover{ border-color:var(--line-strong) }
+  .f-tab:hover{ border-color:var(--muted-2) }
   .f-tab .f-count{
-    font-family:var(--mono); font-size:10px; font-weight:700; line-height:1.5;
-    padding:1px 5px; border-radius:999px; color:var(--muted); background:rgba(12,26,41,.07);
+    font-size:10.5px; font-weight:800; line-height:1.5;
+    padding:1px 6px; border-radius:999px; color:var(--muted); background:var(--surface);
   }
-  .f-tab[aria-pressed="true"]{
-    background:var(--navy-800); border-color:var(--navy-700); color:#fff;
-    box-shadow:0 8px 18px -14px rgba(12,26,41,.8);
-  }
-  .f-tab[aria-pressed="true"] .f-count{ color:#fff; background:rgba(255,255,255,.18) }
-  @media (prefers-color-scheme: dark){
-    .f-tab .f-count{ background:rgba(255,255,255,.08) }
-  }
+  .f-tab[aria-pressed="true"]{ background:var(--btn-bg); border-color:var(--btn-bg); color:var(--btn-ink) }
+  .f-tab[aria-pressed="true"] .f-count{ color:var(--btn-ink); background:rgba(128,128,128,.3) }
   .filter-hint{
     display:flex; align-items:center; gap:8px; margin:-2px 0 10px;
     font-size:11.5px; line-height:1.5; color:var(--muted);
@@ -539,49 +583,49 @@
   .car-opt .tick{ width:17px; height:17px }
   .car-group + .car-group{ margin-top:14px; padding-top:13px; border-top:1px dashed var(--line) }
   .car-group-head{ display:flex; align-items:center; gap:6px; margin-bottom:8px; min-width:0 }
-  .cg-name{ flex:none; font-size:12.5px; font-weight:850; letter-spacing:-.01em }
+  .cg-name{ flex:none; font-size:12.5px; font-weight:800; letter-spacing:-.01em }
   .cg-count{
-    flex:none; font-family:var(--mono); font-size:10px; font-weight:700; line-height:1.5;
+    flex:none; font-size:10px; font-weight:800; line-height:1.5;
     color:var(--blue); border:1px solid var(--blue-line); background:var(--blue-soft);
     padding:1px 6px; border-radius:999px;
   }
   .cg-note{
-    margin-left:auto; min-width:0; font-size:10.5px; color:var(--muted);
+    margin-left:auto; min-width:0; font-size:10.5px; color:var(--muted-2);
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   @media (max-width:420px){ .cg-note{ display:none } }
   .car-grid-other{ grid-template-columns:minmax(0,1fr) }
   .car-note{
-    display:flex; align-items:flex-start; gap:8px; margin-top:13px; padding:11px 12px;
-    border-radius:12px; background:var(--paper-soft); border:1px dashed var(--line-strong);
-    font-size:11.5px; line-height:1.6; color:var(--ink-2);
+    display:flex; align-items:flex-start; gap:8px; margin-top:13px; padding:12px 13px;
+    border-radius:12px; background:var(--blue-soft); border:1px solid var(--blue-line);
+    font-size:11.5px; line-height:1.62; color:var(--ink-2);
   }
   .car-note svg{ flex:none; margin-top:2px; color:var(--blue) }
   .car-note b{ color:var(--ink); font-weight:800 }
   .other-fields{
     display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:10px;
-    margin-top:12px; padding:12px; background:var(--paper-soft);
-    border:1px dashed var(--line-strong); border-radius:12px; min-width:0;
+    margin-top:12px; padding:12px; background:var(--surface);
+    border:1px dashed var(--line-2); border-radius:12px; min-width:0;
   }
   @media (max-width:520px){ .other-fields{ grid-template-columns:minmax(0,1fr) } }
   .field{ display:flex; flex-direction:column; gap:5px; min-width:0 }
   .field > span{ font-size:11.5px; font-weight:700; color:var(--muted) }
   .field input{
     width:100%; min-width:0; height:44px; padding:0 12px; border-radius:10px;
-    border:1.5px solid var(--line-strong); background:var(--paper); color:var(--ink);
+    border:1.5px solid var(--line-2); background:var(--card); color:var(--ink);
     font-family:var(--ui); font-size:15px; font-weight:600; outline:none;
   }
-  .field input::placeholder{ color:var(--muted); font-weight:400 }
-  .field input:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(47,107,240,.2) }
+  .field input::placeholder{ color:var(--muted-2); font-weight:400 }
+  .field input:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(47,107,240,.18) }
   .field-hint{ grid-column:1 / -1; font-size:11.5px; color:var(--muted); line-height:1.55 }
 
   /* 세그먼트 */
   .seg{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; min-width:0 }
   .seg-single{ grid-template-columns:minmax(0,1fr) }
   .seg .opt-box{ align-items:center; text-align:center; justify-content:center; padding:11px 6px; gap:2px; min-height:58px }
-  .seg .opt-name{ font-family:var(--mono); font-size:16px; font-weight:700; letter-spacing:-.02em }
+  .seg .opt-name{ font-size:15.5px; font-weight:800; letter-spacing:-.02em }
   .seg .opt-meta{ text-align:center; line-height:1.35 }
-  .seg-cust .opt-name{ font-family:var(--ui); font-size:14.5px }
+  .seg-cust .opt-name{ font-size:14px }
 
   /* 초기비용 */
   .money-rows{ display:flex; flex-direction:column; gap:12px; min-width:0 }
@@ -597,10 +641,10 @@
 
   /* 절세 팁 */
   .tax{
-    margin-top:12px; padding:13px 14px; border-radius:12px; min-width:0;
+    margin-top:12px; padding:14px 15px; border-radius:13px; min-width:0;
     background:var(--blue-soft); border:1px solid var(--blue-line);
   }
-  .tax-head{ display:flex; align-items:center; gap:7px; font-size:13px; font-weight:800; margin-bottom:6px }
+  .tax-head{ display:flex; align-items:center; gap:7px; font-size:13px; font-weight:800; margin-bottom:6px; color:var(--ink) }
   .tax-head svg{ flex:none; color:var(--blue) }
   .tax ul{ padding-left:15px; list-style:disc; display:flex; flex-direction:column; gap:4px }
   .tax li{ font-size:12.5px; line-height:1.6; color:var(--ink-2) }
@@ -609,58 +653,51 @@
 
   /* 견적 요약 카드 */
   .aside{ min-width:0 }
-  @media (min-width:980px){ .aside{ position:sticky; top:calc(var(--header-h) + 18px) } }
+  @media (min-width:980px){ .aside{ position:sticky; top:calc(var(--header-h) + 16px) } }
   .quote-card{
-    background:var(--paper); border:1px solid var(--line); border-radius:20px;
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
     box-shadow:var(--shadow-lg); overflow:hidden; min-width:0;
   }
   .quote-top{
-    position:relative; overflow:hidden; padding:18px 20px 20px; color:var(--on-dark);
+    position:relative; overflow:hidden; padding:20px 20px 22px; color:#ffffff;
     background:
-      radial-gradient(420px 200px at 112% -22%, rgba(91,147,255,.32), transparent 66%),
-      linear-gradient(158deg, #0a1828 0%, #122a44 100%);
+      radial-gradient(420px 200px at 110% -20%, rgba(255,184,0,.24), transparent 60%),
+      linear-gradient(160deg, #242424 0%, #161616 100%);
   }
   .quote-top::after{
-    content:""; position:absolute; right:-34px; top:-34px; width:140px; height:140px;
-    border-radius:50%; border:1px solid rgba(143,184,255,.24); pointer-events:none;
+    content:""; position:absolute; right:-36px; top:-36px; width:140px; height:140px;
+    border-radius:50%; border:1px solid rgba(255,184,0,.25); pointer-events:none;
   }
-  .quote-kicker{
-    display:flex; align-items:center; justify-content:space-between; gap:8px;
-    font-family:var(--mono); font-size:10px; font-weight:600; letter-spacing:.14em;
-    color:var(--on-dark-3);
-  }
-  .q-badge{
-    font-family:var(--ui); font-size:10.5px; font-weight:750; letter-spacing:0;
-    color:var(--sky); border:1px solid rgba(143,184,255,.44); background:rgba(143,184,255,.12);
-    padding:2px 8px; border-radius:999px; white-space:nowrap;
-  }
+  .quote-kicker{ display:flex; align-items:center; justify-content:space-between; gap:8px }
   .q-brand{
     display:inline-flex; align-items:center; gap:6px; min-width:0;
-    font-family:var(--ui); font-size:11.5px; font-weight:850; letter-spacing:-.01em;
-    color:var(--on-dark); white-space:nowrap;
+    font-size:11.5px; font-weight:800; letter-spacing:-.01em; color:#ffffff; white-space:nowrap;
   }
-  .q-brand i{ width:5px; height:5px; border-radius:50%; background:var(--sky-strong); flex:none }
+  .q-brand i{ width:6px; height:6px; border-radius:50%; background:var(--yellow); flex:none }
+  .q-badge{
+    font-size:10.5px; font-weight:800; letter-spacing:0;
+    color:var(--yellow); border:1px solid rgba(255,184,0,.45); background:rgba(255,184,0,.12);
+    padding:2px 8px; border-radius:999px; white-space:nowrap;
+  }
   .quote-model{
-    margin-top:12px; font-size:13.5px; font-weight:650; color:var(--on-dark-2);
+    margin-top:12px; font-size:13.5px; font-weight:700; color:#cfd2d6;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .quote-figure{ display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 8px; margin-top:2px; min-width:0 }
-  .q-pre{ font-size:15px; font-weight:750; color:var(--on-dark) }
+  .q-pre{ font-size:15px; font-weight:800; color:#ffffff }
   .q-num{
-    font-family:var(--mono); font-size:clamp(26px, 6.6vw, 33px); font-weight:800;
-    letter-spacing:-.035em; line-height:1.25; color:var(--sky);
-    font-variant-numeric:tabular-nums;
+    font-size:clamp(26px, 6.6vw, 33px); font-weight:900; letter-spacing:-.035em; line-height:1.25;
+    color:var(--yellow); font-variant-numeric:tabular-nums;
   }
   .q-bar{ margin-top:12px }
-  .q-bar-track{ position:relative; height:6px; border-radius:999px; background:rgba(255,255,255,.15) }
+  .q-bar-track{ position:relative; height:6px; border-radius:999px; background:rgba(255,255,255,.16) }
   .q-bar-fill{
     position:absolute; top:0; bottom:0; border-radius:999px;
-    background:linear-gradient(90deg, #3d7bff, #9cc0ff);
-    box-shadow:0 0 12px rgba(91,147,255,.55);
+    background:linear-gradient(90deg, #ffb800, #ffd75e);
   }
   .q-bar-scale{
     display:flex; justify-content:space-between; margin-top:4px;
-    font-family:var(--mono); font-size:9.5px; color:var(--on-dark-3);
+    font-size:9.5px; color:#9aa0a8;
   }
   .quote-body{ padding:16px 20px calc(18px + env(safe-area-inset-bottom)) }
   .spec{ display:flex; flex-direction:column }
@@ -680,13 +717,13 @@
   .quote-note b{ color:var(--ink-2); font-weight:700 }
   .consult-flow{
     display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px;
-    margin-top:12px; padding:8px 10px; border-radius:10px;
-    background:var(--paper-soft); border:1px dashed var(--line-strong);
-    font-size:11px; font-weight:650; color:var(--ink-2); line-height:1.5;
+    margin-top:12px; padding:9px 11px; border-radius:11px;
+    background:var(--surface); border:1px dashed var(--line-2);
+    font-size:11px; font-weight:700; color:var(--ink-2); line-height:1.5;
   }
   .consult-flow .cf-no{
-    flex:none; display:grid; place-items:center; width:15px; height:15px;
-    border-radius:50%; background:var(--blue); color:#fff;
+    flex:none; display:grid; place-items:center; width:16px; height:16px;
+    border-radius:50%; background:var(--btn-bg); color:var(--btn-ink);
     font-size:9.5px; font-weight:800; line-height:1;
   }
   .consult-flow .cf-arrow{ color:var(--blue); font-weight:800 }
@@ -695,450 +732,319 @@
   .btn{
     display:flex; align-items:center; justify-content:center; gap:8px;
     width:100%; min-height:48px; padding:11px 14px; margin:0;
-    border-radius:12px; border:1.5px solid transparent;
+    border-radius:13px; border:1.5px solid transparent;
     font-size:14.5px; font-weight:800; letter-spacing:-.01em; line-height:1.3;
     text-align:center; cursor:pointer;
     transition:transform .1s var(--ease), filter .16s var(--ease), background .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease);
   }
   .btn svg{ flex:none }
   .btn:active{ transform:scale(.985) }
-  .btn-kakao{
-    background:linear-gradient(180deg, #ffee7d 0%, #fee500 58%, #f2d900 100%);
-    color:#191600; border-color:#e8d200;
-    box-shadow:0 12px 24px -16px rgba(170,140,0,.9), inset 0 1px 0 rgba(255,255,255,.55);
+  .btn-kakao{ background:#fee500; color:#191919; border-color:#ebd000 }
+  .btn-kakao:hover{ filter:brightness(.97) }
+  .btn-consult{
+    background:var(--btn-bg); color:var(--btn-ink); border-color:var(--btn-bg);
+    box-shadow:0 12px 22px -16px rgba(25,25,25,.6);
   }
-  .btn-kakao:hover{ filter:brightness(1.03) }
-  .btn-tel{ background:var(--paper-soft); border-color:var(--line-strong); color:var(--ink) }
+  .btn-consult:hover{ filter:brightness(1.14) }
+  .btn-copy{ background:var(--card); border-color:var(--line-2); color:var(--ink) }
+  .btn-copy:hover{ border-color:var(--ink) }
+  .btn-copy svg{ color:var(--blue) }
+  .btn-tel{ background:var(--blue-soft); border-color:var(--blue-line); color:var(--ink) }
   .btn-tel:hover{ border-color:var(--blue) }
   .btn-tel svg{ color:var(--blue) }
-  .btn-consult{
-    background:linear-gradient(180deg, #4a84ff 0%, #2f6bf0 58%, #1f55cf 100%);
-    color:#fff; border-color:#1c4dc0;
-    box-shadow:0 12px 24px -16px rgba(31,85,207,.9), inset 0 1px 0 rgba(255,255,255,.28);
-  }
-  .btn-consult:hover{ filter:brightness(1.04) }
-  .btn-copy{ background:var(--blue-soft); border-color:var(--blue-line); color:var(--ink) }
-  .btn-copy:hover{ border-color:var(--blue) }
-  .btn-copy svg{ color:var(--blue) }
   .btn-sm{ min-height:38px; font-size:13px; padding:8px 12px }
-  .btn-ghost{
-    min-height:40px; padding:8px 10px; background:transparent; color:var(--muted);
-    font-size:13px; font-weight:650;
-  }
-  .btn-ghost:hover{ color:var(--ink); background:var(--paper-soft) }
   @keyframes kakaoHint{
-    0%{ box-shadow:0 12px 24px -16px rgba(170,140,0,.9), inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 0 rgba(254,229,0,.75) }
-    70%{ box-shadow:0 12px 24px -16px rgba(170,140,0,.9), inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 9px rgba(254,229,0,0) }
-    100%{ box-shadow:0 12px 24px -16px rgba(170,140,0,.9), inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 0 rgba(254,229,0,0) }
+    0%{ box-shadow:0 0 0 0 rgba(254,229,0,.75) }
+    70%{ box-shadow:0 0 0 9px rgba(254,229,0,0) }
+    100%{ box-shadow:0 0 0 0 rgba(254,229,0,0) }
   }
   .btn-kakao.is-hint{ animation:kakaoHint 1.5s ease-out 2 }
   .copy-fallback{
-    margin-top:10px; padding:11px 12px; border:1px dashed var(--line-strong);
-    border-radius:12px; background:var(--paper-soft);
+    margin-top:10px; padding:12px; border:1px dashed var(--line-2);
+    border-radius:13px; background:var(--surface);
   }
   .copy-fallback .cf-title{
     display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px;
-    margin-bottom:8px; font-size:12px; font-weight:750; color:var(--ink-2); line-height:1.45;
+    margin-bottom:8px; font-size:12px; font-weight:800; color:var(--ink-2); line-height:1.45;
   }
   .copy-fallback .cf-title span{ font-size:10.5px; font-weight:600; color:var(--muted) }
   .copy-fallback textarea{
     display:block; width:100%; resize:none; margin-bottom:8px; padding:9px 10px;
-    border:1px solid var(--line-strong); border-radius:9px;
-    background:var(--paper); color:var(--ink);
+    border:1px solid var(--line-2); border-radius:10px;
+    background:var(--card); color:var(--ink);
     font-family:var(--ui); font-size:12.5px; line-height:1.6;
     -webkit-user-select:text; user-select:text;
-    -webkit-touch-callout:default;
   }
 
-  /* ───────── 다크 밴드 (이용절차) ───────── */
-  .band-dark{
-    position:relative; overflow:hidden; color:var(--on-dark);
-    border-top:1px solid rgba(255,255,255,.08);
-    background:
-      radial-gradient(760px 340px at 84% 0%, rgba(77,134,255,.2), transparent 64%),
-      linear-gradient(172deg, #0a1725 0%, #0d2033 60%, #102741 100%);
-  }
-  .band-dark::before{
-    content:""; position:absolute; inset:0; pointer-events:none;
-    background-image:
-      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-    background-size:64px 64px;
-    -webkit-mask-image:linear-gradient(180deg, #000, transparent 92%);
-    mask-image:linear-gradient(180deg, #000, transparent 92%);
-  }
-  .band-dark > *{ position:relative; z-index:1 }
-  .steps{
-    display:grid; grid-template-columns:minmax(0,1fr); gap:0; margin-top:38px;
-    border-top:1px solid var(--navy-line);
-  }
-  @media (min-width:900px){
-    .steps{ grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:48px }
-  }
+  /* ───────── 이용절차 ───────── */
+  .steps{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin-top:32px }
+  @media (min-width:640px){ .steps{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px } }
+  @media (min-width:900px){ .steps{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:44px } }
   .step{
-    position:relative; padding:24px 4px 24px 0;
-    border-bottom:1px solid var(--navy-line);
-  }
-  @media (min-width:900px){
-    .step{ padding:26px 24px 8px 0; border-bottom:0; border-right:1px solid var(--navy-line) }
-    .step:last-child{ border-right:0; padding-right:0 }
+    position:relative; padding:22px 18px; min-width:0;
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    box-shadow:var(--shadow-sm);
   }
   .step-no{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.14em;
-    color:var(--sky);
+    display:inline-flex; align-items:center; gap:7px; padding:4px 10px; border-radius:999px;
+    background:var(--blue-soft); color:var(--blue);
+    font-size:11px; font-weight:800; letter-spacing:.08em; line-height:1.4;
   }
-  .step-no i{
-    display:block; width:22px; height:1px; background:currentColor; opacity:.6;
-  }
-  .step h3{ margin-top:12px; font-size:17px; font-weight:800; letter-spacing:-.02em; color:#fff }
-  .step p{ margin-top:8px; font-size:13.5px; line-height:1.72; color:var(--on-dark-3); max-width:28em }
-  @media (max-width:899px){
-    .step{ display:grid; grid-template-columns:1fr; padding:20px 0 }
-  }
+  .step-no i{ display:block; width:14px; height:1.5px; background:currentColor; border-radius:2px }
+  .step h3{ margin-top:14px; font-size:16.5px; font-weight:800; letter-spacing:-.02em; line-height:1.4; color:var(--ink) }
+  .step p{ margin-top:8px; font-size:13.5px; line-height:1.72; color:var(--muted) }
   .band-cta{
-    display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px;
-    margin-top:34px; padding:20px 22px; border-radius:var(--radius);
-    border:1px solid rgba(143,184,255,.24);
-    background:linear-gradient(150deg, rgba(143,184,255,.12), rgba(143,184,255,.04));
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 16px;
+    margin-top:30px; padding:20px; border-radius:18px;
+    background:var(--yellow-soft); border:1px solid var(--yellow-line);
   }
-  .band-cta p{ font-size:13.5px; line-height:1.65; color:var(--on-dark-2); min-width:0 }
-  .band-cta p b{ color:#fff; font-weight:800 }
-  .band-cta .bc-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-left:auto }
-  .band-cta .cta{ min-height:46px; padding:0 18px; font-size:14px; border-radius:11px }
+  .band-cta p{ font-size:13.5px; line-height:1.6; color:var(--ink-2); min-width:0 }
+  .band-cta p b{ color:var(--ink); font-weight:800 }
+  .bc-btns{ display:flex; flex-wrap:wrap; gap:8px }
+  .band-cta .cta{ min-height:44px; padding:0 16px; font-size:13.5px; border-radius:12px }
 
   /* ───────── FAQ ───────── */
-  .faq-list{ margin-top:32px; border-top:1px solid var(--line) }
+  .faq-list{ max-width:860px; margin:32px auto 0; display:flex; flex-direction:column; gap:10px }
   @media (min-width:900px){ .faq-list{ margin-top:44px } }
-  .faq-item{ border-bottom:1px solid var(--line) }
+  .faq-item{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    box-shadow:var(--shadow-sm); transition:border-color .15s var(--ease);
+  }
+  .faq-item[open]{ border-color:var(--line-2) }
   .faq-item summary{
-    display:flex; align-items:flex-start; gap:12px; cursor:pointer;
-    padding:20px 2px; font-size:15px; font-weight:750; letter-spacing:-.015em;
-    line-height:1.5; list-style:none;
+    display:flex; align-items:center; gap:12px; padding:17px 16px; cursor:pointer;
+    list-style:none; font-size:15px; font-weight:800; letter-spacing:-.015em; line-height:1.45; color:var(--ink);
   }
   .faq-item summary::-webkit-details-marker{ display:none }
-  .faq-item summary:hover{ color:var(--blue) }
+  .faq-item summary:hover .fq-txt{ color:var(--blue) }
   .faq-q{
-    flex:none; font-family:var(--mono); font-size:12px; font-weight:800;
-    color:var(--blue); padding-top:3px;
+    flex:none; display:grid; place-items:center; min-width:34px; height:26px; padding:0 7px;
+    border-radius:8px; background:var(--q-bg); color:var(--q-fg);
+    font-size:11px; font-weight:800; letter-spacing:.02em; line-height:1;
   }
-  .faq-item summary .fq-txt{ flex:1 1 auto; min-width:0 }
+  .fq-txt{ flex:1 1 auto; min-width:0 }
   .faq-sign{
-    flex:none; position:relative; width:20px; height:20px; margin-top:2px;
-    border-radius:50%; border:1.5px solid var(--line-strong);
-    transition:background .18s var(--ease), border-color .18s var(--ease), transform .18s var(--ease);
+    flex:none; position:relative; width:26px; height:26px; border-radius:50%;
+    border:1.5px solid var(--line-2);
+    transition:background .18s var(--ease), border-color .18s var(--ease);
   }
   .faq-sign::before,.faq-sign::after{
-    content:""; position:absolute; left:50%; top:50%; background:var(--ink-2);
-    border-radius:1px; transform:translate(-50%,-50%);
-    transition:opacity .18s var(--ease), background .18s var(--ease);
+    content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    background:var(--ink-2); border-radius:2px; transition:opacity .18s var(--ease), background .18s var(--ease);
   }
-  .faq-sign::before{ width:9px; height:1.6px }
-  .faq-sign::after{ width:1.6px; height:9px }
-  .faq-item[open] .faq-sign{ background:var(--blue); border-color:var(--blue) }
-  .faq-item[open] .faq-sign::before,.faq-item[open] .faq-sign::after{ background:#fff }
+  .faq-sign::before{ width:11px; height:1.8px }
+  .faq-sign::after{ width:1.8px; height:11px }
+  .faq-item[open] .faq-sign{ background:var(--btn-bg); border-color:var(--btn-bg) }
+  .faq-item[open] .faq-sign::before{ background:var(--btn-ink) }
   .faq-item[open] .faq-sign::after{ opacity:0 }
-  .faq-a{
-    padding:0 2px 22px 30px; font-size:14px; line-height:1.8; color:var(--muted);
-    max-width:52em;
-  }
-  .faq-a b{ color:var(--ink-2); font-weight:750 }
-  .faq-a .faq-a-note{
-    display:block; margin-top:8px; font-size:12px; color:var(--muted);
+  .faq-a{ padding:0 16px 18px 62px; font-size:13.5px; line-height:1.78; color:var(--muted) }
+  @media (max-width:520px){ .faq-a{ padding:0 16px 16px } }
+  .faq-a b{ color:var(--ink); font-weight:800 }
+  .faq-a-note{
+    display:block; margin-top:9px; padding:10px 12px; border-radius:10px;
+    background:var(--surface); font-size:12.5px; line-height:1.65; color:var(--ink-2);
   }
 
-  /* ───────── 상담 섹션 ───────── */
-  .contact{
-    position:relative; overflow:hidden; color:var(--on-dark);
-    background:
-      radial-gradient(700px 360px at 20% -10%, rgba(77,134,255,.26), transparent 66%),
-      linear-gradient(160deg, #08131f 0%, #0d2136 62%, #12304d 100%);
-  }
-  .contact-in{
-    display:grid; grid-template-columns:minmax(0,1fr); gap:28px;
-    padding:56px 0 60px;
-  }
+  /* ───────── 상담 문의 ───────── */
+  .contact{ background:var(--paper) }
+  .contact-in{ display:grid; grid-template-columns:minmax(0,1fr); gap:24px }
   @media (min-width:920px){
-    .contact-in{ grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:48px; align-items:center; padding:80px 0 84px }
+    .contact-in{ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:center; gap:40px }
   }
-  .contact h2{
-    font-size:clamp(24px, 4vw, 38px); line-height:1.24; font-weight:850; letter-spacing:-.03em; color:#fff;
-  }
-  .contact h2 .hl{ color:var(--sky) }
-  .contact p{ margin-top:14px; font-size:14.5px; line-height:1.8; color:var(--on-dark-2); max-width:34em }
-  .contact-btns{ display:flex; flex-wrap:wrap; gap:10px; margin-top:26px }
+  .contact-lead .s-title{ margin-top:0 }
+  .contact-lead .s-lead{ margin-top:14px }
+  .lead-em{ color:var(--ink); font-weight:800 }
+  .contact-btns{ display:flex; flex-wrap:wrap; gap:10px; margin-top:24px }
   .contact-card{
-    border-radius:20px; border:1px solid rgba(255,255,255,.14);
-    background:linear-gradient(165deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
-    box-shadow:0 40px 70px -50px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.14);
-    padding:22px;
+    display:flex; flex-direction:column; padding:8px 16px; min-width:0;
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    box-shadow:var(--shadow);
   }
   .contact-row{
-    display:flex; align-items:center; gap:12px; padding:13px 0;
-    border-bottom:1px dashed rgba(255,255,255,.14);
+    display:flex; align-items:center; gap:12px; padding:13px 4px;
+    border-bottom:1px solid var(--line); min-width:0;
   }
-  .contact-row:first-child{ padding-top:0 }
-  .contact-row:last-child{ border-bottom:0; padding-bottom:0 }
+  .contact-row:last-child{ border-bottom:0 }
   .cr-ico{
-    flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:10px;
-    background:rgba(143,184,255,.14); color:var(--sky);
+    flex:none; display:grid; place-items:center; width:40px; height:40px; border-radius:12px;
+    background:var(--blue-soft); color:var(--blue);
   }
-  .cr-txt{ min-width:0 }
-  .cr-k{ display:block; font-size:11px; font-weight:700; letter-spacing:.04em; color:var(--on-dark-3) }
-  .cr-v{
-    display:block; margin-top:1px; font-size:15px; font-weight:800; letter-spacing:-.01em; color:#fff;
-    overflow-wrap:anywhere;
-  }
-  .cr-v.mono{ font-family:var(--mono); letter-spacing:-.02em }
-  .cr-v a{ border-bottom:1px solid rgba(255,255,255,.32) }
+  .contact-row:nth-child(2) .cr-ico{ background:var(--yellow-soft); color:#b57f00 }
+  .contact-row:nth-child(3) .cr-ico{ background:var(--coral-soft); color:var(--coral-ink) }
+  .cr-txt{ display:flex; flex-direction:column; gap:1px; min-width:0 }
+  .cr-k{ font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.4 }
+  .cr-v{ font-size:14px; font-weight:800; color:var(--ink); overflow-wrap:anywhere }
+  .cr-v a:hover{ text-decoration:underline }
 
-  /* ───────── 간편 상담 문의 폼 ───────── */
-  .contact-in{ padding-bottom:28px }
-  @media (min-width:920px){ .contact-in{ padding-bottom:38px } }
-
-  #consult{ scroll-margin-top:calc(var(--header-h) + 24px) }
-  .consult{ padding-bottom:6px }
-
+  /* 간편 상담 문의 폼 */
+  .consult{ margin-top:28px }
+  @media (min-width:920px){ .consult{ margin-top:40px } }
   .consult-card{
-    position:relative; border-radius:22px; padding:24px 20px 26px;
-    background:var(--paper); color:var(--ink);
-    border:1px solid rgba(255,255,255,.16);
-    box-shadow:0 44px 80px -44px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.5);
+    background:var(--card); border:1.5px solid var(--line); border-radius:22px;
+    padding:22px 16px 20px; min-width:0; box-shadow:var(--shadow);
   }
-  @media (min-width:720px){ .consult-card{ padding:32px 34px 30px } }
-
+  @media (min-width:720px){ .consult-card{ padding:32px 34px 28px } }
   .consult-head{ margin-bottom:18px }
-  .ci-kicker{
-    display:flex; align-items:center; gap:8px;
-    font-family:var(--mono); font-size:10.5px; font-weight:700; letter-spacing:.16em;
-    text-transform:uppercase; color:var(--blue);
+  .ci-kicker{ font-size:11.5px; font-weight:800; letter-spacing:.1em; color:var(--blue); text-transform:uppercase }
+  .consult-head h3{ margin-top:6px; font-size:21px; font-weight:900; letter-spacing:-.025em; color:var(--ink) }
+  .consult-head p{ margin-top:6px; font-size:13.5px; line-height:1.65; color:var(--muted) }
+  .ci-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; min-width:0 }
+  @media (min-width:680px){
+    .consult-card .ci-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px }
   }
-  .ci-kicker::before{ content:""; flex:none; width:20px; height:1px; background:currentColor; opacity:.6 }
-  .consult-card .consult-head h3{
-    margin-top:8px; font-size:clamp(19px,3.4vw,24px); line-height:1.35;
-    font-weight:850; letter-spacing:-.025em; color:var(--ink);
-  }
-  .consult-card .consult-head p{
-    margin-top:7px; max-width:none; font-size:13px; line-height:1.7; color:var(--muted);
-  }
-
-  .consult-card .ci-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:4px }
-  @media (min-width:680px){ .consult-card .ci-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px } }
   .ci-span{ grid-column:1 / -1 }
-  .ci-field{ display:flex; flex-direction:column; gap:6px; min-width:0 }
-  .ci-label{ display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:750; color:var(--ink-2) }
-  .ci-tag{
-    font-style:normal; font-size:10px; font-weight:800; letter-spacing:.02em;
-    padding:2px 6px; border-radius:999px; line-height:1.5;
+  .ci-field,.ci-consent{ display:flex; flex-direction:column; gap:6px; min-width:0 }
+  .ci-label{ display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--ink) }
+  .ci-tag{ font-style:normal; font-size:10px; font-weight:800; padding:2px 6px; border-radius:6px; line-height:1.3 }
+  .ci-tag.req{ background:var(--yellow-soft); color:var(--yellow-ink) }
+  .ci-tag.opt{ background:var(--surface); color:var(--muted) }
+  .ci-input{
+    width:100%; min-width:0; height:48px; padding:0 14px; border-radius:12px;
+    border:1.5px solid var(--line-2); background:var(--card); color:var(--ink);
+    font-family:var(--ui); font-size:15px; font-weight:600; outline:none;
+    transition:border-color .15s var(--ease), box-shadow .15s var(--ease);
   }
-  .ci-tag.req{ color:#c8392d; background:rgba(216,72,60,.1) }
-  .ci-tag.opt{ color:var(--muted); background:var(--paper-2) }
-  @media (prefers-color-scheme: dark){
-    .ci-tag.req{ color:#ff9d93; background:rgba(255,143,132,.13) }
-    .ci-tag.opt{ color:var(--on-dark-3); background:rgba(255,255,255,.08) }
-  }
-
-  .consult-card .ci-input,
-  .consult-card textarea{
-    width:100%; font-family:inherit; font-size:15px; font-weight:600; color:var(--ink);
-    background:var(--paper-soft); border:1.5px solid var(--line); border-radius:12px;
-    padding:12px 14px; line-height:1.5; -webkit-appearance:none; appearance:none;
-    transition:border-color .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease);
-  }
-  .consult-card textarea{ resize:vertical; min-height:88px; font-weight:500; line-height:1.66 }
-  .consult-card .ci-input::placeholder,
-  .consult-card textarea::placeholder{ color:var(--muted); font-weight:500 }
-  .consult-card .ci-input:focus,
-  .consult-card textarea:focus{
-    outline:none; border-color:var(--blue); background:var(--paper);
-    box-shadow:0 0 0 3px rgba(47,107,240,.18);
-  }
-  .ci-field.has-error .ci-input,
-  .ci-field.has-error textarea{ border-color:#e0554a; background:rgba(224,85,74,.055) }
-  .ci-err{ font-size:11.5px; font-weight:650; line-height:1.5; color:#c8392d }
-  @media (prefers-color-scheme: dark){ .ci-err{ color:#ff9d93 } }
-  .ci-err:empty{ display:none }
-
-  .ci-cond{ display:flex; flex-direction:column; gap:8px }
+  .ci-input::placeholder{ color:var(--muted-2); font-weight:400 }
+  .ci-input:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(47,107,240,.16) }
+  textarea.ci-input{ height:auto; min-height:96px; padding:12px 14px; line-height:1.6; resize:vertical }
+  .ci-cond{ display:flex; flex-direction:column; gap:8px; min-width:0 }
   @media (min-width:620px){
     .ci-cond{ flex-direction:row; align-items:stretch }
     .ci-cond .ci-input{ flex:1 1 auto; min-width:0 }
   }
   .ci-load{
     flex:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    min-height:48px; padding:0 14px; border-radius:12px; cursor:pointer;
-    border:1.5px solid var(--blue-line); background:var(--blue-soft);
-    color:var(--blue-deep); font-size:12.5px; font-weight:800; letter-spacing:-.01em;
-    transition:border-color .18s var(--ease), background .18s var(--ease), transform .1s var(--ease);
+    min-height:48px; padding:0 14px; border-radius:12px;
+    border:1.5px solid var(--line-2); background:var(--surface); color:var(--ink);
+    font-size:12.5px; font-weight:800; cursor:pointer; white-space:nowrap;
+    transition:border-color .15s var(--ease);
   }
-  .ci-load:hover{ border-color:var(--blue) }
-  .ci-load:active{ transform:scale(.985) }
-  .ci-load svg{ flex:none }
-  .ci-hint{ font-size:11.5px; font-weight:650; line-height:1.5; color:var(--blue) }
-
-  .ci-consent{ display:flex; flex-direction:column; gap:6px; margin-top:2px; min-width:0 }
-  .ci-chk{ display:flex; align-items:flex-start; gap:10px; cursor:pointer }
-  .ci-chk input[type="checkbox"]{
-    flex:none; width:19px; height:19px; margin:2px 0 0; accent-color:var(--blue); cursor:pointer;
+  .ci-load:hover{ border-color:var(--ink) }
+  .ci-load svg{ flex:none; color:var(--blue) }
+  .ci-hint{ font-size:11.5px; font-weight:700; color:var(--blue); line-height:1.5 }
+  .ci-err{ font-size:11.5px; font-weight:700; color:#d6453d; line-height:1.5 }
+  .ci-field.has-error .ci-input{ border-color:#e0524a; box-shadow:0 0 0 3px rgba(224,82,74,.14) }
+  .ci-consent{ gap:8px }
+  .ci-chk{
+    display:flex; align-items:flex-start; gap:8px; cursor:pointer;
+    font-size:12.5px; font-weight:600; color:var(--ink-2); line-height:1.5;
   }
-  .ci-chk-txt{ font-size:12.5px; line-height:1.65; font-weight:650; color:var(--ink-2) }
-  .ci-chk-txt b{ color:var(--blue-deep); font-weight:850 }
-  .ci-privacy{ margin-left:29px }
-  .ci-privacy summary{
-    display:inline-flex; align-items:center; gap:4px; cursor:pointer; list-style:none;
-    font-size:11.5px; font-weight:700; color:var(--muted);
+  .ci-chk input[type="checkbox"]{ flex:none; width:19px; height:19px; margin:1px 0 0; accent-color:var(--blue) }
+  .ci-chk-txt b{ color:var(--ink); font-weight:800 }
+  .ci-privacy{ font-size:12px; color:var(--muted); background:var(--surface); border-radius:11px; padding:9px 12px }
+  .ci-privacy summary{ cursor:pointer; font-weight:700; color:var(--ink-2) }
+  .ci-privacy ul{
+    margin-top:8px; padding-left:14px; list-style:disc;
+    display:flex; flex-direction:column; gap:3px; line-height:1.6;
   }
-  .ci-privacy summary::-webkit-details-marker{ display:none }
-  .ci-privacy summary::after{ content:"+"; font-weight:800; font-size:12px; line-height:1 }
-  .ci-privacy[open] summary::after{ content:"–" }
-  .ci-privacy ul{ margin-top:7px; display:grid; gap:4px }
-  .ci-privacy li{ position:relative; padding-left:9px; font-size:11.5px; line-height:1.65; color:var(--muted) }
-  .ci-privacy li::before{ content:"·"; position:absolute; left:0; top:0 }
-
+  .ci-honey{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0 }
   .ci-submit{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    width:100%; max-width:420px; margin:18px auto 0;
-    min-height:54px; padding:0 24px; border-radius:14px; border:0; cursor:pointer;
-    background:linear-gradient(180deg,#4a86ff,#2f6bf0 60%,#2559d6); color:#fff;
-    font-family:inherit; font-size:15.5px; font-weight:850; letter-spacing:-.01em;
-    box-shadow:0 18px 34px -22px rgba(47,107,240,.95), inset 0 1px 0 rgba(255,255,255,.28);
-    transition:transform .1s var(--ease), filter .18s var(--ease), opacity .18s var(--ease);
+    position:relative; display:flex; align-items:center; justify-content:center; gap:9px;
+    width:100%; min-height:54px; margin-top:18px; padding:0 18px; border:0; border-radius:14px;
+    background:var(--btn-bg); color:var(--btn-ink);
+    font-size:16px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+    transition:filter .15s var(--ease), transform .1s var(--ease), opacity .15s var(--ease);
   }
-  .ci-submit:hover{ filter:brightness(1.06) }
+  .ci-submit:hover{ filter:brightness(1.14) }
   .ci-submit:active{ transform:scale(.99) }
-  .ci-submit[disabled]{ opacity:.62; cursor:progress; filter:none }
-  .ci-submit .ci-sp{
-    display:none; flex:none; width:15px; height:15px; border-radius:50%;
-    border:2px solid rgba(255,255,255,.42); border-top-color:#fff;
-    animation:ciSpin .8s linear infinite;
+  .ci-submit:disabled{ opacity:.62; cursor:default }
+  .ci-sp{
+    display:none; width:18px; height:18px; border-radius:50%;
+    border:2.5px solid currentColor; border-right-color:transparent;
+    animation:spin .7s linear infinite;
   }
   .ci-submit.is-loading .ci-sp{ display:block }
-  @keyframes ciSpin{ to{ transform:rotate(360deg) } }
-
-  .consult-card .ci-status{
-    margin-top:12px; max-width:none; text-align:center;
-    font-size:12px; line-height:1.65; font-weight:650; color:var(--muted);
-  }
-  .consult-card .ci-status.is-error{ color:#c8392d }
-  @media (prefers-color-scheme: dark){ .consult-card .ci-status.is-error{ color:#ff9d93 } }
-  .consult-card .ci-status:empty{ display:none }
-
-  .consult-card .ci-submit-hint{
-    margin:10px auto 0; max-width:420px; text-align:center;
-    font-size:11.5px; line-height:1.6; color:var(--muted);
-  }
-
+  @keyframes spin{ to{ transform:rotate(360deg) } }
+  .ci-submit-hint{ margin-top:10px; text-align:center; font-size:12px; color:var(--muted); line-height:1.55 }
+  .ci-status{ margin-top:8px; text-align:center; font-size:12.5px; font-weight:700; color:var(--ink-2) }
+  .ci-status.is-error{ color:#d6453d }
   .ci-fallback{
-    margin-top:14px; padding:14px 16px; border-radius:14px;
-    border:1.5px dashed rgba(224,85,74,.42); background:rgba(224,85,74,.06);
+    margin-top:12px; padding:14px; border-radius:14px;
+    background:var(--coral-soft); border:1px solid var(--coral-line);
+    font-size:12.5px; line-height:1.65; color:var(--ink-2);
   }
-  .consult-card .ci-fallback p{
-    margin-top:0; max-width:none; font-size:12.5px; line-height:1.7; color:var(--ink-2);
+  .ci-fallback b{ color:var(--ink); font-weight:800 }
+  .fb-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+  .fb-kakao,.fb-tel{
+    display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 14px;
+    border-radius:10px; font-size:12.5px; font-weight:800;
   }
-  .consult-card .ci-fallback p b{ color:var(--ink); font-weight:800 }
-  .ci-fallback .fb-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
-  .ci-fallback .fb-btns a{
-    display:inline-flex; align-items:center; gap:6px; min-height:42px; padding:0 14px; border-radius:10px;
-    font-size:12.5px; font-weight:800; color:var(--ink);
-    border:1.5px solid var(--line-strong); background:var(--paper-soft);
-  }
-  .ci-fallback .fb-btns a.fb-kakao{ background:#fee500; border-color:#e6cf00; color:#191600 }
-  .ci-fallback .fb-btns a.fb-tel{ background:var(--paper) }
-  .ci-fallback .fb-btns a svg{ flex:none }
-  .ci-honey{ position:absolute !important; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none }
-
-  .consult-done{ display:flex; flex-direction:column; align-items:center; text-align:center; padding:44px 24px 40px }
-  .consult-done .done-ico{
-    display:grid; place-items:center; width:58px; height:58px; border-radius:50%;
-    background:var(--blue-soft); color:var(--blue); box-shadow:0 0 0 7px rgba(47,107,240,.07);
-  }
-  .consult-done h3{
-    margin-top:16px; font-size:clamp(19px,3.2vw,22px); line-height:1.4;
-    font-weight:850; letter-spacing:-.025em; color:var(--ink);
-  }
-  .consult-card.consult-done p{
-    margin-top:8px; max-width:30em; font-size:13.5px; line-height:1.78; color:var(--muted);
-  }
-  .consult-done .done-btns{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:22px; width:100%; max-width:420px }
-  @media (min-width:480px){
-    .consult-done .done-btns .btn{ width:auto; flex:1 1 0; min-width:170px; }
-  }
-
-  /* 견적 카드에서 상담 폼으로 (버튼은 .btn-consult) */
+  .fb-kakao{ background:#fee500; color:#191919 }
+  .fb-tel{ background:var(--card); border:1.5px solid var(--line-2); color:var(--ink) }
+  .consult-done{ text-align:center; padding:40px 20px }
+  .done-ico{ display:inline-grid; place-items:center; width:58px; height:58px; border-radius:50%; background:var(--mint-soft); color:#0e9f76 }
+  .consult-done h3{ margin-top:14px; font-size:20px; font-weight:900; letter-spacing:-.02em; color:var(--ink) }
+  .consult-done p{ margin-top:8px; font-size:13.5px; line-height:1.7; color:var(--muted) }
+  .done-btns{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:18px }
+  .done-btns .btn{ width:auto; min-height:44px; padding:0 18px; font-size:13.5px }
 
   /* ───────── 푸터 ───────── */
   .footer{
-    background:var(--navy-950); color:var(--on-dark-3);
-    border-top:1px solid rgba(255,255,255,.08);
-    padding:32px 0 calc(18px + env(safe-area-inset-bottom));
-    font-size:12px; line-height:1.7;
+    background:var(--surface-2); border-top:1px solid var(--line);
+    padding:32px 0 calc(28px + env(safe-area-inset-bottom)); color:var(--ink-2);
   }
-  .foot-top{
-    display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px;
-    padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid rgba(255,255,255,.08);
-  }
-  .foot-brand{ display:flex; align-items:center; gap:10px; min-width:0 }
-  .foot-brand b{ font-size:14px; font-weight:850; letter-spacing:-.02em; color:#fff }
-  .foot-brand span{ font-size:11.5px; color:var(--on-dark-3) }
-  .foot-links{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin-left:auto }
+  @media (min-width:900px){ .footer{ padding:44px 0 36px } }
+  .foot-top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px }
+  .foot-brand{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; min-width:0 }
+  .foot-brand .brand-mark{ width:32px; height:32px; font-size:11px; border-radius:9px }
+  .foot-brand b{ font-size:15.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink) }
+  .foot-brand span:last-child{ font-size:12px; color:var(--muted) }
+  .foot-links{ display:flex; flex-wrap:wrap; gap:8px }
   .foot-links a{
-    font-size:12px; font-weight:650; color:var(--on-dark-2);
-    border-bottom:1px solid rgba(255,255,255,.2);
+    display:inline-flex; align-items:center; min-height:38px; padding:0 14px;
+    border-radius:999px; border:1.5px solid var(--line-2); background:var(--card);
+    font-size:12.5px; font-weight:800; color:var(--ink);
   }
-  .foot-links a.foot-kakao{
-    display:inline-flex; align-items:center; gap:5px; color:#191600; font-weight:800;
-    padding:4px 10px; border-radius:999px; border:1px solid #e6cf00; background:#fee500;
+  .foot-links a.foot-kakao{ background:#fee500; border-color:#ebd000; color:#191919 }
+  .foot-info{
+    display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:20px; padding-top:18px;
+    border-top:1px solid var(--line); font-size:12px; color:var(--muted);
   }
-  .foot-info{ display:flex; flex-wrap:wrap; gap:4px 16px }
-  .foot-info span{ white-space:nowrap }
-  .foot-info b{ color:var(--on-dark-2); font-weight:700 }
-  .foot-note{ margin-top:12px; max-width:60em; color:#7f93aa }
-  .foot-copy{ margin-top:14px; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:#64798f }
+  .foot-info b{ color:var(--ink-2); font-weight:700 }
+  .foot-note{ margin-top:12px; max-width:760px; font-size:11.5px; line-height:1.65; color:var(--muted-2) }
+  .foot-copy{ margin-top:14px; font-size:11px; letter-spacing:.06em; color:var(--muted-2) }
 
-  /* ───────── 모바일 하단 고정 바 ───────── */
+  /* ───────── 모바일 하단 고정 상담 바 ───────── */
   .dock{ display:none }
   @media (max-width:899px){
-    body{ padding-bottom:calc(78px + env(safe-area-inset-bottom)) }
+    body{ padding-bottom:calc(82px + env(safe-area-inset-bottom)) }
     .dock{
+      display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:8px;
       position:fixed; left:0; right:0; bottom:0; z-index:70;
-      display:flex; gap:8px;
       padding:8px 12px calc(8px + env(safe-area-inset-bottom));
-      background:rgba(9,20,34,.94);
+      background:var(--header-bg);
       -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
-      border-top:1px solid rgba(255,255,255,.12);
-      box-shadow:0 -12px 30px -20px rgba(0,0,0,.85);
+      border-top:1px solid var(--line);
     }
     .dock-btn{
-      flex:1 1 0; display:flex; align-items:center; justify-content:center; gap:7px;
-      min-width:0; min-height:46px; padding:9px 8px; border-radius:11px;
-      font-size:13.5px; font-weight:800; letter-spacing:-.01em;
+      display:flex; align-items:center; justify-content:center; gap:7px;
+      min-height:48px; border-radius:13px;
+      font-size:14px; font-weight:800; letter-spacing:-.01em;
     }
-    .dock-tel{
-      background:rgba(255,255,255,.08); color:var(--on-dark);
-      border:1.5px solid rgba(255,255,255,.22);
-    }
-    .dock-tel svg{ color:var(--sky-strong) }
-    .dock-kakao{
-      flex:1.25 1 0; background:#fee500; color:#191600; border:1.5px solid #e6cf00;
-    }
+    .dock-tel{ background:var(--card); border:1.5px solid var(--line-2); color:var(--ink) }
+    .dock-tel svg{ color:var(--blue) }
+    .dock-kakao{ background:#fee500; border:1.5px solid #ebd000; color:#191919 }
   }
 
   /* ───────── 토스트 ───────── */
   .toast{
-    position:fixed; left:50%; bottom:calc(92px + env(safe-area-inset-bottom)); z-index:80;
-    transform:translate(-50%, 10px); max-width:calc(100vw - 30px); width:max-content;
-    padding:11px 16px; border-radius:14px;
-    background:#0a1725; color:#f2f6fc; border:1px solid rgba(143,184,255,.4);
-    font-size:13px; font-weight:650; line-height:1.5; text-align:center;
-    box-shadow:0 18px 38px -16px rgba(0,0,0,.6);
-    opacity:0; pointer-events:none; transition:opacity .2s var(--ease), transform .2s var(--ease);
+    position:fixed; left:50%; bottom:calc(92px + env(safe-area-inset-bottom)); z-index:90;
+    transform:translate(-50%, 14px); max-width:calc(100vw - 32px);
+    padding:11px 16px; border-radius:14px; background:#191919; color:#ffffff;
+    font-size:13px; font-weight:700; line-height:1.5; text-align:center;
+    box-shadow:0 16px 34px -18px rgba(0,0,0,.6);
+    opacity:0; pointer-events:none;
+    transition:opacity .2s var(--ease), transform .2s var(--ease);
   }
   .toast.show{ opacity:1; transform:translate(-50%, 0) }
   @media (min-width:900px){ .toast{ bottom:26px } }
 
   @media (prefers-reduced-motion: reduce){
-    *{ transition:none !important; animation:none !important }
     html{ scroll-behavior:auto }
+    *,*::before,*::after{
+      animation-duration:.001ms !important; animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
   }
 </style>
 </head>
@@ -1146,48 +1052,40 @@
 
 <!-- ══════════ 헤더 ══════════ -->
 <header class="header">
-  <div class="wrap">
-    <div class="header-in">
-      <a class="brand" href="#top" aria-label="DSP커뮤니케이션 홈으로">
-        <span class="brand-mark" aria-hidden="true">DSP</span>
-        <span class="brand-txt">
-          <span class="brand-name">DSP커뮤니케이션</span>
-          <span class="brand-sub">NEW CAR LEASE &amp; RENTAL</span>
-        </span>
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="DSP커뮤니케이션 홈으로">
+      <span class="brand-mark" aria-hidden="true">DSP</span>
+      <span class="brand-txt">
+        <span class="brand-name">DSP커뮤니케이션</span>
+        <span class="brand-sub">신차 장기렌트 · 오토리스</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <a class="h-btn h-tel" href="tel:01094919310" aria-label="전화 상담 010-9491-9310">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5.2 4h3.4l1.6 4-2 1.5a12.3 12.3 0 0 0 5.9 5.9l1.5-2 4 1.6v3.4c0 1-.8 1.8-1.8 1.7C11 20.7 3.3 13 3.5 5.8 3.5 4.8 4.3 4 5.2 4Z"/>
+        </svg>
+        <span class="h-label">전화 상담</span>
       </a>
-      <div class="header-right">
-        <nav class="nav" id="nav" aria-label="주요 메뉴">
-          <a href="#about">소개</a>
-          <a href="#quote">간편견적</a>
-          <a href="#contact">상담문의</a>
-          <a href="#process">이용절차</a>
-          <a href="#faq">자주묻는질문</a>
-        </nav>
-        <div class="header-actions">
-        <a class="h-btn h-tel" href="tel:01094919310" aria-label="전화 상담 010-9491-9310">
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5.2 4h3.4l1.6 4-2 1.5a12.3 12.3 0 0 0 5.9 5.9l1.5-2 4 1.6v3.4c0 1-.8 1.8-1.8 1.7C11 20.7 3.3 13 3.5 5.8 3.5 4.8 4.3 4 5.2 4Z"/>
-          </svg>
-          <span class="h-label">전화</span>
-        </a>
-        <a class="h-btn h-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor">
-            <path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/>
-          </svg>
-          <span class="h-label">카톡 상담</span>
-        </a>
-        </div>
-      </div>
+      <a class="h-btn h-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오픈채팅 상담">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
+          <path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/>
+        </svg>
+        <span class="h-label">카톡 상담</span>
+      </a>
     </div>
   </div>
-  <div class="nav-strip" role="navigation" aria-label="간편 이동">
-    <a href="#about">소개</a>
-    <a href="#compare">렌트vs리스</a>
-    <a href="#quote">간편견적</a>
-    <a href="#contact">상담문의</a>
-    <a href="#process">이용절차</a>
-    <a href="#faq">자주묻는질문</a>
-  </div>
+  <nav class="nav-strip" id="nav" aria-label="주요 메뉴">
+    <div class="wrap nav-strip-in">
+      <a href="#about">소개</a>
+      <a href="#popular">지금 인기</a>
+      <a href="#quote">간편견적</a>
+      <a href="#contact">상담문의</a>
+      <a href="#compare">렌트vs리스</a>
+      <a href="#process">이용절차</a>
+      <a href="#faq">자주묻는질문</a>
+    </div>
+  </nav>
 </header>
 
 <main id="top">
@@ -1196,233 +1094,182 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="hero-in">
-        <div>
-          <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>신차 장기렌트 · 리스 전문 중개</p>
-          <h1 id="hero-title">
-            차는 고르셨으니,<br>
-            이제 <span class="hl">조건</span>을 비교할 차례입니다
-          </h1>
-          <p class="hero-sub">
-            같은 차라도 어느 금융사·렌트사에서 진행하느냐에 따라 <strong>월 납입액과 만기 조건</strong>이 달라집니다.
-            DSP커뮤니케이션은 조건을 같은 기준으로 나란히 놓고, 초기비용부터 만기까지 함께 계산해 드립니다.
-          </p>
-          <div class="hero-cta">
-            <a class="cta cta-primary" href="#quote">
-              간편 견적 내보기
-              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h13M13 6.5l5.5 5.5L13 17.5"/>
-              </svg>
-            </a>
-            <a class="cta cta-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
-                <path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/>
-              </svg>
-              카카오톡 무료 상담
-            </a>
-          </div>
-          <ul class="hero-facts">
-            <li class="hero-fact">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.5l3 3 6.5-7"/></svg>
-              전 금융사·렌트사 비교
-            </li>
-            <li class="hero-fact">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.5l3 3 6.5-7"/></svg>
-              초기비용 0원 설계
-            </li>
-            <li class="hero-fact">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.5l3 3 6.5-7"/></svg>
-              개인 · 법인 비용처리
-            </li>
-            <li class="hero-fact">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.5l3 3 6.5-7"/></svg>
-              전국 출고 · 사후관리
-            </li>
-          </ul>
+        <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>신차 장기렌트 · 오토리스 전문 중개</p>
+        <h1 id="hero-title">사업자·개인 신차 장기렌트·오토리스,<br><span class="hl">한눈에 비교하는 최저가 견적</span></h1>
+        <p class="hero-sub">
+          같은 차라도 어느 금융사·렌트사에서 진행하느냐에 따라 <strong>월 납입액과 만기 조건</strong>이 달라집니다.
+          DSP커뮤니케이션은 조건을 같은 기준으로 나란히 놓고, 초기비용부터 만기까지 함께 계산해 드립니다.
+        </p>
+        <div class="hero-cta">
+          <a class="cta cta-primary" href="#quote">
+            간편 견적 내보기
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h13M13 6.5l5.5 5.5L13 17.5"/>
+            </svg>
+          </a>
+          <a class="cta cta-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+              <path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/>
+            </svg>
+            카카오톡 무료 상담
+          </a>
         </div>
+        <ul class="hero-facts">
+          <li class="hero-fact">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.5l3 3 6.5-7"/></svg>
+            전 금융사·렌트사 조건 비교
+          </li>
+          <li class="hero-fact">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.5l3 3 6.5-7"/></svg>
+            초기비용 0원 설계
+          </li>
+          <li class="hero-fact">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.5l3 3 6.5-7"/></svg>
+            개인 · 법인 비용처리
+          </li>
+          <li class="hero-fact">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.5l3 3 6.5-7"/></svg>
+            전국 출고 · 사후관리
+          </li>
+        </ul>
+      </div>
 
-        <aside class="hero-card" aria-label="상담 한 번으로 받아보는 내용">
-          <div class="hero-card-head">
-            <span class="hc-title">상담 한 번으로 받아보는 것</span>
-            <span class="hc-badge">FREE</span>
-          </div>
-          <ul class="hc-list">
-            <li class="hc-item">
-              <span class="hc-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>
-                </svg>
-              </span>
-              <span class="hc-txt"><b>금융사별 월 납입액 비교</b><span>같은 차종·같은 조건으로 여러 곳의 조건을 나란히</span></span>
-            </li>
-            <li class="hc-item">
-              <span class="hc-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="6" width="18" height="12" rx="2.4"/><path d="M3 10.5h18"/>
-                </svg>
-              </span>
-              <span class="hc-txt"><b>초기비용 0원 조건</b><span>보증금 없이 시작하는 조건과, 낮추고 나눠 내는 조건</span></span>
-            </li>
-            <li class="hc-item">
-              <span class="hc-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3l7 3v5c0 4.5-2.9 8.1-7 10-4.1-1.9-7-5.5-7-10V6l7-3Z"/><path d="M8.6 12.2l2.3 2.3 4.5-4.8"/>
-                </svg>
-              </span>
-              <span class="hc-txt"><b>사업자 비용처리 정리</b><span>장기렌트·리스의 세무 처리 차이와 한도까지</span></span>
-            </li>
-            <li class="hc-item">
-              <span class="hc-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 7h9M4 12h13M4 17h7"/><path d="M17.5 15.5l2 2 3.5-4"/>
-                </svg>
-              </span>
-              <span class="hc-txt"><b>만기 반납·인수 총비용</b><span>월 납입액만이 아니라 계약 전체로 비교</span></span>
-            </li>
-          </ul>
-          <div class="hero-card-foot">
-            <span>문의</span><b>010-9491-9310</b><span>·</span><b>카카오톡 오픈채팅</b>
-          </div>
-        </aside>
+      <!-- 오프린트미형 가로 배너 3종 -->
+      <div class="banners" aria-label="추천 바로가기">
+        <a class="banner banner-yellow" href="#quote" data-preset="productType:rent;upfront:none;term:48" data-target="#quote">
+          <span class="bn-tag">초기비용 0원</span>
+          <strong class="bn-title">무보증 장기렌트</strong>
+          <span class="bn-sub">보증금 없이 월 납입만으로 시작</span>
+          <span class="bn-link">조건 보기
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5"/></svg>
+          </span>
+          <svg class="bn-art" viewBox="0 0 124 92" aria-hidden="true">
+            <circle cx="92" cy="48" r="34" fill="#ffffff" opacity=".42"/>
+            <circle cx="92" cy="48" r="34" fill="none" stroke="#ffffff" stroke-width="3" opacity=".7"/>
+            <text x="92" y="56" text-anchor="middle" font-size="32" font-weight="900" fill="#191919" opacity=".82">0</text>
+            <text x="92" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#191919" opacity=".6">원</text>
+            <circle cx="40" cy="20" r="5" fill="#ffffff" opacity=".6"/>
+            <circle cx="116" cy="24" r="3" fill="#ffffff" opacity=".5"/>
+          </svg>
+        </a>
+        <a class="banner banner-blue" href="#about">
+          <span class="bn-tag">1:1 최저가 비교</span>
+          <strong class="bn-title">주요 금융사 최저가 비교</strong>
+          <span class="bn-sub">같은 조건으로 나란히 놓고 비교</span>
+          <span class="bn-link">비교 기준 보기
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5"/></svg>
+          </span>
+          <svg class="bn-art" viewBox="0 0 124 92" aria-hidden="true">
+            <rect x="54" y="52" width="13" height="26" rx="4" fill="#ffffff" opacity=".42"/>
+            <rect x="73" y="36" width="13" height="42" rx="4" fill="#ffffff" opacity=".64"/>
+            <rect x="92" y="20" width="13" height="58" rx="4" fill="#ffffff" opacity=".9"/>
+            <path d="M58 42 L84 24 L98 30 L114 12" fill="none" stroke="#ffd75e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M104 12 L114 12 L114 22" fill="none" stroke="#ffd75e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="banner banner-coral" href="#quote" data-preset="customerType:corp" data-target="#quote">
+          <span class="bn-tag">절세 가이드</span>
+          <strong class="bn-title">개인·법인 맞춤 절세</strong>
+          <span class="bn-sub">운행일지 · 감가상각 · 연두색 번호판까지</span>
+          <span class="bn-link">세무 팁 보기
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5"/></svg>
+          </span>
+          <svg class="bn-art" viewBox="0 0 124 92" aria-hidden="true">
+            <path d="M92 10l28 10v20c0 18-11 31-28 38-17-7-28-20-28-38V20l28-10Z" fill="#ffffff" opacity=".22"/>
+            <path d="M92 10l28 10v20c0 18-11 31-28 38-17-7-28-20-28-38V20l28-10Z" fill="none" stroke="#ffffff" stroke-width="2.5" opacity=".65"/>
+            <text x="92" y="56" text-anchor="middle" font-size="28" font-weight="900" fill="#ffffff" opacity=".95">%</text>
+            <circle cx="36" cy="22" r="5" fill="#ffffff" opacity=".5"/>
+          </svg>
+        </a>
       </div>
     </div>
-    <div class="hero-road" aria-hidden="true"></div>
   </section>
 
-  <!-- ══════════ 01 소개 · 강점 ══════════ -->
-  <section class="section" id="about" aria-labelledby="about-title">
+  <!-- ══════════ 카테고리 퀵 아이콘 칩 ══════════ -->
+  <section class="quick" aria-label="카테고리 · 차종 바로가기">
+    <div class="wrap">
+      <div class="chips">
+        <button type="button" class="chip" data-preset="filter:domestic" data-target="#quote">
+          <span class="chip-ico ic-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.2v-1.4c0-.5.2-.8.6-1l1.7-.6 2-2.7c.3-.4.8-.7 1.4-.7h4.8c.6 0 1.1.2 1.5.7l2.1 2.7 2.3.8c.4.1.6.5.6.9v1.3H3Z"/><circle cx="7.3" cy="15.6" r="1.9"/><circle cx="16.7" cy="15.6" r="1.9"/></svg>
+          </span>
+          <span class="chip-label">국산 신차</span>
+        </button>
+        <button type="button" class="chip" data-preset="filter:imported" data-target="#quote">
+          <span class="chip-ico ic-purple" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M3.5 12h17"/></svg>
+          </span>
+          <span class="chip-label">수입 신차</span>
+        </button>
+        <button type="button" class="chip" data-preset="upfront:none;term:48" data-target="#quote">
+          <span class="chip-ico ic-yellow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.7"/><text x="12" y="16.2" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor" stroke="none">0</text></svg>
+          </span>
+          <span class="chip-label">무보증 0원</span>
+        </button>
+        <button type="button" class="chip" data-preset="productType:lease" data-target="#quote">
+          <span class="chip-ico ic-mint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.2" cy="15.8" r="3.6"/><path d="M10.9 13.1 19.5 4.5M15.5 8.5l2.6 2.6M12.8 11.2l2.2 2.2"/></svg>
+          </span>
+          <span class="chip-label">오토리스</span>
+        </button>
+        <button type="button" class="chip" data-preset="customerType:corp" data-target="#quote">
+          <span class="chip-ico ic-coral" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-2.9 8.1-7 10-4.1-1.9-7-5.5-7-10V6l7-3Z"/><path d="M8.6 12.2l2.3 2.3 4.5-4.8"/></svg>
+          </span>
+          <span class="chip-label">사업자 절세</span>
+        </button>
+        <button type="button" class="chip" data-preset="carModel:carnival" data-target="#quote">
+          <span class="chip-ico ic-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 15.4v-3.6c0-.5.2-.8.6-1l1.4-.4.5-2.9c.1-.5.5-.8 1-.8h8.9c.4 0 .8.2 1 .6l1.7 3.1 2.2.7c.4.1.6.5.6.9v3.4H2.8Z"/><circle cx="7.2" cy="15.6" r="1.9"/><circle cx="16.8" cy="15.6" r="1.9"/></svg>
+          </span>
+          <span class="chip-label">카니발 HEV</span>
+        </button>
+        <button type="button" class="chip" data-preset="carModel:sorento" data-target="#quote">
+          <span class="chip-ico ic-mint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5v-3.2c0-.5.2-.8.6-1l1.5-.6.6-2.4c.1-.5.6-.9 1.1-.9h7.6c.5 0 .9.3 1.1.8l1.3 2.6 2 .7c.4.1.6.5.6.9v3.1H3Z"/><circle cx="7.3" cy="15.7" r="1.9"/><circle cx="16.7" cy="15.7" r="1.9"/></svg>
+          </span>
+          <span class="chip-label">쏘렌토 HEV</span>
+        </button>
+        <button type="button" class="chip" data-preset="carModel:grandeur" data-target="#quote">
+          <span class="chip-ico ic-purple" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.2v-1.4c0-.5.2-.8.6-1l1.7-.6 2-2.7c.3-.4.8-.7 1.4-.7h4.8c.6 0 1.1.2 1.5.7l2.1 2.7 2.3.8c.4.1.6.5.6.9v1.3H3Z"/><circle cx="7.3" cy="15.6" r="1.9"/><circle cx="16.7" cy="15.6" r="1.9"/></svg>
+          </span>
+          <span class="chip-label">그랜저 HEV</span>
+        </button>
+        <button type="button" class="chip" data-preset="carModel:eclass" data-target="#quote">
+          <span class="chip-ico ic-gray" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.2v-1.4c0-.5.2-.8.6-1l1.7-.6 2-2.7c.3-.4.8-.7 1.4-.7h4.8c.6 0 1.1.2 1.5.7l2.1 2.7 2.3.8c.4.1.6.5.6.9v1.3H3Z"/><circle cx="7.3" cy="15.6" r="1.9"/><circle cx="16.7" cy="15.6" r="1.9"/></svg>
+          </span>
+          <span class="chip-label">벤츠 E클래스</span>
+        </button>
+        <button type="button" class="chip" data-preset="carModel:bmw5" data-target="#quote">
+          <span class="chip-ico ic-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.2v-1.4c0-.5.2-.8.6-1l1.7-.6 2-2.7c.3-.4.8-.7 1.4-.7h4.8c.6 0 1.1.2 1.5.7l2.1 2.7 2.3.8c.4.1.6.5.6.9v1.3H3Z"/><circle cx="7.3" cy="15.6" r="1.9"/><circle cx="16.7" cy="15.6" r="1.9"/></svg>
+          </span>
+          <span class="chip-label">BMW 5시리즈</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 지금 인기 ══════════ -->
+  <section class="section" id="popular" aria-labelledby="popular-title">
     <div class="wrap">
       <div class="s-head">
-        <p class="s-kicker">01 · About us</p>
-        <h2 class="s-title" id="about-title">조건을 비교하는 일부터<br>출고 이후까지 함께합니다</h2>
-        <p class="s-lead">
-          DSP커뮤니케이션은 신차 장기렌트와 리스만 다루는 전문 중개 업체입니다.
-          차량 한 대의 견적을 받아 전달하는 데서 끝내지 않고, 어떤 조건이 왜 유리한지 설명하고
-          계약서의 숫자가 처음 상담한 조건과 같은지까지 확인해 드립니다.
-        </p>
+        <p class="s-kicker yellow">BEST · 지금 인기</p>
+        <h2 class="s-title" id="popular-title">지금 인기 있는 차종</h2>
+        <p class="s-lead">48개월 · 무보증 · 연 2만km 기준 가장 낮은 참고 월 납입액이에요. 카드를 누르면 해당 차종과 조건이 간편 견적에 바로 담깁니다.</p>
       </div>
-
-      <ul class="grid-strength">
-        <li class="card">
-          <span class="card-no" aria-hidden="true">01</span>
-          <span class="card-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>
-            </svg>
-          </span>
-          <h3>전 금융사·렌트사 조건 비교</h3>
-          <p>여러 금융사와 렌트사의 조건을 같은 차종·같은 기간 기준으로 나란히 비교해 드립니다. 심사 기준과 당월 프로모션이 달라 같은 차라도 유리한 곳이 달라집니다.</p>
-        </li>
-        <li class="card">
-          <span class="card-no" aria-hidden="true">02</span>
-          <span class="card-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2.5" y="6" width="19" height="12.5" rx="2.6"/><path d="M2.5 10.5h19"/>
-              <path d="M6 15h3"/>
-            </svg>
-          </span>
-          <h3>초기비용 0원 맞춤 설계</h3>
-          <p>보증금·선납금 없이 시작하는 무보증 조건부터, 초기 부담을 낮추고 월 납입액을 맞춘 조건까지. 현금 흐름에 맞춰 조정해 드립니다.</p>
-        </li>
-        <li class="card">
-          <span class="card-no" aria-hidden="true">03</span>
-          <span class="card-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3l7 3v5c0 4.5-2.9 8.1-7 10-4.1-1.9-7-5.5-7-10V6l7-3Z"/><path d="M8.6 12.2l2.3 2.3 4.5-4.8"/>
-            </svg>
-          </span>
-          <h3>법인·개인사업자 비용처리 상담</h3>
-          <p>장기렌트와 리스는 세무 처리 방식이 다릅니다. 업무용 승용차 비용 인정 한도, 부가세 공제, 만기 인수까지 사업 형태에 맞춰 정리해 드립니다.</p>
-        </li>
-        <li class="card">
-          <span class="card-no" aria-hidden="true">04</span>
-          <span class="card-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 17.5h18"/><path d="M6.2 17.5V13l1.8-4.2c.4-.9 1.2-1.4 2.1-1.4h3.8c.9 0 1.7.5 2.1 1.4L18 13v4.5"/>
-              <circle cx="8.4" cy="17.6" r="1.7"/><circle cx="15.6" cy="17.6" r="1.7"/>
-            </svg>
-          </span>
-          <h3>전국 출고 및 사후관리</h3>
-          <p>지역과 관계없이 상담부터 출고까지 진행합니다. 계약 기간 중 보험·정비·만기 반납 관련 문의도 같은 창구에서 이어서 도와드립니다.</p>
-        </li>
-      </ul>
+      <div class="pop-grid" id="popularGrid"></div>
+      <p class="pop-note">※ 위 금액은 차량 기본 트림 가격 기준의 참고용 추정치이며, 실제 견적은 트림·옵션·신용등급·당월 프로모션에 따라 달라집니다.</p>
     </div>
   </section>
-
-  <!-- ══════════ 02 장기렌트 vs 리스 ══════════ -->
-  <section class="section" id="compare" aria-labelledby="compare-title" style="background:var(--paper-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
-    <div class="wrap">
-      <div class="s-head">
-        <p class="s-kicker">02 · Rent vs Lease</p>
-        <h2 class="s-title" id="compare-title">장기렌트와 리스,<br>무엇이 다른가요</h2>
-        <p class="s-lead">
-          월 납입액만 보면 비슷해 보이지만, 번호판·보험·세무 처리·만기 선택지가 다릅니다.
-          아래 항목을 기준으로 내 상황에 맞는 쪽을 골라 보세요.
-        </p>
-      </div>
-
-      <div class="cmp-shell">
-        <table class="cmp-table">
-          <caption class="sr-only">장기렌트와 리스의 주요 차이 비교</caption>
-          <thead>
-            <tr>
-              <th scope="col">구분</th>
-              <th scope="col" class="c-rent">장기렌트</th>
-              <th scope="col" class="c-lease">리스</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">명의 · 번호판</th>
-              <td class="td-rent" data-label="장기렌트">렌터카 법인 명의 · <b>하·허·호</b> 번호판</td>
-              <td data-label="리스">고객 명의 · <b>일반</b> 번호판(리스사 저당 설정)</td>
-            </tr>
-            <tr>
-              <th scope="row">월 납입금에 포함되는 것</th>
-              <td class="td-rent" data-label="장기렌트">차량 대여료 + <b>자동차세 + 보험료</b>(약정에 포함)</td>
-              <td data-label="리스">금융 리스료만 · 보험료·자동차세는 <b>별도</b></td>
-            </tr>
-            <tr>
-              <th scope="row">보험 · 사고 처리</th>
-              <td class="td-rent" data-label="장기렌트">렌터사 보험으로 처리 · 사고 시 자기부담금·휴차료 발생 가능</td>
-              <td data-label="리스">고객 명의로 보험 가입 · 사고 이력이 본인 보험에 기록</td>
-            </tr>
-            <tr>
-              <th scope="row">무사고 경력</th>
-              <td class="td-rent" data-label="장기렌트">개인 보험의 무사고 경력으로 쌓이지 않음</td>
-              <td data-label="리스">본인 보험 이력으로 <b>무사고 경력 유지</b> 가능</td>
-            </tr>
-            <tr>
-              <th scope="row">계약 종료 시</th>
-              <td class="td-rent" data-label="장기렌트">반납이 기본 · 초과 주행·차량 손상 정산</td>
-              <td data-label="리스">잔존가치 <b>인수 또는 반납</b> 선택</td>
-            </tr>
-            <tr>
-              <th scope="row">세무 처리 (사업자)</th>
-              <td class="td-rent" data-label="장기렌트">렌트료를 필요경비로 처리(업무 사용분)</td>
-              <td data-label="리스">리스료 중 감가상각 상당액·이자만 비용 처리, 차량은 자산 계상</td>
-            </tr>
-            <tr>
-              <th scope="row">부가세</th>
-              <td class="td-rent" data-label="장기렌트">렌터사 세금계산서 · 업무용 매입세액 공제 가능(요건 충족 시)</td>
-              <td data-label="리스">리스사 세금계산서 · 매입세액 공제 가능(요건 충족 시)</td>
-            </tr>
-            <tr>
-              <th scope="row">이런 분께</th>
-              <td class="td-rent" data-label="장기렌트">초기 부담과 관리 번거로움을 줄이고 만기 반납을 원하는 분</td>
-              <td data-label="리스">차량 인수와 보험 경력 관리를 함께 고려하는 분</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="cmp-note">상품·금융사·약정에 따라 세부 조건이 달라질 수 있습니다. 표시된 내용은 일반적인 기준이며, 실제 계약 조건은 상담 시 확인해 드립니다.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ══════════ 03 간편 견적 ══════════ -->
   <section class="section quote-sec" id="quote" aria-labelledby="quote-title">
     <div class="wrap">
       <div class="s-head">
-        <p class="s-kicker">03 · Quick quote</p>
+        <p class="s-kicker">QUICK QUOTE</p>
         <h2 class="s-title" id="quote-title">실시간 간편 견적</h2>
         <p class="s-lead">
           차종과 조건을 고르면 예상 월 납입액을 바로 보여드립니다. 조건을 복사해 카카오톡 오픈채팅에 붙여넣으시면
@@ -1709,12 +1556,12 @@
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="contact-in">
-        <div>
-          <p class="s-kicker" style="color:var(--sky)">04 · Contact</p>
-          <h2 id="contact-title">차종과 조건만 알려주시면<br><span class="hl">비교 견적</span>을 준비합니다</h2>
-          <p>
+        <div class="contact-lead">
+          <p class="s-kicker coral">CONTACT</p>
+          <h2 class="s-title" id="contact-title">차종과 조건만 알려주시면<br><span class="hl">비교 견적</span>을 준비합니다</h2>
+          <p class="s-lead">
             카카오톡 오픈채팅에 문의를 남기시거나 전화로 연락 주세요.
-            아래 <b style="color:#fff; font-weight:800;">간편 상담 문의</b>에 연락처와 조건을 남겨주셔도 확인 후 연락드립니다.
+            아래 <b class="lead-em">간편 상담 문의</b>에 연락처와 조건을 남겨주셔도 확인 후 연락드립니다.
             관심 차종, 계약 기간, 초기비용, 개인·사업자 여부를 함께 알려주시면 더 빠르게 답변드릴 수 있습니다.
           </p>
           <div class="contact-btns">
@@ -1872,11 +1719,141 @@
     </div>
   </section>
 
-  <!-- ══════════ 05 이용절차 ══════════ -->
-  <section class="section band-dark" id="process" aria-labelledby="process-title">
+
+  <!-- ══════════ All about DSP커뮤니케이션 ══════════ -->
+  <section class="section section-soft" id="about" aria-labelledby="about-title">
     <div class="wrap">
-      <div class="s-head s-head--dark">
-        <p class="s-kicker">05 · Process</p>
+      <div class="s-head">
+        <p class="s-kicker dark">ALL ABOUT</p>
+        <h2 class="s-title" id="about-title">All about DSP커뮤니케이션</h2>
+        <p class="s-lead">
+          DSP커뮤니케이션은 신차 장기렌트와 오토리스만 다루는 전문 중개 업체입니다.
+          차량 한 대의 견적을 받아 전달하는 데서 끝내지 않고, 어떤 조건이 왜 유리한지 설명하고
+          계약서의 숫자가 처음 상담한 조건과 같은지까지 확인해 드립니다.
+        </p>
+      </div>
+      <ul class="grid-strength">
+        <li class="card">
+          <span class="card-no" aria-hidden="true">01</span>
+          <span class="card-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>
+            </svg>
+          </span>
+          <h3>전 금융사·렌트사 조건 비교</h3>
+          <p>여러 금융사와 렌트사의 조건을 같은 차종·같은 기간 기준으로 나란히 비교해 드립니다. 심사 기준과 당월 프로모션이 달라 같은 차라도 유리한 곳이 달라집니다.</p>
+        </li>
+        <li class="card">
+          <span class="card-no" aria-hidden="true">02</span>
+          <span class="card-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="6" width="19" height="12.5" rx="2.6"/><path d="M2.5 10.5h19"/>
+              <path d="M6 15h3"/>
+            </svg>
+          </span>
+          <h3>초기비용 0원 맞춤 설계</h3>
+          <p>보증금·선납금 없이 시작하는 무보증 조건부터, 초기 부담을 낮추고 월 납입액을 맞춘 조건까지. 현금 흐름에 맞춰 조정해 드립니다.</p>
+        </li>
+        <li class="card">
+          <span class="card-no" aria-hidden="true">03</span>
+          <span class="card-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v5c0 4.5-2.9 8.1-7 10-4.1-1.9-7-5.5-7-10V6l7-3Z"/><path d="M8.6 12.2l2.3 2.3 4.5-4.8"/>
+            </svg>
+          </span>
+          <h3>법인·개인사업자 비용처리 상담</h3>
+          <p>장기렌트와 리스는 세무 처리 방식이 다릅니다. 업무용 승용차 비용 인정 한도, 부가세 공제, 만기 인수까지 사업 형태에 맞춰 정리해 드립니다.</p>
+        </li>
+        <li class="card">
+          <span class="card-no" aria-hidden="true">04</span>
+          <span class="card-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17.5h18"/><path d="M6.2 17.5V13l1.8-4.2c.4-.9 1.2-1.4 2.1-1.4h3.8c.9 0 1.7.5 2.1 1.4L18 13v4.5"/>
+              <circle cx="8.4" cy="17.6" r="1.7"/><circle cx="15.6" cy="17.6" r="1.7"/>
+            </svg>
+          </span>
+          <h3>전국 출고 및 사후관리</h3>
+          <p>지역과 관계없이 상담부터 출고까지 진행합니다. 계약 기간 중 보험·정비·만기 반납 관련 문의도 같은 창구에서 이어서 도와드립니다.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 02 장기렌트 vs 리스 ══════════ -->
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="s-head">
+        <p class="s-kicker">RENT vs LEASE</p>
+        <h2 class="s-title" id="compare-title">장기렌트와 리스,<br>무엇이 다른가요</h2>
+        <p class="s-lead">
+          월 납입액만 보면 비슷해 보이지만, 번호판·보험·세무 처리·만기 선택지가 다릅니다.
+          아래 항목을 기준으로 내 상황에 맞는 쪽을 골라 보세요.
+        </p>
+      </div>
+
+      <div class="cmp-shell">
+        <table class="cmp-table">
+          <caption class="sr-only">장기렌트와 리스의 주요 차이 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col" class="c-rent">장기렌트</th>
+              <th scope="col" class="c-lease">리스</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">명의 · 번호판</th>
+              <td class="td-rent" data-label="장기렌트">렌터카 법인 명의 · <b>하·허·호</b> 번호판</td>
+              <td data-label="리스">고객 명의 · <b>일반</b> 번호판(리스사 저당 설정)</td>
+            </tr>
+            <tr>
+              <th scope="row">월 납입금에 포함되는 것</th>
+              <td class="td-rent" data-label="장기렌트">차량 대여료 + <b>자동차세 + 보험료</b>(약정에 포함)</td>
+              <td data-label="리스">금융 리스료만 · 보험료·자동차세는 <b>별도</b></td>
+            </tr>
+            <tr>
+              <th scope="row">보험 · 사고 처리</th>
+              <td class="td-rent" data-label="장기렌트">렌터사 보험으로 처리 · 사고 시 자기부담금·휴차료 발생 가능</td>
+              <td data-label="리스">고객 명의로 보험 가입 · 사고 이력이 본인 보험에 기록</td>
+            </tr>
+            <tr>
+              <th scope="row">무사고 경력</th>
+              <td class="td-rent" data-label="장기렌트">개인 보험의 무사고 경력으로 쌓이지 않음</td>
+              <td data-label="리스">본인 보험 이력으로 <b>무사고 경력 유지</b> 가능</td>
+            </tr>
+            <tr>
+              <th scope="row">계약 종료 시</th>
+              <td class="td-rent" data-label="장기렌트">반납이 기본 · 초과 주행·차량 손상 정산</td>
+              <td data-label="리스">잔존가치 <b>인수 또는 반납</b> 선택</td>
+            </tr>
+            <tr>
+              <th scope="row">세무 처리 (사업자)</th>
+              <td class="td-rent" data-label="장기렌트">렌트료를 필요경비로 처리(업무 사용분)</td>
+              <td data-label="리스">리스료 중 감가상각 상당액·이자만 비용 처리, 차량은 자산 계상</td>
+            </tr>
+            <tr>
+              <th scope="row">부가세</th>
+              <td class="td-rent" data-label="장기렌트">렌터사 세금계산서 · 업무용 매입세액 공제 가능(요건 충족 시)</td>
+              <td data-label="리스">리스사 세금계산서 · 매입세액 공제 가능(요건 충족 시)</td>
+            </tr>
+            <tr>
+              <th scope="row">이런 분께</th>
+              <td class="td-rent" data-label="장기렌트">초기 부담과 관리 번거로움을 줄이고 만기 반납을 원하는 분</td>
+              <td data-label="리스">차량 인수와 보험 경력 관리를 함께 고려하는 분</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="cmp-note">상품·금융사·약정에 따라 세부 조건이 달라질 수 있습니다. 표시된 내용은 일반적인 기준이며, 실제 계약 조건은 상담 시 확인해 드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 05 이용절차 ══════════ -->
+  <section class="section section-soft" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="s-head">
+        <p class="s-kicker">PROCESS</p>
         <h2 class="s-title" id="process-title">상담부터 인도까지<br>네 단계</h2>
         <p class="s-lead">
           필요한 정보는 상담 한 번에 정리됩니다. 조건이 확정되면 계약서에 적힌 숫자를 다시 확인해 드리고,
@@ -1921,7 +1898,7 @@
   <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="s-head">
-        <p class="s-kicker">06 · FAQ</p>
+        <p class="s-kicker">FAQ</p>
         <h2 class="s-title" id="faq-title">자주 묻는 질문</h2>
         <p class="s-lead">상담 전에 가장 많이 확인하시는 내용을 정리했습니다. 더 궁금한 점은 카카오톡으로 물어보세요.</p>
       </div>
@@ -2009,6 +1986,7 @@
     </div>
   </section>
 
+
 </main>
 
 <!-- ══════════ 푸터 ══════════ -->
@@ -2016,7 +1994,7 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <span class="brand-mark" aria-hidden="true" style="width:30px;height:30px;font-size:11px;">DSP</span>
+        <span class="brand-mark" aria-hidden="true">DSP</span>
         <b>DSP커뮤니케이션</b>
         <span>신차 장기렌트·리스 전문 중개</span>
       </div>
@@ -2322,10 +2300,144 @@ var DSP = (function () {
   var toastEl = byId('toast');
   var copyFallback = byId('copyFallback');
   var copyFallbackText = byId('copyFallbackText');
+  var popularGrid = byId('popularGrid');
 
   var state = {};
   var carFilter = 'all';
   var otherPriceCardLabel = null;
+
+  // ── 지금 인기 차종 카드 (48개월 · 무보증 · 오토리스/렌트 최저 참고가) ──
+  var POPULAR = [
+    { id: 'sorento',  name: '쏘렌토 하이브리드', cls: '중형 SUV',          body: 'suv',   color: '#2F4C7A', badge: 'BEST' },
+    { id: 'carnival', name: '카니발 하이브리드', cls: '대형 MPV',          body: 'mpv',   color: '#3D4552', badge: '인기' },
+    { id: 'grandeur', name: '그랜저 하이브리드', cls: '준대형 세단',        body: 'sedan', color: '#22325A', badge: 'BEST' },
+    { id: 'santafe',  name: '싼타페 하이브리드', cls: '중형 SUV',          body: 'suv',   color: '#2E7D6B', badge: '인기', other: true, price: 4500 },
+    { id: 'g80',      name: '제네시스 G80',      cls: '프리미엄 세단',      body: 'sedan', color: '#2A2B30', badge: 'BEST' },
+    { id: 'eclass',   name: '벤츠 E클래스',      cls: '수입 프리미엄 세단', body: 'sedan', color: '#6B7280', badge: '인기' },
+    { id: 'bmw5',     name: 'BMW 5시리즈',       cls: '수입 준대형 세단',   body: 'sedan', color: '#2F6BF0', badge: '인기' },
+    { id: 'modely',   name: '테슬라 모델 Y',     cls: '전기 SUV',          body: 'suv',   color: '#44506A', badge: 'BEST' }
+  ];
+
+  function carArtSVG(body, color) {
+    var glass = '#1F242C';
+    var head = '<ellipse cx="132" cy="118" rx="104" ry="8" fill="#191919" opacity=".10"/>' +
+      '<circle cx="206" cy="26" r="40" fill="' + color + '" opacity=".10"/>';
+    var wheels =
+      '<g><circle cx="64" cy="101" r="22" fill="#191919"/><circle cx="64" cy="101" r="12" fill="#D8DCE3"/><circle cx="64" cy="101" r="4.5" fill="#6B7280"/></g>' +
+      '<g><circle cx="196" cy="101" r="22" fill="#191919"/><circle cx="196" cy="101" r="12" fill="#D8DCE3"/><circle cx="196" cy="101" r="4.5" fill="#6B7280"/></g>';
+    var bodyPath, glassRear, glassFront, line, lampHead, lampTail;
+    if (body === 'mpv') {
+      bodyPath = 'M16 92 C16 78 23 72 38 70 L54 66 C58 42 70 28 96 26 L186 26 C208 28 220 40 228 60 L240 66 C246 70 250 77 250 87 L250 94 C250 98 247 101 242 101 L220 101 A24 24 0 0 0 172 101 L88 101 A24 24 0 0 0 40 101 L24 101 C19 101 16 98 16 96 Z';
+      glassRear = 'M58 64 C62 44 74 32 96 31 L132 31 L132 62 Z';
+      glassFront = 'M138 31 L186 31 C200 33 210 44 217 61 L138 62 Z';
+      line = 'M30 80 C92 72 176 72 240 80';
+      lampHead = '<rect x="236" y="68" width="12" height="6" rx="3" fill="#FFD75E"/>';
+      lampTail = '<rect x="16" y="74" width="10" height="6" rx="2.5" fill="#FF6B4A"/>';
+    } else if (body === 'suv') {
+      bodyPath = 'M18 94 C18 80 25 74 40 72 L58 68 C64 46 78 32 106 29 L170 29 C194 31 210 44 220 62 L236 68 C244 72 248 78 248 88 L248 95 C248 99 245 102 240 102 L220 102 A24 24 0 0 0 172 102 L88 102 A24 24 0 0 0 40 102 L26 102 C21 102 18 99 18 94 Z';
+      glassRear = 'M64 67 C70 49 82 38 106 36 L136 36 L136 65 Z';
+      glassFront = 'M142 36 L170 36 C188 38 200 48 208 64 L142 65 Z';
+      line = 'M32 84 C92 76 176 76 238 84';
+      lampHead = '<rect x="232" y="72" width="13" height="6" rx="3" fill="#FFD75E"/>';
+      lampTail = '<rect x="18" y="78" width="10" height="6" rx="2.5" fill="#FF6B4A"/>';
+    } else {
+      bodyPath = 'M18 96 C18 84 24 78 38 76 L64 71 C76 51 94 41 122 39 L160 39 C182 39 200 47 214 63 L232 68 C242 70 247 77 247 87 L247 94 C247 98 244 101 239 101 L220 101 A24 24 0 0 0 172 101 L88 101 A24 24 0 0 0 40 101 L27 101 C21 101 18 98 18 96 Z';
+      glassRear = 'M74 69 C84 55 98 47 122 46 L134 46 L134 68 Z';
+      glassFront = 'M140 46 L158 46 C176 46 191 53 203 66 L140 68 Z';
+      line = 'M30 84 C80 76 180 76 240 84';
+      lampHead = '<rect x="231" y="72" width="13" height="6" rx="3" fill="#FFD75E"/>';
+      lampTail = '<rect x="18" y="78" width="10" height="6" rx="2.5" fill="#FF6B4A"/>';
+    }
+    return '<svg class="pc-car" viewBox="0 0 264 132" aria-hidden="true">' + head +
+      '<path d="' + bodyPath + '" fill="' + color + '"/>' +
+      '<path d="' + glassRear + '" fill="' + glass + '"/>' +
+      '<path d="' + glassFront + '" fill="' + glass + '"/>' +
+      '<path d="' + line + '" stroke="#ffffff" stroke-width="2.4" opacity=".22" fill="none" stroke-linecap="round"/>' +
+      lampHead + lampTail + wheels + '</svg>';
+  }
+
+  function popState(p, prod) {
+    return {
+      productType: prod, carModel: p.other ? 'other' : p.id,
+      term: '48', upfront: 'none', mileage: '20000', customerType: 'sole',
+      carOtherName: p.other ? p.name : '', carOtherPrice: p.other ? String(p.price) : ''
+    };
+  }
+
+  function renderPopular() {
+    if (!popularGrid) return;
+    var html = '';
+    for (var i = 0; i < POPULAR.length; i++) {
+      var p = POPULAR[i];
+      var r = DSP.compute(popState(p, 'rent'));
+      var l = DSP.compute(popState(p, 'lease'));
+      var bestProd = (l.low < r.low) ? 'lease' : 'rent';
+      var best = (bestProd === 'lease') ? l : r;
+      var altVal = (bestProd === 'lease') ? r.low : l.low;
+      var preset = 'carModel:' + (p.other ? 'other' : p.id) + ';productType:' + bestProd +
+        ';term:48;upfront:none;mileage:20000';
+      if (p.other) preset += ';carOtherName:' + p.name + ';carOtherPrice:' + p.price;
+      var badgeCls = (p.badge === 'BEST') ? 'best' : 'hot';
+      var meta = (bestProd === 'lease' ? '오토리스' : '장기렌트') + ' 48개월 · 무보증 기준';
+      var alt = (bestProd === 'lease' ? '장기렌트' : '오토리스') + ' 월 ' + altVal + '만 원~';
+      html += '<a class="pop-card" href="#quote" data-preset="' + preset + '" data-target="#quote" aria-label="' + p.name + ' 간편 견적 보기">' +
+        '<span class="pc-visual">' + carArtSVG(p.body, p.color) +
+          '<span class="pc-badge ' + badgeCls + '">' + p.badge + '</span></span>' +
+        '<span class="pc-body">' +
+          '<span class="pc-cls">' + p.cls + '</span>' +
+          '<strong class="pc-name">' + p.name + '</strong>' +
+          '<span class="pc-price">월 <b>' + best.low + '만</b> 원~</span>' +
+          '<span class="pc-meta">' + meta + '</span>' +
+          '<span class="pc-alt">' + alt + '</span>' +
+        '</span></a>';
+    }
+    popularGrid.innerHTML = html;
+  }
+
+  // 카테고리 칩 · 배너 · 인기 카드 → 견적 조건 자동 선택 + 부드러운 이동
+  function applyPreset(btn) {
+    var raw = btn.getAttribute('data-preset') || '';
+    var pairs = raw.split(';');
+    var hasCar = false;
+    var wantFilter = null;
+    for (var i = 0; i < pairs.length; i++) {
+      var item = pairs[i];
+      if (!item) continue;
+      var at = item.indexOf(':');
+      if (at < 0) continue;
+      var k = item.slice(0, at), v = item.slice(at + 1);
+      if (k === 'filter') { wantFilter = v; continue; }
+      if (DSP.ALLOWED[k] && DSP.ALLOWED[k].indexOf(v) !== -1) {
+        state[k] = v;
+        save(k, v);
+        if (k === 'carModel') hasCar = true;
+      } else if (k === 'carOtherName' || k === 'carOtherPrice') {
+        state[k] = v;
+        save(k, v);
+      }
+    }
+    if (hasCar) wantFilter = 'all';
+    if (wantFilter === 'all' || wantFilter === 'domestic' || wantFilter === 'imported') {
+      if (carFilter !== wantFilter) setFilter(wantFilter);
+    }
+    applyToForm();
+    render();
+    var target = btn.getAttribute('data-target') || btn.getAttribute('href') || '';
+    if (target && target.charAt(0) === '#') {
+      var el = document.getElementById(target.slice(1));
+      if (el && el.scrollIntoView) {
+        try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        catch (e) { el.scrollIntoView(); }
+      }
+    }
+  }
+
+  function onPresetClick(e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-preset]') : null;
+    if (!t) return;
+    e.preventDefault();
+    applyPreset(t);
+  }
 
   function fmt(n) { return DSP.fmt(n); }
 
@@ -2627,12 +2739,14 @@ var DSP = (function () {
   }
   if (carFilterEl) carFilterEl.addEventListener('click', onFilterClick);
   if (filterHint) filterHint.addEventListener('click', onFilterClick);
+  document.addEventListener('click', onPresetClick);
 
   carFilter = readFilter();
   buildCarGrid();
   readState();
   applyToForm();
   render();
+  renderPopular();
 
   // ── 상담 문의 폼 연동 — 지금 고른 견적 조건을 한 줄로 읽어갈 수 있게 최소한만 노출 ──
   window.DSPQuote = {
