@@ -90,7 +90,7 @@
   .section{ padding:56px 0 }
   @media (min-width:900px){ .section{ padding:88px 0 } }
   .section-soft{ background:var(--surface) }
-  .section[id], #top{ scroll-margin-top:calc(var(--header-h) + 10px) }
+  .section[id], #top, #apply{ scroll-margin-top:calc(var(--header-h) + 10px) }
 
   .s-head{ max-width:740px; margin:0 auto; text-align:center }
   .s-kicker{
@@ -403,6 +403,98 @@
   .ask-list li svg{ flex:none; margin-top:3px; color:var(--blue) }
   .ask-list li b{ display:block; color:var(--ink); font-weight:800; font-size:13px; line-height:1.5 }
 
+  /* ───────── 에이전시·파트너 상담 신청 폼 ───────── */
+  .consult{ margin-top:28px }
+  @media (min-width:920px){ .consult{ margin-top:40px } }
+  .consult-card{
+    background:var(--card); border:1.5px solid var(--line); border-radius:22px;
+    padding:22px 16px 20px; min-width:0; box-shadow:var(--shadow);
+  }
+  @media (min-width:720px){ .consult-card{ padding:32px 34px 28px } }
+  .consult-head{ margin-bottom:18px }
+  .ci-kicker{ font-size:11.5px; font-weight:800; letter-spacing:.1em; color:var(--blue); text-transform:uppercase }
+  .consult-head h3{ margin-top:6px; font-size:21px; font-weight:900; letter-spacing:-.025em; color:var(--ink) }
+  .consult-head p{ margin-top:6px; font-size:13.5px; line-height:1.65; color:var(--muted) }
+  .ci-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; min-width:0 }
+  @media (min-width:680px){
+    .consult-card .ci-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px }
+  }
+  .ci-span{ grid-column:1 / -1 }
+  .ci-field,.ci-consent{ display:flex; flex-direction:column; gap:6px; min-width:0 }
+  .ci-label{ display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--ink) }
+  .ci-tag{ font-style:normal; font-size:10px; font-weight:800; padding:2px 6px; border-radius:6px; line-height:1.3 }
+  .ci-tag.req{ background:var(--yellow-soft); color:var(--yellow-ink) }
+  .ci-tag.opt{ background:var(--surface); color:var(--muted) }
+  .ci-input{
+    width:100%; min-width:0; height:48px; padding:0 14px; border-radius:12px;
+    border:1.5px solid var(--line-2); background:var(--card); color:var(--ink);
+    font-family:var(--ui); font-size:15px; font-weight:600; outline:none;
+    transition:border-color .15s var(--ease), box-shadow .15s var(--ease);
+  }
+  .ci-input::placeholder{ color:var(--muted-2); font-weight:400 }
+  .ci-input:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(47,107,240,.16) }
+  textarea.ci-input{ height:auto; min-height:96px; padding:12px 14px; line-height:1.6; resize:vertical }
+  select.ci-input{
+    appearance:none; -webkit-appearance:none; -moz-appearance:none;
+    padding-right:40px; cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='%23666666' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center; background-size:18px 18px;
+  }
+  .ci-err{ font-size:11.5px; font-weight:700; color:#d6453d; line-height:1.5 }
+  .ci-field.has-error .ci-input{ border-color:#e0524a; box-shadow:0 0 0 3px rgba(224,82,74,.14) }
+  .ci-consent{ gap:8px }
+  .ci-chk{
+    display:flex; align-items:flex-start; gap:8px; cursor:pointer;
+    font-size:12.5px; font-weight:600; color:var(--ink-2); line-height:1.5;
+  }
+  .ci-chk input[type="checkbox"]{ flex:none; width:19px; height:19px; margin:1px 0 0; accent-color:var(--blue) }
+  .ci-chk-txt b{ color:var(--ink); font-weight:800 }
+  .ci-privacy{ font-size:12px; color:var(--muted); background:var(--surface); border-radius:11px; padding:9px 12px }
+  .ci-privacy summary{ cursor:pointer; font-weight:700; color:var(--ink-2) }
+  .ci-privacy ul{
+    margin-top:8px; padding-left:14px; list-style:disc;
+    display:flex; flex-direction:column; gap:3px; line-height:1.6;
+  }
+  .ci-honey{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0 }
+  .ci-submit{
+    position:relative; display:flex; align-items:center; justify-content:center; gap:9px;
+    width:100%; min-height:54px; margin-top:18px; padding:0 18px; border:0; border-radius:14px;
+    background:var(--btn-bg); color:var(--btn-ink);
+    font-size:16px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+    transition:filter .15s var(--ease), transform .1s var(--ease), opacity .15s var(--ease);
+  }
+  .ci-submit:hover{ filter:brightness(1.14) }
+  .ci-submit:active{ transform:scale(.99) }
+  .ci-submit:disabled{ opacity:.62; cursor:default }
+  .ci-sp{
+    display:none; width:18px; height:18px; border-radius:50%;
+    border:2.5px solid currentColor; border-right-color:transparent;
+    animation:spin .7s linear infinite;
+  }
+  .ci-submit.is-loading .ci-sp{ display:block }
+  @keyframes spin{ to{ transform:rotate(360deg) } }
+  .ci-submit-hint{ margin-top:10px; text-align:center; font-size:12px; color:var(--muted); line-height:1.55 }
+  .ci-status{ margin-top:8px; text-align:center; font-size:12.5px; font-weight:700; color:var(--ink-2) }
+  .ci-status.is-error{ color:#d6453d }
+  .ci-fallback{
+    margin-top:12px; padding:14px; border-radius:14px;
+    background:var(--coral-soft); border:1px solid var(--coral-line);
+    font-size:12.5px; line-height:1.65; color:var(--ink-2);
+  }
+  .ci-fallback b{ color:var(--ink); font-weight:800 }
+  .fb-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+  .fb-kakao,.fb-tel{
+    display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 14px;
+    border-radius:10px; font-size:12.5px; font-weight:800;
+  }
+  .fb-kakao{ background:#fee500; color:#191919 }
+  .fb-tel{ background:var(--card); border:1.5px solid var(--line-2); color:var(--ink) }
+  .consult-done{ text-align:center; padding:40px 20px }
+  .done-ico{ display:inline-grid; place-items:center; width:58px; height:58px; border-radius:50%; background:var(--mint-soft); color:#0e9f76 }
+  .consult-done h3{ margin-top:14px; font-size:20px; font-weight:900; letter-spacing:-.02em; color:var(--ink) }
+  .consult-done p{ margin-top:8px; font-size:13.5px; line-height:1.7; color:var(--muted) }
+  .done-btns{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:18px }
+
   /* ───────── 푸터 ───────── */
   .footer{
     background:var(--surface-2); border-top:1px solid var(--line);
@@ -449,8 +541,8 @@
     .dock-btn svg{ flex:none }
     .dock-tel{ background:var(--card); border:1.5px solid var(--line-2); color:var(--ink) }
     .dock-tel svg{ color:var(--blue) }
-    .dock-mail{ background:var(--card); border:1.5px solid var(--line-2); color:var(--ink) }
-    .dock-mail svg{ color:var(--blue) }
+    .dock-apply{ background:var(--card); border:1.5px solid var(--line-2); color:var(--ink) }
+    .dock-apply svg{ color:var(--blue) }
     .dock-kakao{ background:#fee500; border:1.5px solid #ebd000; color:#191919 }
   }
 
@@ -499,7 +591,7 @@
       <a href="#structure">지급 구조</a>
       <a href="#who">모집 대상</a>
       <a href="#principle">운영 원칙</a>
-      <a href="#contact">상담 문의</a>
+      <a href="#apply">상담 신청</a>
     </div>
   </nav>
 </header>
@@ -518,6 +610,12 @@
           총판에서 에이전시로 지급되는 <strong>수수료와 프로모션은 공제 없이 100%</strong> 전달됩니다.
         </p>
         <div class="hero-cta">
+          <a class="cta cta-primary" href="#apply">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 4.5h8A1.5 1.5 0 0 1 17.5 6v13a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 19V6A1.5 1.5 0 0 1 8 4.5Z"/><path d="M9.5 9.5h5M9.5 13h5M9.5 16.5h3"/>
+            </svg>
+            상담 신청하기
+          </a>
           <a class="cta cta-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
               <path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/>
@@ -529,12 +627,6 @@
               <path d="M5.2 4h3.4l1.6 4-2 1.5a12.3 12.3 0 0 0 5.9 5.9l1.5-2 4 1.6v3.4c0 1-.8 1.8-1.8 1.7C11 20.7 3.3 13 3.5 5.8 3.5 4.8 4.3 4 5.2 4Z"/>
             </svg>
             010-9491-9310
-          </a>
-          <a class="cta cta-ghost" href="mailto:tldnjs0728@naver.com?subject=%EC%97%90%EC%9D%B4%EC%A0%84%EC%8B%9C%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EB%AC%B8%EC%9D%98">
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 6.5h16v11H4z"/><path d="M4 7l8 6 8-6"/>
-            </svg>
-            이메일 문의
           </a>
         </div>
         <ul class="hero-facts">
@@ -698,8 +790,8 @@
           <p class="s-kicker coral">CONTACT</p>
           <h2 class="s-title" id="contact-title">조건이 맞는지,<br><span class="hl">먼저 확인</span>하고 시작하세요</h2>
           <p class="s-lead">
-            현재 영업 형태와 관심 분야를 간단히 알려주시면 확인 후 연락드립니다.
-            카카오톡 오픈채팅, 전화, 이메일 어느 쪽으로도 문의하실 수 있습니다.
+            현재 영업 형태와 활동 지역을 간단히 남겨주시면 확인 후 연락드립니다.
+            아래 <b class="hl">상담 신청서</b>에 바로 접수하시거나, 카카오톡 오픈채팅·전화로도 문의하실 수 있습니다.
           </p>
           <div class="contact-btns">
             <a class="cta cta-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
@@ -714,11 +806,11 @@
               </svg>
               010-9491-9310
             </a>
-            <a class="cta cta-ghost" href="mailto:tldnjs0728@naver.com?subject=%EC%97%90%EC%9D%B4%EC%A0%84%EC%8B%9C%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EB%AC%B8%EC%9D%98">
+            <a class="cta cta-primary" href="#apply">
               <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 6.5h16v11H4z"/><path d="M4 7l8 6 8-6"/>
+                <path d="M8 4.5h8A1.5 1.5 0 0 1 17.5 6v13a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 19V6A1.5 1.5 0 0 1 8 4.5Z"/><path d="M9.5 9.5h5M9.5 13h5M9.5 16.5h3"/>
               </svg>
-              이메일 문의
+              상담 신청서 작성하기
             </a>
           </div>
         </div>
@@ -749,12 +841,12 @@
           <div class="contact-row">
             <span class="cr-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 6.5h16v11H4z"/><path d="M4 7l8 6 8-6"/>
+                <path d="M8 4.5h8A1.5 1.5 0 0 1 17.5 6v13a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 19V6A1.5 1.5 0 0 1 8 4.5Z"/><path d="M9.5 9.5h5M9.5 13h5M9.5 16.5h3"/>
               </svg>
             </span>
             <span class="cr-txt">
-              <span class="cr-k">이메일</span>
-              <span class="cr-v mono"><a href="mailto:tldnjs0728@naver.com">tldnjs0728@naver.com</a></span>
+              <span class="cr-k">상담 신청 접수</span>
+              <span class="cr-v"><a href="#apply">아래 상담 신청서로 바로 접수 →</a></span>
             </span>
           </div>
           <div class="contact-row">
@@ -767,6 +859,110 @@
               <span class="cr-k">사업장 · 대표 박동수</span>
               <span class="cr-v addr">경기도 안양시 만안구 문예로 50 한림시티빌 2층 비즈스페이스 203-12호</span>
             </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 에이전시·파트너 상담 신청서 ── -->
+      <div class="consult" id="apply">
+        <form class="consult-card" id="consultForm" action="https://formsubmit.co/pds9310@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="[DSP커뮤니케이션] 새 에이전시·파트너 상담 문의가 도착했습니다">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://dsp-comm-pds.github.io/partner.html#apply">
+          <input class="ci-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="consult-head">
+            <p class="ci-kicker">Consult Application</p>
+            <h3>에이전시·파트너 상담 신청</h3>
+            <p>현재 영업 형태와 활동 지역을 남겨주시면 확인 후 연락드립니다. 상담 전에 지급 구조부터 먼저 안내드립니다.</p>
+          </div>
+
+          <div class="ci-grid">
+            <div class="ci-field">
+              <label class="ci-label" for="ciName">성함 <i class="ci-tag req">필수</i></label>
+              <input class="ci-input" id="ciName" name="성함" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동" required aria-required="true">
+              <span class="ci-err" data-err-for="ciName" aria-live="polite"></span>
+            </div>
+
+            <div class="ci-field">
+              <label class="ci-label" for="ciPhone">연락처 <i class="ci-tag req">필수</i></label>
+              <input class="ci-input" id="ciPhone" name="연락처" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-0000-0000" required aria-required="true">
+              <span class="ci-err" data-err-for="ciPhone" aria-live="polite"></span>
+            </div>
+
+            <div class="ci-field">
+              <label class="ci-label" for="ciRole">현재 영업 형태 <i class="ci-tag opt">선택</i></label>
+              <select class="ci-input" id="ciRole" name="현재 영업 형태">
+                <option value="">선택해 주세요</option>
+                <option value="완성차·수입차 영업사원">완성차·수입차 영업사원</option>
+                <option value="장기렌트·리스 경력자">장기렌트·리스 경력자</option>
+                <option value="에이전시·대리점 운영">에이전시·대리점 운영</option>
+                <option value="코드 공유 파트너">코드 공유 파트너</option>
+              </select>
+            </div>
+
+            <div class="ci-field">
+              <label class="ci-label" for="ciArea">활동 지역 <i class="ci-tag opt">선택</i></label>
+              <input class="ci-input" id="ciArea" name="활동 지역" type="text" maxlength="60" autocomplete="off" placeholder="예: 경기 안양·수원">
+            </div>
+
+            <div class="ci-field ci-span">
+              <label class="ci-label" for="ciMemo">문의 내용 <i class="ci-tag opt">선택</i></label>
+              <textarea class="ci-input" id="ciMemo" name="문의 내용" rows="3" maxlength="1000" placeholder="궁금한 점이나 상담하고 싶은 내용을 자유롭게 적어주세요."></textarea>
+              <span class="ci-err" data-err-for="ciMemo" aria-live="polite"></span>
+            </div>
+
+            <div class="ci-consent ci-span">
+              <label class="ci-chk" for="ciAgree">
+                <input id="ciAgree" name="개인정보 동의" type="checkbox" required aria-required="true">
+                <span class="ci-chk-txt"><b>[필수]</b> 상담 연락 목적의 개인정보 수집·이용에 동의합니다.</span>
+              </label>
+              <details class="ci-privacy">
+                <summary>수집 항목과 이용 목적 보기</summary>
+                <ul>
+                  <li>수집 항목: 성함, 연락처, 현재 영업 형태, 활동 지역, 문의 내용</li>
+                  <li>이용 목적: 에이전시·파트너 상담 응대</li>
+                  <li>보유 기간: 상담 완료 후 1년 이내 파기</li>
+                  <li>동의를 거부하실 수 있으며, 이 경우 온라인 접수만 제한됩니다. 카카오톡·전화 상담은 동의 없이도 이용하실 수 있습니다.</li>
+                </ul>
+              </details>
+              <span class="ci-err" data-err-for="ciAgree" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <button class="ci-submit" type="submit" id="ciSubmit">
+            <span class="ci-sp" aria-hidden="true"></span>
+            <span class="ci-submit-txt">에이전시·파트너 상담 신청하기</span>
+          </button>
+
+          <p class="ci-submit-hint">전송 완료까지 최대 1분 정도 걸릴 수 있습니다. 잠시만 기다려 주세요.</p>
+
+          <p class="ci-status" id="ciStatus" role="status" aria-live="polite"></p>
+
+          <div class="ci-fallback" id="ciFallback" hidden>
+            <p><b>온라인 접수가 완료되지 않았습니다.</b> 잠시 후 다시 시도하시거나, 아래 카카오톡·전화로 연락 주시면 바로 도와드리겠습니다.</p>
+            <div class="fb-btns">
+              <a class="fb-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/></svg>
+                카카오톡 오픈채팅
+              </a>
+              <a class="fb-tel" href="tel:01094919310">
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 4h3.4l1.6 4-2 1.5a12.3 12.3 0 0 0 5.9 5.9l1.5-2 4 1.6v3.4c0 1-.8 1.8-1.8 1.7C11 20.7 3.3 13 3.5 5.8 3.5 4.8 4.3 4 5.2 4Z"/></svg>
+                전화 010-9491-9310
+              </a>
+            </div>
+          </div>
+        </form>
+
+        <div class="consult-card consult-done" id="ciDone" hidden>
+          <span class="done-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5 10.5-11"/></svg>
+          </span>
+          <h3>상담 신청이 접수되었습니다.</h3>
+          <p>확인 후 빠르게 연락드리겠습니다.<br>급하신 경우 아래 카카오톡이나 전화로 바로 문의하실 수 있습니다.</p>
+          <div class="done-btns">
+            <a class="fb-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a>
+            <a class="fb-tel" href="tel:01094919310">전화 010-9491-9310</a>
           </div>
         </div>
       </div>
@@ -812,7 +1008,7 @@
       <div class="foot-links">
         <a class="foot-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a>
         <a href="tel:01094919310">전화 010-9491-9310</a>
-        <a href="mailto:tldnjs0728@naver.com">이메일</a>
+        <a href="#apply">상담 신청</a>
         <a href="index.html">고객 홈페이지</a>
       </div>
     </div>
@@ -840,11 +1036,11 @@
     </svg>
     전화
   </a>
-  <a class="dock-btn dock-mail" href="mailto:tldnjs0728@naver.com?subject=%EC%97%90%EC%9D%B4%EC%A0%84%EC%8B%9C%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EB%AC%B8%EC%9D%98">
+  <a class="dock-btn dock-apply" href="#apply">
     <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 6.5h16v11H4z"/><path d="M4 7l8 6 8-6"/>
+      <path d="M8 4.5h8A1.5 1.5 0 0 1 17.5 6v13a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 19V6A1.5 1.5 0 0 1 8 4.5Z"/><path d="M9.5 9.5h5M9.5 13h5M9.5 16.5h3"/>
     </svg>
-    이메일
+    상담신청
   </a>
   <a class="dock-btn dock-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
     <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor">
@@ -854,5 +1050,293 @@
   </a>
 </div>
 
+<!-- ═══════════ 에이전시·파트너 상담 신청 폼 동작 ═══════════ -->
+<script>
+(function () {
+  'use strict';
+
+  var form = document.getElementById('consultForm');
+  if (!form) return;
+
+  var ENDPOINT = 'https://formsubmit.co/ajax/pds9310@gmail.com';
+  var SUBJECT = '[DSP커뮤니케이션] 새 에이전시·파트너 상담 문의가 도착했습니다';
+  var SUBMIT_LABEL = '에이전시·파트너 상담 신청하기';
+
+  var nameEl = document.getElementById('ciName');
+  var phoneEl = document.getElementById('ciPhone');
+  var roleEl = document.getElementById('ciRole');
+  var areaEl = document.getElementById('ciArea');
+  var memoEl = document.getElementById('ciMemo');
+  var agreeEl = document.getElementById('ciAgree');
+  var statusEl = document.getElementById('ciStatus');
+  var fallbackEl = document.getElementById('ciFallback');
+  var submitBtn = document.getElementById('ciSubmit');
+  var submitTxt = submitBtn ? submitBtn.querySelector('.ci-submit-txt') : null;
+  var doneEl = document.getElementById('ciDone');
+  var fieldEls = [nameEl, phoneEl, roleEl, areaEl, memoEl, agreeEl];
+
+  var sending = false;
+
+  function digits(v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); }
+
+  function fmtPhone(v) {
+    var d = digits(v).slice(0, 11);
+    if (!d) return '';
+    if (d.indexOf('02') === 0) {
+      if (d.length <= 2) return d;
+      if (d.length <= 5) return '02-' + d.slice(2);
+      if (d.length <= 9) return '02-' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+      return '02-' + d.slice(2, 6) + '-' + d.slice(6, 10);
+    }
+    if (d.length < 4) return d;
+    if (d.length < 7) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length < 11) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+
+  function trim(v) {
+    return String(v == null ? '' : v).replace(/^\s+|\s+$/g, '');
+  }
+
+  function boxOf(el) {
+    if (!el || !el.closest) return null;
+    return el.closest('.ci-field, .ci-consent');
+  }
+
+  function errOf(el) {
+    return el ? form.querySelector('[data-err-for="' + el.id + '"]') : null;
+  }
+
+  function setError(el, msg) {
+    if (!el) return;
+    var box = boxOf(el);
+    if (box) box.classList.add('has-error');
+    var err = errOf(el);
+    if (err) err.textContent = msg;
+    el.setAttribute('aria-invalid', 'true');
+  }
+
+  function clearError(el) {
+    if (!el) return;
+    var box = boxOf(el);
+    if (box) box.classList.remove('has-error');
+    var err = errOf(el);
+    if (err) err.textContent = '';
+    el.removeAttribute('aria-invalid');
+  }
+
+  function clearAll() {
+    for (var i = 0; i < fieldEls.length; i++) clearError(fieldEls[i]);
+    if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('is-error'); }
+    if (fallbackEl) fallbackEl.hidden = true;
+  }
+
+  function validate() {
+    var ok = true;
+    var first = null;
+
+    var nm = nameEl ? trim(nameEl.value.replace(/\s+/g, ' ')) : '';
+    if (!nm) { setError(nameEl, '성함을 입력해 주세요.'); ok = false; first = first || nameEl; }
+
+    var ph = digits(phoneEl ? phoneEl.value : '');
+    if (!ph) { setError(phoneEl, '연락처를 입력해 주세요.'); ok = false; first = first || phoneEl; }
+    else if (ph.length < 9 || ph.length > 11) {
+      setError(phoneEl, '연락처를 정확히 입력해 주세요. 예: 010-0000-0000');
+      ok = false; first = first || phoneEl;
+    }
+
+    if (agreeEl && !agreeEl.checked) {
+      setError(agreeEl, '개인정보 수집·이용에 동의해 주세요.');
+      ok = false; first = first || agreeEl;
+    }
+
+    return { ok: ok, first: first };
+  }
+
+  function stamp() {
+    var now = new Date();
+    try {
+      return now.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', hour12: false }) + ' (KST)';
+    } catch (e) {
+      return now.toISOString();
+    }
+  }
+
+  function payload() {
+    return {
+      _subject: SUBJECT,
+      _template: 'table',
+      _captcha: 'false',
+      '성함': nameEl ? trim(nameEl.value.replace(/\s+/g, ' ')) : '',
+      '연락처': phoneEl ? trim(phoneEl.value) : '',
+      '현재 영업 형태': (roleEl && roleEl.value) || '미입력',
+      '활동 지역': (areaEl && trim(areaEl.value)) || '미입력',
+      '문의 내용': (memoEl && trim(memoEl.value)) || '미입력',
+      '개인정보 수집·이용 동의': '동의함',
+      '접수 시각': stamp(),
+      '접수 페이지': location.href.split('#')[0] + '#apply'
+    };
+  }
+
+  function setSending(on) {
+    sending = !!on;
+    if (!submitBtn) return;
+    submitBtn.disabled = !!on;
+    submitBtn.classList.toggle('is-loading', !!on);
+    submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+    if (submitTxt) submitTxt.textContent = on ? '보내는 중…' : SUBMIT_LABEL;
+  }
+
+  function showFailure(reason) {
+    if (statusEl) {
+      statusEl.textContent = '지금은 온라인 접수가 어렵습니다. 아래 방법으로도 연락하실 수 있습니다.';
+      statusEl.classList.add('is-error');
+    }
+    if (fallbackEl) fallbackEl.hidden = false;
+    if (window.console && console.warn) console.warn('[DSP 에이전시 상담폼] 전송 실패:', reason);
+  }
+
+  function showDone() {
+    clearAll();
+    if (doneEl) {
+      form.hidden = true;
+      doneEl.hidden = false;
+      try { doneEl.setAttribute('tabindex', '-1'); doneEl.focus({ preventScroll: true }); } catch (e) {}
+      try { doneEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+    } else {
+      if (statusEl) statusEl.textContent = '상담 신청이 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.';
+    }
+  }
+
+  function handleSuccess(data) {
+    setSending(false);
+    // FormSubmit 첫 사용 시에는 전송 전에 수신 확인(활성화)이 필요해 "확인 필요" 응답이 올 수 있습니다.
+    var msg = String((data && data.message) || '');
+    if (data && (data.success === false || data.success === 'false') && /activat|confirm/i.test(msg)) {
+      showFailure('activation pending: ' + msg);
+      return;
+    }
+    showDone();
+  }
+
+  function handleResponse(r) {
+    var text = r.text, statusCode = r.status, ok = r.ok;
+    var data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+    var isOk = !!ok && !!data && (data.success === true || data.success === 'true');
+    if (isOk) { handleSuccess(data); return; }
+    if (data && (data.success === false || data.success === 'false')) {
+      var m = String(data.message || '');
+      if (/activat|confirm/i.test(m)) { setSending(false); showFailure('activation pending: ' + m); return; }
+    }
+    setSending(false);
+    showFailure('HTTP ' + statusCode + ' / ' + String(text || '').slice(0, 160));
+  }
+
+  function send(body) {
+    if (typeof window.fetch === 'function') {
+      var opts = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: body
+      };
+      var timer = null;
+      var settled = false;
+      var done = function (fn, arg) {
+        if (settled) return;
+        settled = true;
+        if (timer) { clearTimeout(timer); timer = null; }
+        fn(arg);
+      };
+      if (typeof window.AbortController === 'function') {
+        var ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        // FormSubmit AJAX 응답이 60초 안팎까지 걸릴 수 있어 넉넉히 기다린다.
+        timer = setTimeout(function () {
+          try { ctrl.abort(); } catch (e) {}
+        }, 120000);
+      }
+      window.fetch(ENDPOINT, opts).then(function (res) {
+        return res.text().then(function (text) {
+          done(handleResponse, { text: text, status: res.status, ok: res.ok });
+        });
+      }).catch(function (err) {
+        done(function (e) {
+          var aborted = e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')));
+          setSending(false);
+          if (aborted) {
+            // 응답이 늦어 결과를 확정하지 못한 경우 — 실패로 단정하지 않고 중립적으로 안내한다.
+            if (statusEl) {
+              statusEl.textContent = '접수가 지연되고 있습니다. 잠시 후에도 연락이 없으시면 카카오톡·전화로 문의해 주세요.';
+              statusEl.classList.remove('is-error');
+            }
+            if (window.console && console.warn) console.warn('[DSP 에이전시 상담폼] 응답 지연: 120초 안에 서버 응답을 받지 못했습니다.');
+            return;
+          }
+          showFailure('network error: ' + (e && e.message ? e.message : e));
+        }, err);
+      });
+      return;
+    }
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', ENDPOINT, true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      xhr.setRequestHeader('Accept', 'application/json');
+      xhr.onload = function () {
+        handleResponse({ text: xhr.responseText, status: xhr.status, ok: xhr.status >= 200 && xhr.status < 300 });
+      };
+      xhr.onerror = function () { setSending(false); showFailure('network error'); };
+      xhr.send(body);
+    } catch (e) {
+      setSending(false);
+      showFailure('xhr error: ' + (e && e.message ? e.message : e));
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    clearAll();
+    var v = validate();
+    if (!v.ok) {
+      if (v.first && v.first.focus) v.first.focus();
+      return;
+    }
+    setSending(true);
+    try {
+      send(JSON.stringify(payload()));
+    } catch (e) {
+      setSending(false);
+      showFailure('build error: ' + (e && e.message ? e.message : e));
+    }
+  });
+
+  if (nameEl) nameEl.addEventListener('input', function () { clearError(nameEl); });
+
+  if (phoneEl) {
+    phoneEl.addEventListener('input', function () {
+      var next = fmtPhone(phoneEl.value);
+      if (next !== phoneEl.value) {
+        phoneEl.value = next;
+        try { phoneEl.setSelectionRange(next.length, next.length); } catch (e) {}
+      }
+      clearError(phoneEl);
+    });
+    phoneEl.addEventListener('blur', function () {
+      if (phoneEl.value) phoneEl.value = fmtPhone(phoneEl.value);
+    });
+  }
+
+  if (roleEl) roleEl.addEventListener('change', function () { clearError(roleEl); });
+  if (areaEl) areaEl.addEventListener('input', function () { clearError(areaEl); });
+  if (memoEl) memoEl.addEventListener('input', function () { clearError(memoEl); });
+  if (agreeEl) {
+    agreeEl.addEventListener('change', function () {
+      if (agreeEl.checked) clearError(agreeEl);
+    });
+  }
+})();
+</script>
 </body>
 </html>
