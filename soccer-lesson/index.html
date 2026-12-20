@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>박시원 축구레슨 · 1:1 &amp; 소수정예 맞춤 트레이닝</title>
+<style>
+/*
+  Three things this page could be:
+  1) Night-game stadium turf with crisp chalk pitch lines and floodlight glow
+  2) A coach's magnetic tactical board in matte slate and amber pins
+  3) A matchday locker room bench with jersey numbers
+
+  Chosen look: Night-game stadium turf & tactical pitch lines.
+  Deep turf green (#092418 / #0E3422) ground with chalk-white pitch markings,
+  high-visibility floodlight lime (#A3E635) for primary actions, and crisp
+  Pretendard / Do Hyeon typography so parents and players read everything at a glance.
+*/
+
+:root {
+  --bg: #081F15;
+  --bg-card: #0F2E20;
+  --bg-card-2: #133928;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --text: #F8FAFC;
+  --text-muted: #B8CEC2;
+  --accent: #A3E635;
+  --accent-dark: #071A11;
+  --emerald: #22C55E;
+  --amber: #FBBF24;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.55;
+}
+
+body {
+  background:
+    radial-gradient(circle at 80% 0%, rgba(163, 230, 53, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 10% 35%, rgba(34, 197, 94, 0.10) 0%, transparent 40%),
+    var(--bg);
+  min-height: 100vh;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(8, 31, 21, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-dark);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.nav-cta {
+  background: var(--accent);
+  color: var(--accent-dark);
+  font-weight: 800;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.12s ease;
+}
+
+.nav-cta:active {
+  transform: scale(0.97);
+}
+
+/* Hero with Chalk Pitch Lines */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 0 42px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pitch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 760px) {
+  .hero {
+    padding: 56px 0 58px;
+  }
+  .hero-content {
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: 32px;
+  }
+}
+
+.region-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line-strong);
+  color: var(--accent);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  width: fit-content;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: clamp(30px, 6.5vw, 46px);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+
+.hero h1 .hl {
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  max-width: 520px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-dark);
+  flex: 1 1 200px;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  flex: 1 1 160px;
+}
+
+/* Tactical Summary Box */
+.tactical-card {
+  background: rgba(15, 46, 32, 0.92);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.tactical-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.stat-box {
+  background: rgba(8, 31, 21, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.stat-val {
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 22px;
+  color: var(--text);
+}
+
+.stat-lbl {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Sections */
+section {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sec-head {
+  margin-bottom: 20px;
+}
+
+.sec-title {
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: clamp(23px, 5vw, 30px);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.sec-desc {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* 3 Core Points */
+.points-grid {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .points-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.point-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.point-num {
+  display: inline-block;
+  font-family: "Do Hyeon", sans-serif;
+  font-size: 15px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.point-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.point-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Interactive Program Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: var(--accent-dark);
+  border-color: var(--accent);
+}
+
+.program-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 720px) {
+  .program-panel {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: start;
+  }
+}
+
+.prog-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  background: rgba(163, 230, 53, 0.14);
+  padding: 5px 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.prog-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.prog-summary {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+.check-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.check-list li {
+  font-size: 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.check-list li::before {
+  content: "✓";
+  color: var(--accent);
+  font-weight: 900;
+  flex: 0 0 auto;
+}
+
+.price-box {
+  background: var(--bg-card-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.price-row:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.price-row strong {
+  font-size: 17px;
+  color: var(--accent);
+}
+
+/* Coach Card */
+.coach-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 680px) {
+  .coach-card {
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+  }
+}
+
+.coach-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #1E563B, #0B2619);
+  border: 2px solid var(--accent);
+  display: grid;
+  place-items: center;
+  font-family: "Do Hyeon", sans-serif;
+  font-size: 34px;
+  color: var(--accent);
+}
+
+.coach-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tag {
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+/* Process Steps */
+.steps {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.step {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.step-n {
+  font-family: "Do Hyeon", sans-serif;
+  color: var(--accent);
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.step h4 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.step p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* FAQ */
+.faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.faq-item {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.faq-q {
+  width: 100%;
+  min-height: 52px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.faq-a {
+  display: none;
+  padding: 0 18px 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.faq-item.open .faq-a {
+  display: block;
+}
+
+.faq-item.open .faq-arrow {
+  transform: rotate(180deg);
+}
+
+/* Booking Form */
+.form-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 680px) {
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+input, select, textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: #081F15;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+
+.submit-result {
+  display: none;
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid var(--emerald);
+}
+
+.submit-result.show {
+  display: block;
+}
+
+.contact-strip {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Sticky Bottom Bar */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: rgba(8, 31, 21, 0.94);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line-strong);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+
+.bottom-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+}
+
+.bottom-inner .btn {
+  min-height: 48px;
+  font-size: 15px;
+  padding: 0 16px;
+}
+
+.bottom-phone {
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.bottom-phone .phone-num {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.result-actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.result-actions .btn {
+  flex: 1 1 220px;
+  font-size: 15px;
+  padding: 0 16px;
+}
+
+footer {
+  padding: 28px 0 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark">⚽</span>
+      <span>박시원 축구레슨</span>
+    </a>
+    <a href="#apply" class="nav-cta">체험 레슨 신청</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <svg class="pitch-svg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="24" y="20" width="752" height="380" fill="none" stroke="white" stroke-width="2"/>
+      <line x1="400" y1="20" x2="400" y2="400" stroke="white" stroke-width="2"/>
+      <circle cx="400" cy="210" r="68" fill="none" stroke="white" stroke-width="2"/>
+      <circle cx="400" cy="210" r="4" fill="white"/>
+      <rect x="24" y="105" width="110" height="210" fill="none" stroke="white" stroke-width="2"/>
+      <rect x="666" y="105" width="110" height="210" fill="none" stroke="white" stroke-width="2"/>
+    </svg>
+
+    <div class="wrap hero-content">
+      <div>
+        <div class="region-pill">📍 안양 · 평촌 · 의왕 · 군포 · 과천 출강</div>
+        <h1>볼 잡는 순간이 달라지는<br><span class="hl">1:1 · 소수정예</span> 축구레슨</h1>
+        <p class="hero-sub">
+          무작정 뛰기만 하는 수업이 아닙니다. 퍼스트터치, 드리블 밸런스, 슈팅 임팩트까지
+          연령과 실력에 맞춰 기초부터 실전 감각까지 정확하게 교정합니다.
+        </p>
+        <div class="hero-actions">
+          <a href="#apply" class="btn btn-primary">1회 체험 레슨 신청하기</a>
+          <a href="#programs" class="btn btn-ghost">커리큘럼 보기</a>
+          <a href="tel:01091325321" class="btn btn-ghost">📞 010-9132-5321</a>
+        </div>
+      </div>
+
+      <div class="tactical-card">
+        <div class="tactical-title">
+          <span>MATCHDAY BRIEFING</span>
+          <span>레슨 요약</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-val">1:1 / 최대 4명</div>
+            <div class="stat-lbl">밀착 코칭 정원</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">60 ~ 80분</div>
+            <div class="stat-lbl">1회 집중 트레이닝</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">영상 피드백</div>
+            <div class="stat-lbl">자세·슈팅 폼 분석</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">1회 체험</div>
+            <div class="stat-lbl">레벨 진단 후 결정</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">왜 박시원 축구레슨인가요?</h2>
+        <p class="sec-desc">취미반부터 엘리트 준비생까지, 실력이 빠르게 붙는 세 가지 원칙</p>
+      </div>
+      <div class="points-grid">
+        <div class="point-card">
+          <span class="point-num">POINT 01</span>
+          <h3>선수 출신 직접 시범·교정</h3>
+          <p>말로만 지시하지 않고 디딤발 위치, 시선 처리, 무게중심 이동을 직접 보여주며 교정합니다.</p>
+        </div>
+        <div class="point-card">
+          <span class="point-num">POINT 02</span>
+          <h3>수준별 1:1 · 소수정예</h3>
+          <p>인원이 많아 볼을 몇 번 못 차는 수업과 다릅니다. 한 시간 동안 볼 터치량을 극대화합니다.</p>
+        </div>
+        <div class="point-card">
+          <span class="point-num">POINT 03</span>
+          <h3>전후 비교 영상 리포트</h3>
+          <p>드리블·킥 자세를 촬영해 전후 변화를 확인시켜 드리고, 집에서 할 수 있는 보강 숙제도 안내합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">레슨 프로그램 · 수강료</h2>
+        <p class="sec-desc">대상을 눌러 세부 커리큘럼과 진행 방식을 확인해 보세요.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-prog="youth" type="button">초등·유소년</button>
+        <button class="tab-btn" data-prog="elite" type="button">중·고등 엘리트</button>
+        <button class="tab-btn" data-prog="adult" type="button">성인 취미·직장인</button>
+      </div>
+
+      <div class="program-panel" id="program-panel">
+        <div>
+          <span class="prog-badge" id="prog-badge">초등 1~6학년 · 입문/성장반</span>
+          <h3 class="prog-title" id="prog-title">유소년 기본기 · 볼 감각 클래스</h3>
+          <p class="prog-summary" id="prog-summary">
+            축구가 즐겁게 자리 잡으면서도 기본기가 탄탄해지도록 패스·드리블·코디네이션 훈련을 함께 진행합니다.
+          </p>
+          <ul class="check-list" id="prog-list">
+            <li>양발 볼 컨트롤 및 인스텝·인사이드 정확한 패스</li>
+            <li>상대 압박을 벗어나는 1:1 돌파 및 방향 전환</li>
+            <li>민첩성·밸런스 스텝 훈련 + 미니게임 적용</li>
+          </ul>
+        </div>
+
+        <div class="price-box">
+          <div class="price-row">
+            <span>1:1 개인 레슨 (60분)</span>
+            <strong id="price-1">회당 70,000원</strong>
+          </div>
+          <div class="price-row">
+            <span>2~4인 소수정예 (70분)</span>
+            <strong id="price-2">회당 35,000원</strong>
+          </div>
+          <div class="price-row">
+            <span>1회 체험 레슨 (진단 포함)</span>
+            <strong id="price-trial">30,000원</strong>
+          </div>
+          <button type="button" class="btn btn-primary" id="pick-program-btn">
+            이 프로그램으로 체험 신청
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coach">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">코치 소개</h2>
+        <p class="sec-desc">대학 엘리트 축구선수 박시원 코치가 직접 지도합니다.</p>
+      </div>
+      <div class="coach-card">
+        <div class="coach-avatar" style="font-size: 24px;">박시원</div>
+        <div>
+          <h3 style="font-size: 20px; font-weight: 800;">박시원 코치 · 대학 엘리트 축구선수</h3>
+          <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">
+            대학 엘리트 축구선수로서의 경험을 바탕으로 유소년부터 성인 취미반까지 1:1 맞춤 트레이닝을 지도합니다.
+            부상 없이 오래 축구를 즐길 수 있는 올바른 움직임과 실전 판단력을 가장 중요하게 생각합니다.
+          </p>
+          <div class="coach-tags">
+            <span class="tag">#대학엘리트축구선수</span>
+            <span class="tag">#1대1맞춤코칭</span>
+            <span class="tag">#기본기교정</span>
+            <span class="tag">#포지션트레이닝</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">수업 진행 순서</h2>
+        <p class="sec-desc">부담 없이 1회 체험 먼저 받아보시고 정규 등록을 결정하세요.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">STEP 01</div>
+          <h4>간편 상담 신청</h4>
+          <p>연령·희망 지역·원하는 요일만 남기시면 일정 안내를 드립니다.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">STEP 02</div>
+          <h4>1회 체험 &amp; 진단</h4>
+          <p>현재 볼 터치, 주력, 슈팅 습관을 보고 보완 포인트를 짚어드립니다.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">STEP 03</div>
+          <h4>맞춤 반 배정</h4>
+          <p>1:1 집중 또는 수준이 맞는 2~4인 소수정예 반으로 연결합니다.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">STEP 04</div>
+          <h4>정기 피드백</h4>
+          <p>매주 달라진 폼과 성장 포인트를 영상·메모로 공유합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>초보자나 축구를 처음 배우는 아이도 가능한가요?</span>
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">
+            네, 가능합니다. 공과 친해지는 기초 볼 감각부터 시작해 아이가 흥미를 잃지 않도록 단계별로 진행합니다.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>준비물은 무엇을 챙겨가면 되나요?</span>
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">
+            운동복, 풋살화(TF) 또는 축구화, 개인 물통만 챙겨오시면 됩니다. 공·콘·사다리 등 훈련 장비는 모두 준비해 갑니다.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>비가 오거나 날씨가 안 좋으면 어떻게 하나요?</span>
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-a">
+            우천 시에는 인근 실내 풋살장으로 변경하거나 사전 안내 후 일정을 100% 이월해 드립니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">1회 체험 레슨 · 상담 신청</h2>
+        <p class="sec-desc">원하시는 프로그램과 시간을 남겨주시면 확인 후 연락드립니다.</p>
+      </div>
+
+      <div class="form-card">
+        <form id="lesson-form" class="form-grid">
+          <div class="form-grid-2">
+            <div>
+              <label for="f-name">신청자(또는 학부모) 성함</label>
+              <input id="f-name" type="text" placeholder="예: 홍길동" required>
+            </div>
+            <div>
+              <label for="f-phone">연락처</label>
+              <input id="f-phone" type="tel" placeholder="예: 010-0000-0000" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="f-program">희망 프로그램</label>
+              <select id="f-program">
+                <option value="초등·유소년 기본기반">초등·유소년 기본기반</option>
+                <option value="중·고등 엘리트·입시반">중·고등 엘리트·입시반</option>
+                <option value="성인 취미·직장인반">성인 취미·직장인반</option>
+                <option value="1:1 집중 교정 레슨">1:1 집중 교정 레슨</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-time">희망 요일 · 시간대</label>
+              <input id="f-time" type="text" placeholder="예: 평일 저녁 7시 / 주말 오전">
+            </div>
+          </div>
+
+          <div>
+            <label for="f-note">현재 고민이나 목표 (선택)</label>
+            <textarea id="f-note" placeholder="예: 퍼스트터치와 왼발 킥 교정을 받고 싶어요."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">체험 레슨 신청 접수하기</button>
+        </form>
+
+        <div class="submit-result" id="submit-result">
+          <strong style="font-size: 16px; color: var(--accent);">✓ 체험 레슨 신청 내용이 저장되었어요!</strong>
+          <p id="submit-summary" style="font-size: 14px; margin-top: 6px; color: var(--text);"></p>
+          <p style="font-size: 13px; margin-top: 8px; color: var(--text-muted);">
+            아래 버튼을 누르면 문자 앱에 신청 내용이 그대로 입력됩니다. 내용을 확인하고 전송해 주세요.
+          </p>
+          <div class="result-actions">
+            <a id="sms-send" href="sms:01091325321" class="btn btn-primary">📩 작성 내용 문자로 바로 보내기</a>
+          </div>
+        </div>
+
+        <div class="contact-strip">
+          <a href="tel:01091325321" class="btn btn-primary" style="font-size: 14px; flex: 1 1 200px;">
+            📞 전화 문의 (010-9132-5321)
+          </a>
+          <a href="sms:01091325321" class="btn btn-ghost" style="font-size: 14px; flex: 1 1 160px;">
+            💬 문자 문의하기
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    박시원 축구레슨 · 안양 · 평촌 · 의왕 · 군포 · 과천 출강 · 문의 010-9132-5321
+  </div>
+</footer>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <a href="#apply" class="btn btn-primary" style="flex: 1 1 auto;">체험 레슨 신청</a>
+    <a href="tel:01091325321" class="btn btn-ghost bottom-phone" aria-label="전화 문의 010-9132-5321">
+      <span>📞 전화 문의</span>
+      <span class="phone-num">(010-9132-5321)</span>
+    </a>
+  </div>
+</div>
+
+<script>
+const PROGRAMS = {
+  youth: {
+    label: "초등·유소년 기본기반",
+    badge: "초등 1~6학년 · 입문/성장반",
+    title: "유소년 기본기 · 볼 감각 클래스",
+    summary: "축구가 즐겁게 자리 잡으면서도 기본기가 탄탄해지도록 패스·드리블·코디네이션 훈련을 함께 진행합니다.",
+    items: [
+      "양발 볼 컨트롤 및 인스텝·인사이드 정확한 패스",
+      "상대 압박을 벗어나는 1:1 돌파 및 방향 전환",
+      "민첩성·밸런스 스텝 훈련 + 미니게임 적용"
+    ],
+    p1: "회당 70,000원",
+    p2: "회당 35,000원",
+    trial: "30,000원"
+  },
+  elite: {
+    label: "중·고등 엘리트·입시반",
+    badge: "중·고등 선수 · 포지션/피지컬 특화",
+    title: "포지션별 실전 퍼포먼스 트레이닝",
+    summary: "경기장 안에서 통하는 판단 속도, 압박 탈출 터치, 슈팅 폼과 스프린트 자세를 집중적으로 끌어올립니다.",
+    items: [
+      "공격수·미드필더·수비수 포지션별 상황 판단 훈련",
+      "좁은 공간 원터치 패스 및 턴 동작 교정",
+      "주말 경기 영상 기반 개인 피드백 제공"
+    ],
+    p1: "회당 80,000원",
+    p2: "회당 45,000원",
+    trial: "35,000원"
+  },
+  adult: {
+    label: "성인 취미·직장인반",
+    badge: "성인 남녀 · 조기축구/풋살 실전",
+    title: "직장인 풋살·축구 실전 레벨업",
+    summary: "주말 풋살·동호회 경기에서 공이 두렵지 않도록 기본 패스·트래핑과 슈팅 임팩트를 확실하게 잡아드립니다.",
+    items: [
+      "불안한 퍼스트터치·트래핑 안정화 훈련",
+      "힘 빼고 정확하게 때리는 인스텝 슈팅 교정",
+      "직장인 퇴근 후/주말 오전 시간대 집중 운영"
+    ],
+    p1: "회당 70,000원",
+    p2: "회당 35,000원",
+    trial: "30,000원"
+  }
+};
+
+let currentKey = "youth";
+
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentKey = btn.dataset.prog;
+    const p = PROGRAMS[currentKey];
+    document.getElementById("prog-badge").textContent = p.badge;
+    document.getElementById("prog-title").textContent = p.title;
+    document.getElementById("prog-summary").textContent = p.summary;
+    document.getElementById("price-1").textContent = p.p1;
+    document.getElementById("price-2").textContent = p.p2;
+    document.getElementById("price-trial").textContent = p.trial;
+    const list = document.getElementById("prog-list");
+    list.innerHTML = p.items.map((item) => `<li>${item}</li>`).join("");
+  });
+});
+
+document.getElementById("pick-program-btn").addEventListener("click", () => {
+  const select = document.getElementById("f-program");
+  select.value = PROGRAMS[currentKey].label;
+  document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+});
+
+document.querySelectorAll(".faq-q").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    btn.closest(".faq-item").classList.toggle("open");
+  });
+});
+
+const form = document.getElementById("lesson-form");
+const resultBox = document.getElementById("submit-result");
+const summaryEl = document.getElementById("submit-summary");
+const smsSend = document.getElementById("sms-send");
+const COACH_PHONE = "01091325321";
+
+function buildSmsHref(data) {
+  const lines = [
+    "[박시원 축구레슨 체험 레슨 신청]",
+    `성함: ${data.name}`,
+    `연락처: ${data.phone}`,
+    `희망 프로그램: ${data.program}`,
+    `희망 요일·시간: ${data.time || "협의"}`
+  ];
+  if (data.note) lines.push(`요청 사항: ${data.note}`);
+  return `sms:${COACH_PHONE}?body=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+const saved = localStorage.getItem("soccer_lesson_last_apply");
+if (saved) {
+  try {
+    const d = JSON.parse(saved);
+    summaryEl.textContent = `최근 접수: ${d.name} (${d.phone}) · ${d.program} / ${d.time || "시간 협의"}`;
+    smsSend.href = buildSmsHref(d);
+    resultBox.classList.add("show");
+  } catch (e) {}
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const data = {
+    name: document.getElementById("f-name").value.trim(),
+    phone: document.getElementById("f-phone").value.trim(),
+    program: document.getElementById("f-program").value,
+    time: document.getElementById("f-time").value.trim(),
+    note: document.getElementById("f-note").value.trim()
+  };
+  localStorage.setItem("soccer_lesson_last_apply", JSON.stringify(data));
+  summaryEl.textContent = `${data.name}님 (${data.phone}) · ${data.program} / ${data.time || "시간 협의"}`;
+  smsSend.href = buildSmsHref(data);
+  resultBox.classList.add("show");
+  resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+</script>
+</body>
+</html>
