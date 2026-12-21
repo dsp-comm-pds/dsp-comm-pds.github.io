@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b101b">
+<title>DSP커뮤니케이션 명함 | 박동수 대표</title>
+<meta name="description" content="DSP커뮤니케이션 박동수 대표 명함 이미지와 인쇄용 파일을 내려받는 페이지입니다.">
+<meta property="og:title" content="DSP커뮤니케이션 명함 | 박동수 대표">
+<meta property="og:description" content="신차 장기렌트 · 오토리스 · 010-9491-9310">
+<meta property="og:image" content="https://dsp-comm-pds.github.io/business-card/dsp-card-A-single.png">
+<meta property="og:url" content="https://dsp-comm-pds.github.io/business-card/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #0b101b; color: #e6ebf3;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 28px 18px 48px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .mark {
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+    background: #d6b068; color: #0a101d; font-weight: 800; font-size: 12px; letter-spacing: .03em;
+  }
+  .brand b { font-size: 15px; letter-spacing: -.01em; }
+  h1 { font-size: 25px; margin: 0 0 6px; letter-spacing: -.02em; }
+  p.lead { margin: 0 0 20px; color: #9aa7ba; font-size: 14px; line-height: 1.6; }
+  .shot {
+    display: block; width: 100%; height: auto; border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.55);
+    border: 1px solid rgba(214,176,104,.35);
+  }
+  .btns { display: grid; gap: 10px; margin-top: 22px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 54px; padding: 14px 18px; border-radius: 14px;
+    border: 1.5px solid #2a3650; background: #131c2e; color: #e6ebf3;
+    font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer;
+    font-family: inherit;
+  }
+  .btn:active { transform: scale(.985); }
+  .btn.primary { background: #d6b068; border-color: #d6b068; color: #0a101d; }
+  .btn.kakao { background: #fee500; border-color: #fee500; color: #191919; }
+  .hint { margin: 18px 2px 0; color: #8b99ae; font-size: 13px; line-height: 1.65; }
+  .hint b { color: #cdd7e6; }
+  .back { display: inline-block; margin-top: 26px; color: #d6b068; font-size: 14px; }
+  footer { margin-top: 34px; color: #5f6d82; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="mark">DSP</span><b>DSP커뮤니케이션</b></div>
+  <h1>박동수 대표 명함</h1>
+  <p class="lead">명함 이미지와 인쇄용 파일을 내려받을 수 있어요.</p>
+
+  <img class="shot" src="dsp-card-A-single.png" alt="DSP커뮤니케이션 박동수 대표 명함">
+
+  <div class="btns">
+    <a class="btn primary" href="dsp-card-A-single.png" download="DSP커뮤니케이션_박동수_명함.png">명함 이미지 다운로드 (PNG)</a>
+    <a class="btn" href="dsp-business-card-A-single-print.pdf" download="DSP커뮤니케이션_박동수_명함_인쇄용.pdf">인쇄용 PDF 다운로드 · 도련 3mm</a>
+    <button class="btn kakao" type="button" onclick="shareLink()">카카오톡으로 보내기</button>
+  </div>
+
+  <p class="hint">
+    <b>카카오톡으로 보내기</b>를 누르면 공유 목록에서 카카오톡을 골라 보낼 수 있어요.<br>
+    버튼이 안 되면 위 이미지를 길게 눌러 저장하거나, 주소를 복사해 보내도 됩니다.
+  </p>
+
+  <a class="back" href="https://dsp-comm-pds.github.io/">DSP커뮤니케이션 홈페이지 →</a>
+  <footer>© 2026 DSP COMMUNICATION</footer>
+</div>
+<script>
+function shareLink() {
+  var url = location.href.split('#')[0];
+  var data = { title: 'DSP커뮤니케이션 명함 | 박동수 대표', text: 'DSP커뮤니케이션 박동수 대표 명함입니다.', url: url };
+  if (navigator.share) {
+    navigator.share(data).catch(function () {});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () {
+      alert('링크가 복사됐어요. 카카오톡에 붙여넣어 보내세요.');
+    }, function () { prompt('아래 주소를 복사해서 보내세요', url); });
+  } else {
+    prompt('아래 주소를 복사해서 보내세요', url);
+  }
+}
+</script>
+</body>
+</html>
