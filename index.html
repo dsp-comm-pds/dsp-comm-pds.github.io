@@ -1053,7 +1053,7 @@
   @media (max-width:899px){
     body{ padding-bottom:calc(82px + env(safe-area-inset-bottom)) }
     .dock{
-      display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:8px;
+      display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,.92fr) minmax(0,1.26fr); gap:7px;
       position:fixed; left:0; right:0; bottom:0; z-index:70;
       padding:8px 12px calc(8px + env(safe-area-inset-bottom));
       background:var(--header-bg);
@@ -1061,12 +1061,15 @@
       border-top:1px solid var(--line);
     }
     .dock-btn{
-      display:flex; align-items:center; justify-content:center; gap:7px;
+      display:flex; align-items:center; justify-content:center; gap:6px;
       min-height:48px; border-radius:13px;
-      font-size:14px; font-weight:800; letter-spacing:-.01em;
+      font-size:13px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
     }
+    .dock-btn svg{ flex:none }
     .dock-tel{ background:var(--card); border:1.5px solid var(--line-2); color:var(--ink) }
     .dock-tel svg{ color:var(--blue) }
+    .dock-apply{ background:var(--card); border:1.5px solid var(--line-2); color:var(--ink) }
+    .dock-apply svg{ color:var(--blue) }
     .dock-kakao{ background:#fee500; border:1.5px solid #ebd000; color:#191919 }
   }
 
@@ -1125,7 +1128,7 @@
       <a href="#popular">지금 인기</a>
       <a href="stock.html">오늘의 선구매 즉시출고</a>
       <a href="#quote">간편견적</a>
-      <a href="#contact">상담문의</a>
+      <a href="#contact">상담신청</a>
       <a href="#compare">렌트vs리스</a>
       <a href="#process">이용절차</a>
       <a href="#faq">자주묻는질문</a>
@@ -1572,7 +1575,7 @@
                   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M4 7.5l8 5.7 8-5.7"/>
                   </svg>
-                  이 조건으로 상담 문의 남기기
+                  이 조건으로 상담신청 남기기
                 </a>
                 <button type="button" class="btn btn-copy" data-copy>
                   <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1729,7 +1732,7 @@
 
           <button class="ci-submit" type="submit" id="ciSubmit">
             <span class="ci-sp" aria-hidden="true"></span>
-            <span class="ci-submit-txt">상담 문의 남기기</span>
+            <span class="ci-submit-txt">상담신청 남기기</span>
           </button>
 
           <p class="ci-submit-hint">전송 완료까지 최대 1분 정도 걸릴 수 있습니다. 잠시만 기다려 주세요.</p>
@@ -2073,6 +2076,12 @@
       <path d="M5.2 4h3.4l1.6 4-2 1.5a12.3 12.3 0 0 0 5.9 5.9l1.5-2 4 1.6v3.4c0 1-.8 1.8-1.8 1.7C11 20.7 3.3 13 3.5 5.8 3.5 4.8 4.3 4 5.2 4Z"/>
     </svg>
     전화 상담
+  </a>
+  <a class="dock-btn dock-apply" href="#consult">
+    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 4.5h8A1.5 1.5 0 0 1 17.5 6v13a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 19V6A1.5 1.5 0 0 1 8 4.5Z"/><path d="M9.5 9.5h5M9.5 13h5M9.5 16.5h3"/>
+    </svg>
+    상담신청
   </a>
   <a class="dock-btn dock-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
@@ -2977,7 +2986,7 @@ var DSP = (function () {
     submitBtn.disabled = !!on;
     submitBtn.classList.toggle('is-loading', !!on);
     submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
-    if (submitTxt) submitTxt.textContent = on ? '보내는 중…' : '상담 문의 남기기';
+    if (submitTxt) submitTxt.textContent = on ? '보내는 중…' : '상담신청 남기기';
   }
 
   function showFailure(reason) {
