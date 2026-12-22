@@ -2297,6 +2297,8 @@
   var accItems = Array.prototype.slice.call(document.querySelectorAll('#allModelsList .acc-item'));
   var topSection = document.getElementById('top20');
   var topItems = Array.prototype.slice.call(document.querySelectorAll('#top20 .top-item'));
+  var brandsSection = document.getElementById('brands');
+  var seltosSection = document.getElementById('seltos');
 
   var FUEL = /하이브리드|플러그인|phev|hev|가솔린|휘발유|디젤|터보|lpg|전기차|전기/g;
   var ALIAS = [
@@ -2335,6 +2337,8 @@
       });
       topItems.forEach(function (item) { item.hidden = false; });
       if (topSection) topSection.hidden = false;
+      if (brandsSection) brandsSection.hidden = false;
+      if (seltosSection) seltosSection.hidden = false;
       if (listEl) listEl.hidden = false;
       if (emptyEl) emptyEl.hidden = true;
       if (clearBtn) clearBtn.hidden = !typed;
@@ -2378,6 +2382,13 @@
       if (ok) topHit++;
     });
     if (topSection) topSection.hidden = topHit === 0;
+
+    var showSeltos = false;
+    for (var si = 0; si < toks.length; si++) {
+      if (norm('셀토스').indexOf(toks[si]) !== -1) showSeltos = true;
+    }
+    if (brandsSection) brandsSection.hidden = true;
+    if (seltosSection) seltosSection.hidden = !showSeltos;
 
     if (listEl) listEl.hidden = totalMatch === 0;
     if (emptyEl) emptyEl.hidden = totalMatch !== 0;
