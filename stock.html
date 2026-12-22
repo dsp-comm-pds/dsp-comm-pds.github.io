@@ -2298,17 +2298,32 @@
   var topSection = document.getElementById('top20');
   var topItems = Array.prototype.slice.call(document.querySelectorAll('#top20 .top-item'));
 
+  var FUEL = /하이브리드|플러그인|phev|hev|가솔린|휘발유|디젤|터보|lpg|전기차|전기/g;
+  var ALIAS = [
+    [/그랜져/g, '그랜저'],
+    [/5\s*시리즈/g, '5series'], [/3\s*시리즈/g, '3series'], [/2\s*시리즈/g, '2series'], [/1\s*시리즈/g, '1series'],
+    [/e\s*클래스/g, 'eclass'], [/이\s*클래스/g, 'eclass'],
+    [/쿠퍼/g, 'cooper'], [/컨트리맨/g, 'countryman'], [/골프/g, 'golf'], [/미니\s*일렉트릭/g, 'minielectric']
+  ];
   function norm(s) {
-    return String(s || '').replace(/\s+/g, '').toLowerCase();
+    return String(s || '').replace(/[\s\-_.,()·\/]+/g, '').toLowerCase();
   }
-  function matches(text, q) {
-    return norm(text).indexOf(q) !== -1;
+  function queryTokens(raw) {
+    var s = String(raw || '').toLowerCase().replace(FUEL, ' ');
+    ALIAS.forEach(function (p) { s = s.replace(p[0], p[1]); });
+    return s.split(/\s+/).map(norm).filter(function (t) { return t.length > 0; });
+  }
+  function matchesAll(text, toks) {
+    var hay = norm(text);
+    for (var i = 0; i < toks.length; i++) { if (hay.indexOf(toks[i]) === -1) return false; }
+    return true;
   }
 
   function apply() {
     var raw = input.value || '';
-    var q = norm(raw);
-    var searching = raw.trim().length > 0;
+    var toks = queryTokens(raw);
+    var searching = toks.length > 0;
+    var typed = raw.trim().length > 0;
 
     if (!searching) {
       accItems.forEach(function (item) {
@@ -2322,11 +2337,13 @@
       if (topSection) topSection.hidden = false;
       if (listEl) listEl.hidden = false;
       if (emptyEl) emptyEl.hidden = true;
-      if (clearBtn) clearBtn.hidden = true;
+      if (clearBtn) clearBtn.hidden = !typed;
       if (resetBtn) resetBtn.hidden = true;
       if (statusEl) {
         var total = document.querySelectorAll('#allModelsList .model-chip').length;
-        statusEl.innerHTML = '전체 <b>' + total + '</b>개 차종';
+        statusEl.innerHTML = typed
+          ? '차종 이름을 함께 입력해 주세요 — 예: 셀토스 하이브리드'
+          : '전체 <b>' + total + '</b>개 차종';
       }
       return;
     }
@@ -2335,12 +2352,16 @@
     accItems.forEach(function (item) {
       var chips = Array.prototype.slice.call(item.querySelectorAll('.model-chip'));
       var brandEl = item.querySelector('.acc-name');
-      var brand = brandEl ? brandEl.textContent : '';
+      var brand = '';
+      if (brandEl) {
+        if (brandEl.firstChild && brandEl.firstChild.nodeType === 3) brand = brandEl.firstChild.textContent;
+        else brand = brandEl.textContent.replace(/[\d,]+\s*개\s*차종/g, '');
+      }
       var hit = 0;
       chips.forEach(function (chip) {
         var nameEl = chip.querySelector('b');
         var name = nameEl ? nameEl.textContent : chip.textContent;
-        var ok = matches(name, q) || matches(brand + name, q);
+        var ok = matchesAll(brand + name, toks);
         chip.hidden = !ok;
         if (ok) hit++;
       });
@@ -2352,7 +2373,7 @@
     var topHit = 0;
     topItems.forEach(function (item) {
       var nameEl = item.querySelector('.top-name');
-      var ok = matches(nameEl ? nameEl.textContent : item.textContent, q);
+      var ok = matchesAll(nameEl ? nameEl.textContent : item.textContent, toks);
       item.hidden = !ok;
       if (ok) topHit++;
     });
