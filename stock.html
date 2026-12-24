@@ -6,6 +6,21 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0B1426">
 <meta name="description" content="DSP커뮤니케이션 오늘의 선구매 즉시출고 재고 — 캐피탈·렌터카사가 미리 확보해 둔 전 차종 선구매 차량의 트림·차량가·잔여 대수를 확인 시점 기준으로 정리합니다.">
+<!-- Open Graph (카카오톡·문자 공유 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DSP커뮤니케이션">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="오늘의 선구매 즉시출고 | DSP커뮤니케이션">
+<meta property="og:description" content="DSP커뮤니케이션 오늘의 선구매 즉시출고 재고 — 캐피탈·렌터카사가 미리 확보해 둔 전 차종 선구매 차량의 트림·차량가·잔여 대수를 확인 시점 기준으로 정리합니다.">
+<meta property="og:url" content="https://dsp-comm-pds.github.io/stock.html">
+<meta property="og:image" content="https://dsp-comm-pds.github.io/assets/hero-suv.png">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:image:alt" content="DSP커뮤니케이션 신차 장기렌트·오토리스 홈페이지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오늘의 선구매 즉시출고 | DSP커뮤니케이션">
+<meta name="twitter:description" content="DSP커뮤니케이션 오늘의 선구매 즉시출고 재고 — 전 차종 트림·차량가·잔여 대수 확인.">
+<meta name="twitter:image" content="https://dsp-comm-pds.github.io/assets/hero-suv.png">
 <title>오늘의 선구매 즉시출고 | DSP커뮤니케이션</title>
 <style>
   /* ============================================================
@@ -165,6 +180,9 @@
   .h-tel svg{ color:var(--gold-bright) }
   .h-kakao{ background:linear-gradient(180deg,#E2C58A 0%, #C9A45C 100%); border-color:transparent; color:#0b1426 }
   .h-kakao:hover{ filter:brightness(1.05); background:linear-gradient(180deg,#E2C58A 0%, #C9A45C 100%) }
+  .h-share{ border-color:rgba(201,164,92,.55); color:var(--gold-bright); cursor:pointer }
+  .h-share:hover{ border-color:rgba(201,164,92,.9); background:rgba(201,164,92,.14) }
+  .h-share svg{ color:var(--gold-bright) }
   .h-label{ display:none }
   @media (min-width:620px){ .h-label{ display:inline } }
   @media (max-width:619px){
@@ -1497,6 +1515,12 @@
       </span>
     </a>
     <div class="header-actions">
+      <button type="button" class="h-btn h-share" id="shareBtn" aria-label="이 페이지 공유하기">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 15V4"/><path d="M8 7.5 12 3.5l4 4"/><path d="M7.5 11H5.5A1.5 1.5 0 0 0 4 12.5v6A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5h-2"/>
+        </svg>
+        <span class="h-label">공유</span>
+      </button>
       <a class="h-btn h-tel" href="tel:01094919310" aria-label="전화 상담 010-9491-9310">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5.2 4h3.4l1.6 4-2 1.5a12.3 12.3 0 0 0 5.9 5.9l1.5-2 4 1.6v3.4c0 1-.8 1.8-1.8 1.7C11 20.7 3.3 13 3.5 5.8 3.5 4.8 4.3 4 5.2 4Z"/>
@@ -2932,6 +2956,8 @@
   </a>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <!-- ═══════════ 차종 검색 (STOCK-DATA 바깥 고정 스크립트 — 재고 데이터를 갱신해도 검색은 그대로 동작) ═══════════ -->
 <script>
 (function () {
@@ -3399,5 +3425,86 @@
 })();
 </script>
 
+
+<!-- ═══════════ 공유하기 (모바일 공유 시트 → 미지원 시 주소 복사) ═══════════ -->
+<script>
+(function () {
+  'use strict';
+
+  var btn = document.getElementById('shareBtn');
+  if (!btn) return;
+
+  var SHARE_URL = 'https://dsp-comm-pds.github.io/stock.html';
+  var SHARE_TITLE = '오늘의 선구매 즉시출고 | DSP커뮤니케이션';
+  var SHARE_TEXT = '오늘 확인된 전 차종 선구매 즉시출고 재고 — 트림·차량가·잔여 대수를 한눈에 확인해 보세요.';
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.setAttribute('aria-hidden', 'true');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copyUrl() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(SHARE_URL).then(function () {
+          showToast('주소가 복사되었어요');
+        }, function () {
+          legacyCopy(SHARE_URL);
+          showToast('주소가 복사되었어요');
+        });
+        return;
+      } catch (e) {}
+    }
+    legacyCopy(SHARE_URL);
+    showToast('주소가 복사되었어요');
+  }
+
+  function shareFailed(err) {
+    if (err && err.name === 'AbortError') return;
+    copyUrl();
+  }
+
+  btn.addEventListener('click', function () {
+    if (navigator.share) {
+      var p;
+      try {
+        p = navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL });
+      } catch (err) {
+        shareFailed(err);
+        return;
+      }
+      if (p && typeof p.then === 'function') p.then(function () {}, shareFailed);
+      return;
+    }
+    copyUrl();
+  });
+})();
+</script>
 </body>
 </html>
