@@ -2166,19 +2166,19 @@ var DSP = (function () {
 
   // price: 참고 차량가(만원), tax: 자동차세 연간(만원), ins: 보험료 연간 비율, res: [36,48,60]개월 잔존가치율
   var CARS = {
-    avante:   { name: '아반떼',            cls: '준중형 세단',   origin: 'domestic', price: 2450, tax: 29, ins: 0.022, res: [0.60, 0.50, 0.41] },
+    avante:   { name: '아반떼',            cls: '준중형 세단',   origin: 'domestic', price: 2400, tax: 29, ins: 0.022, res: [0.60, 0.50, 0.41] },
     sonata:   { name: '쏘나타',            cls: '중형 세단',     origin: 'domestic', price: 3350, tax: 52, ins: 0.022, res: [0.61, 0.51, 0.42] },
     grandeur: { name: '그랜저 하이브리드', cls: '준대형 세단',   origin: 'domestic', price: 4900, tax: 65, ins: 0.022, res: [0.63, 0.53, 0.44] },
-    sportage: { name: '스포티지',          cls: '준중형 SUV',    origin: 'domestic', price: 3500, tax: 30, ins: 0.022, res: [0.64, 0.54, 0.45] },
+    sportage: { name: '스포티지',          cls: '준중형 SUV',    origin: 'domestic', price: 3540, tax: 30, ins: 0.022, res: [0.64, 0.54, 0.45] },
     sorento:  { name: '쏘렌토 하이브리드', cls: '중형 SUV',      origin: 'domestic', price: 4600, tax: 30, ins: 0.022, res: [0.66, 0.56, 0.47] },
     carnival: { name: '카니발 하이브리드', cls: '대형 MPV',      origin: 'domestic', price: 5200, tax: 30, ins: 0.022, res: [0.65, 0.55, 0.46] },
     g80:      { name: '제네시스 G80',      cls: '프리미엄 세단', origin: 'domestic', price: 7800, tax: 75, ins: 0.022, res: [0.58, 0.48, 0.39] },
     gv80:     { name: '제네시스 GV80',     cls: '프리미엄 SUV',  origin: 'domestic', price: 9000, tax: 90, ins: 0.022, res: [0.61, 0.51, 0.42] },
-    eclass:   { name: '벤츠 E클래스',      cls: 'E200 / E300',   origin: 'imported', price: 7800, tax: 52, ins: 0.029, res: [0.60, 0.50, 0.41] },
-    bmw5:     { name: 'BMW 5시리즈',       cls: '520i',          origin: 'imported', price: 6900, tax: 52, ins: 0.029, res: [0.57, 0.47, 0.38] },
-    glc:      { name: '벤츠 GLC',          cls: 'GLC 200 / 300', origin: 'imported', price: 7800, tax: 52, ins: 0.029, res: [0.61, 0.51, 0.42] },
-    xc60:     { name: '볼보 XC60',         cls: 'B5',            origin: 'imported', price: 6500, tax: 51, ins: 0.028, res: [0.55, 0.45, 0.36] },
-    modely:   { name: '테슬라 모델 Y',     cls: '전기 SUV',      origin: 'imported', price: 5300, tax: 13, ins: 0.030, res: [0.50, 0.40, 0.31] },
+    eclass:   { name: '벤츠 E클래스',      cls: 'E200 / E300',   origin: 'imported', price: 7750, tax: 52, ins: 0.029, res: [0.60, 0.50, 0.41] },
+    bmw5:     { name: 'BMW 5시리즈',       cls: '520i',          origin: 'imported', price: 7200, tax: 52, ins: 0.029, res: [0.57, 0.47, 0.38] },
+    glc:      { name: '벤츠 GLC',          cls: 'GLC 200 / 300', origin: 'imported', price: 8250, tax: 52, ins: 0.029, res: [0.61, 0.51, 0.42] },
+    xc60:     { name: '볼보 XC60',         cls: 'B5',            origin: 'imported', price: 6570, tax: 51, ins: 0.028, res: [0.55, 0.45, 0.36] },
+    modely:   { name: '테슬라 모델 Y',     cls: '전기 SUV',      origin: 'imported', price: 5000, tax: 13, ins: 0.030, res: [0.50, 0.40, 0.31] },
     other:    { name: '기타 차종',         cls: '직접 입력',     origin: 'other',    price: 4000, tax: 45, ins: 0.022, res: [0.60, 0.50, 0.41] }
   };
 
@@ -2430,16 +2430,16 @@ var DSP = (function () {
   var carFilter = 'all';
   var otherPriceCardLabel = null;
 
-  // ── 지금 인기 차종 카드 (48개월 · 무보증 · 오토리스/렌트 최저 참고가) ──
+  // ── 지금 인기 차종 카드 (48개월 · 무보증 · 오토리스/렌트 최저 참고가, 2026년 11월 판매 순위 반영) ──
   var POPULAR = [
+    { id: 'modely',   name: '테슬라 모델 Y',     cls: '전기 SUV',          img: 'pop-modely.png',   badge: 'BEST' },
     { id: 'sorento',  name: '쏘렌토 하이브리드', cls: '중형 SUV',          img: 'pop-sorento.png',  badge: 'BEST' },
     { id: 'carnival', name: '카니발 하이브리드', cls: '대형 MPV',          img: 'pop-carnival.png', badge: '인기' },
-    { id: 'grandeur', name: '그랜저 하이브리드', cls: '준대형 세단',        img: 'pop-grandeur.png', badge: 'BEST' },
     { id: 'santafe',  name: '싼타페 하이브리드', cls: '중형 SUV',          img: 'pop-santafe.png',  badge: '인기', other: true, price: 4500 },
-    { id: 'g80',      name: '제네시스 G80',      cls: '프리미엄 세단',      img: 'pop-g80.png',      badge: 'BEST' },
+    { id: 'grandeur', name: '그랜저 하이브리드', cls: '준대형 세단',        img: 'pop-grandeur.png', badge: 'BEST' },
+    { id: 'bmw5',     name: 'BMW 5시리즈',       cls: '수입 준대형 세단',   img: 'pop-bmw5.png',     badge: 'BEST' },
     { id: 'eclass',   name: '벤츠 E클래스',      cls: '수입 프리미엄 세단', img: 'pop-eclass.png',   badge: '인기' },
-    { id: 'bmw5',     name: 'BMW 5시리즈',       cls: '수입 준대형 세단',   img: 'pop-bmw5.png',     badge: '인기' },
-    { id: 'modely',   name: '테슬라 모델 Y',     cls: '전기 SUV',          img: 'pop-modely.png',   badge: 'BEST' }
+    { id: 'g80',      name: '제네시스 G80',      cls: '프리미엄 세단',      img: 'pop-g80.png',      badge: '인기' }
   ];
 
   function popState(p, prod) {
