@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0B1426">
 <meta name="description" content="DSP커뮤니케이션 오늘의 선구매 즉시출고 재고 — 캐피탈·렌터카사가 미리 확보해 둔 전 차종 선구매 차량의 트림·차량가·잔여 대수를 확인 시점 기준으로 정리합니다.">
@@ -79,6 +79,9 @@
   @media (min-width:900px){
     :root{ --header-h:120px; }
   }
+  @media (max-width:719px){
+    :root{ --header-h:132px; }   /* 모바일 알약 메뉴 2줄(헤더 56px + 메뉴 약 76px) */
+  }
 
   *,*::before,*::after{ box-sizing:border-box }
   [hidden]{ display:none !important }
@@ -93,7 +96,7 @@
     word-break:keep-all; overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;
     -webkit-tap-highlight-color:transparent;
-    padding-bottom:calc(10px + env(safe-area-inset-bottom));
+    padding-bottom:calc(10px + min(env(safe-area-inset-bottom), 12px));
   }
   h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0}
   ul,ol{padding:0; list-style:none}
@@ -191,18 +194,17 @@
 
   .nav-strip{ border-top:1px solid rgba(255,255,255,.07); background:transparent }
   .nav-strip-in{
-    display:flex; align-items:center; gap:8px; height:48px;
-    overflow-x:auto; white-space:nowrap;
-    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px;
+    padding-top:7px; padding-bottom:8px; white-space:normal;
   }
   .nav-strip-in::-webkit-scrollbar{ display:none }
   .nav-strip a{
-    position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    padding:6px 13px; border-radius:999px;
+    position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    padding:5px 9px; border-radius:999px;
     border:1px solid rgba(255,255,255,.12);
     background:rgba(255,255,255,.045);
     color:rgba(235,240,248,.82);
-    font-size:13.5px; font-weight:600; letter-spacing:-.01em; line-height:1.25;
+    font-size:12px; font-weight:600; letter-spacing:-.01em; line-height:1.25;
     transition:background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .1s var(--ease);
   }
   .nav-strip a:hover{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.22); color:#fff }
@@ -221,8 +223,16 @@
   }
   .nav-strip a[aria-current="true"]:hover,
   .nav-strip a.active:hover{ background:linear-gradient(180deg,#E2C58A 0%, #C9A45C 100%); color:#0b1426 }
+  @media (max-width:899px){ .nav-strip a.nav-opt{ display:none } }
+  @media (max-width:340px){
+    .nav-strip-in{ gap:4px 5px }
+    .nav-strip a{ padding:4px 8px; font-size:11px }
+  }
   @media (min-width:900px){
-    .nav-strip-in{ gap:10px; height:54px; justify-content:center }
+    .nav-strip-in{
+      flex-wrap:nowrap; gap:10px; height:54px; padding-top:0; padding-bottom:0; justify-content:center;
+      overflow-x:auto; white-space:nowrap; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    }
     .nav-strip a{ padding:7px 14px; font-size:14px }
   }
 
@@ -793,7 +803,7 @@
     display:flex; justify-content:space-between; margin-top:4px;
     font-size:9.5px; color:rgba(226,232,244,.52);
   }
-  .quote-body{ padding:16px 20px calc(18px + env(safe-area-inset-bottom)) }
+  .quote-body{ padding:16px 20px calc(18px + min(env(safe-area-inset-bottom), 12px)) }
   .spec{ display:flex; flex-direction:column }
   .spec-row{
     display:flex; align-items:baseline; justify-content:space-between; gap:12px;
@@ -1082,7 +1092,7 @@
   /* ───────── 푸터 (오프화이트 + 딥 네이비 타이포) ───────── */
   .footer{
     background:var(--surface); border-top:1px solid var(--line);
-    padding:34px 0 calc(28px + env(safe-area-inset-bottom)); color:var(--ink-2);
+    padding:34px 0 calc(28px + min(env(safe-area-inset-bottom), 12px)); color:var(--ink-2);
   }
   @media (min-width:900px){ .footer{ padding:48px 0 40px } }
   .foot-top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px }
@@ -1109,11 +1119,11 @@
   /* ───────── 모바일 하단 고정 상담 바 ───────── */
   .dock{ display:none }
   @media (max-width:899px){
-    body{ padding-bottom:calc(82px + env(safe-area-inset-bottom)) }
+    body{ padding-bottom:calc(82px + min(env(safe-area-inset-bottom), 12px)) }
     .dock{
       display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,.92fr) minmax(0,1.26fr); gap:7px;
       position:fixed; left:0; right:0; bottom:0; z-index:70;
-      padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+      padding:8px 12px calc(8px + min(env(safe-area-inset-bottom), 12px));
       background:rgba(255,255,255,.94);
       -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
       border-top:1px solid var(--line);
@@ -1133,7 +1143,7 @@
 
   /* ───────── 토스트 ───────── */
   .toast{
-    position:fixed; left:50%; bottom:calc(92px + env(safe-area-inset-bottom)); z-index:90;
+    position:fixed; left:50%; bottom:calc(92px + min(env(safe-area-inset-bottom), 12px)); z-index:90;
     transform:translate(-50%, 14px); max-width:calc(100vw - 32px);
     padding:11px 16px; border-radius:14px; background:var(--navy-950); color:var(--gold-bright);
     border:1px solid rgba(201,164,92,.35);
@@ -1173,7 +1183,11 @@
   .stock-hero{ padding:40px 0 36px }
   @media (min-width:900px){ .stock-hero{ padding:64px 0 52px } }
   .stock-hero .hero-cta{ display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 0; max-width:none }
-  @media (max-width:519px){ .stock-hero .hero-cta{ flex-direction:column; align-items:stretch; max-width:340px } }
+  @media (max-width:519px){
+    .stock-hero .hero-cta{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:none }
+    .stock-hero .hero-cta .cta-primary{ grid-column:1 / -1 }
+    .stock-hero .hero-cta .cta{ min-height:48px; padding:0 12px; font-size:14px }
+  }
   .stock-hero .cta-primary{
     background:linear-gradient(180deg,#E6CD9A 0%, #C9A45C 100%); color:#0b1426;
     border-color:transparent; box-shadow:0 18px 34px -18px rgba(201,164,92,.7);
@@ -1184,6 +1198,7 @@
     -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   }
   .stock-hero .cta-ghost:hover{ border-color:var(--gold) }
+  .stock-hero .cta-hero-kakao svg{ color:#fee500 }
   .stock-today{ padding:0 0 44px }
   @media (min-width:900px){ .stock-today{ padding:0 0 68px } }
   .stock-ts{
@@ -1482,17 +1497,17 @@
           오늘 확인된 차종별 매물의 <strong>트림·차량가·남은 대수</strong>를 한눈에 보세요.
         </p>
         <div class="hero-cta">
-          <a class="cta cta-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
-              <path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/>
-            </svg>
-            카카오톡 오픈채팅 상담
-          </a>
           <a class="cta cta-primary" href="index.html#quote">
             간편 견적 내보기
             <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h13M13 6.5l5.5 5.5L13 17.5"/>
             </svg>
+          </a>
+          <a class="cta cta-ghost cta-hero-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor">
+              <path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/>
+            </svg>
+            카카오톡 상담
           </a>
           <a class="cta cta-ghost" href="tel:01094919310">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">

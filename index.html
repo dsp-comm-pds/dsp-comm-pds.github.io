@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0B1426">
 <meta name="description" content="DSP커뮤니케이션 - 신차 장기렌트·오토리스 전문 중개. 전 금융사·렌트사 조건 비교, 초기비용 0원 맞춤 설계, 법인·개인사업자 비용처리 상담, 전국 출고. 간편 견적으로 예상 월 납입액을 확인하세요.">
@@ -79,6 +79,9 @@
   @media (min-width:900px){
     :root{ --header-h:120px; }
   }
+  @media (max-width:719px){
+    :root{ --header-h:132px; }   /* 모바일 알약 메뉴 2줄(헤더 56px + 메뉴 약 76px) */
+  }
 
   *,*::before,*::after{ box-sizing:border-box }
   [hidden]{ display:none !important }
@@ -93,7 +96,7 @@
     word-break:keep-all; overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;
     -webkit-tap-highlight-color:transparent;
-    padding-bottom:calc(10px + env(safe-area-inset-bottom));
+    padding-bottom:calc(10px + min(env(safe-area-inset-bottom), 12px));
   }
   h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0}
   ul,ol{padding:0; list-style:none}
@@ -191,18 +194,17 @@
 
   .nav-strip{ border-top:1px solid rgba(255,255,255,.07); background:transparent }
   .nav-strip-in{
-    display:flex; align-items:center; gap:8px; height:48px;
-    overflow-x:auto; white-space:nowrap;
-    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px;
+    padding-top:7px; padding-bottom:8px; white-space:normal;
   }
   .nav-strip-in::-webkit-scrollbar{ display:none }
   .nav-strip a{
-    position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    padding:6px 13px; border-radius:999px;
+    position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    padding:5px 9px; border-radius:999px;
     border:1px solid rgba(255,255,255,.12);
     background:rgba(255,255,255,.045);
     color:rgba(235,240,248,.82);
-    font-size:13.5px; font-weight:600; letter-spacing:-.01em; line-height:1.25;
+    font-size:12px; font-weight:600; letter-spacing:-.01em; line-height:1.25;
     transition:background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .1s var(--ease);
   }
   .nav-strip a:hover{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.22); color:#fff }
@@ -221,8 +223,16 @@
   }
   .nav-strip a[aria-current="true"]:hover,
   .nav-strip a.active:hover{ background:linear-gradient(180deg,#E2C58A 0%, #C9A45C 100%); color:#0b1426 }
+  @media (max-width:899px){ .nav-strip a.nav-opt{ display:none } }
+  @media (max-width:340px){
+    .nav-strip-in{ gap:4px 5px }
+    .nav-strip a{ padding:4px 8px; font-size:11px }
+  }
   @media (min-width:900px){
-    .nav-strip-in{ gap:10px; height:54px; justify-content:center }
+    .nav-strip-in{
+      flex-wrap:nowrap; gap:10px; height:54px; padding-top:0; padding-bottom:0; justify-content:center;
+      overflow-x:auto; white-space:nowrap; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    }
     .nav-strip a{ padding:7px 14px; font-size:14px }
   }
 
@@ -793,7 +803,7 @@
     display:flex; justify-content:space-between; margin-top:4px;
     font-size:9.5px; color:rgba(226,232,244,.52);
   }
-  .quote-body{ padding:16px 20px calc(18px + env(safe-area-inset-bottom)) }
+  .quote-body{ padding:16px 20px calc(18px + min(env(safe-area-inset-bottom), 12px)) }
   .spec{ display:flex; flex-direction:column }
   .spec-row{
     display:flex; align-items:baseline; justify-content:space-between; gap:12px;
@@ -1082,7 +1092,7 @@
   /* ───────── 푸터 (오프화이트 + 딥 네이비 타이포) ───────── */
   .footer{
     background:var(--surface); border-top:1px solid var(--line);
-    padding:34px 0 calc(28px + env(safe-area-inset-bottom)); color:var(--ink-2);
+    padding:34px 0 calc(28px + min(env(safe-area-inset-bottom), 12px)); color:var(--ink-2);
   }
   @media (min-width:900px){ .footer{ padding:48px 0 40px } }
   .foot-top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px }
@@ -1109,11 +1119,11 @@
   /* ───────── 모바일 하단 고정 상담 바 ───────── */
   .dock{ display:none }
   @media (max-width:899px){
-    body{ padding-bottom:calc(82px + env(safe-area-inset-bottom)) }
+    body{ padding-bottom:calc(82px + min(env(safe-area-inset-bottom), 12px)) }
     .dock{
       display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,.92fr) minmax(0,1.26fr); gap:7px;
       position:fixed; left:0; right:0; bottom:0; z-index:70;
-      padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+      padding:8px 12px calc(8px + min(env(safe-area-inset-bottom), 12px));
       background:rgba(255,255,255,.94);
       -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
       border-top:1px solid var(--line);
@@ -1133,7 +1143,7 @@
 
   /* ───────── 토스트 ───────── */
   .toast{
-    position:fixed; left:50%; bottom:calc(92px + env(safe-area-inset-bottom)); z-index:90;
+    position:fixed; left:50%; bottom:calc(92px + min(env(safe-area-inset-bottom), 12px)); z-index:90;
     transform:translate(-50%, 14px); max-width:calc(100vw - 32px);
     padding:11px 16px; border-radius:14px; background:var(--navy-950); color:var(--gold-bright);
     border:1px solid rgba(201,164,92,.35);
@@ -1195,13 +1205,13 @@
   </div>
   <nav class="nav-strip" id="nav" aria-label="주요 메뉴">
     <div class="wrap nav-strip-in">
-      <a href="#about">소개</a>
+      <a class="nav-opt" href="#about">소개</a>
       <a href="#popular">지금 인기</a>
       <a href="stock.html">오늘의 선구매 즉시출고</a>
       <a href="#quote">간편견적</a>
       <a href="#contact">상담신청</a>
-      <a href="#compare">렌트vs리스</a>
-      <a href="#process">이용절차</a>
+      <a class="nav-opt" href="#compare">렌트vs리스</a>
+      <a class="nav-opt" href="#process">이용절차</a>
       <a href="#faq">자주묻는질문</a>
       <a href="partner.html">에이전시 모집</a>
     </div>
