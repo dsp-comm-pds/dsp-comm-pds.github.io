@@ -1187,7 +1187,9 @@
   .hero-sub{ max-width:640px }
   .hero-cta{ display:flex; flex-wrap:wrap; justify-content:flex-start; gap:10px; margin:28px 0 0; max-width:none }
   @media (max-width:519px){
-    .hero-cta{ flex-direction:column; align-items:stretch; max-width:340px }
+    .hero-cta{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:none }
+    .hero-cta .cta-primary{ grid-column:1 / -1 }
+    .hero-cta .cta{ min-height:48px; padding:0 12px; font-size:14px }
   }
   .hero .cta-primary{
     background:linear-gradient(180deg,#E6CD9A 0%, #C9A45C 100%); color:#0b1426;
@@ -1200,6 +1202,7 @@
   }
   .hero .cta-ghost:hover{ border-color:var(--gold) }
   .hero .cta-ghost svg{ color:var(--gold-bright) }
+  .hero .cta-hero-kakao svg{ color:#fee500 }
   .hero-facts{ display:flex; flex-wrap:wrap; gap:8px 18px; margin:24px 0 0; max-width:720px }
   .hero-fact{
     display:inline-flex; align-items:center; gap:6px;
@@ -1406,17 +1409,17 @@
             </svg>
             상담 신청하기
           </a>
-          <a class="cta cta-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+          <a class="cta cta-ghost cta-hero-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor">
               <path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/>
             </svg>
-            카카오톡 오픈채팅 문의
+            카카오톡 상담
           </a>
           <a class="cta cta-ghost" href="tel:01094919310">
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5.2 4h3.4l1.6 4-2 1.5a12.3 12.3 0 0 0 5.9 5.9l1.5-2 4 1.6v3.4c0 1-.8 1.8-1.8 1.7C11 20.7 3.3 13 3.5 5.8 3.5 4.8 4.3 4 5.2 4Z"/>
             </svg>
-            010-9491-9310
+            전화 상담
           </a>
         </div>
         <ul class="hero-facts">
