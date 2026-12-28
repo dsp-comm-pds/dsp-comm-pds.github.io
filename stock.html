@@ -289,8 +289,10 @@
     display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:10px;
     margin-top:26px; max-width:430px;
   }
-  @media (max-width:359px){
+  @media (max-width:899px){
+    /* 모바일: 하단 고정 상담 바가 있으므로 히어로에는 대표 버튼 1개만 */
     .hero-cta{ grid-template-columns:minmax(0,1fr) }
+    .hero-cta .cta-hero-ghost{ display:none }
   }
   @media (min-width:900px){ .hero-cta{ display:flex; } }
 
@@ -1183,9 +1185,10 @@
   .stock-hero{ padding:40px 0 36px }
   @media (min-width:900px){ .stock-hero{ padding:64px 0 52px } }
   .stock-hero .hero-cta{ display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 0; max-width:none }
-  @media (max-width:519px){
-    .stock-hero .hero-cta{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:none }
-    .stock-hero .hero-cta .cta-primary{ grid-column:1 / -1 }
+  @media (max-width:899px){
+    /* 모바일: 하단 고정 상담 바가 있으므로 히어로에는 대표 버튼 1개만 */
+    .stock-hero .hero-cta{ display:grid; grid-template-columns:minmax(0,1fr); gap:8px; max-width:430px }
+    .stock-hero .hero-cta .cta-ghost{ display:none }
     .stock-hero .hero-cta .cta{ min-height:48px; padding:0 12px; font-size:14px }
   }
   .stock-hero .cta-primary{
