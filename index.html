@@ -848,6 +848,11 @@
     font-variant-numeric:tabular-nums;
   }
   .spec-v.mono{ font-family:var(--mono); letter-spacing:-.01em }
+  .spec-auto{
+    display:inline-block; margin-left:4px; padding:1px 6px; border-radius:999px; vertical-align:1px;
+    font-style:normal; font-size:9.5px; font-weight:800; line-height:1.4; letter-spacing:0;
+    color:var(--gold-deep); background:var(--gold-tint); border:1px solid var(--gold-line);
+  }
   .quote-note{ margin-top:10px; font-size:11px; line-height:1.6; color:var(--muted) }
   .quote-note b{ color:var(--ink-2); font-weight:700 }
   .consult-flow{
@@ -1245,6 +1250,38 @@
     border:1px solid var(--gold-line);
   }
   @media (min-width:640px){ .trim-panel{ padding:16px 16px } }
+  /* 실시간 금액 바 — 트림·옵션 선택 중에도 차량가 · 옵션가 · 합계를 항상 표시 */
+  .tp-live{
+    position:sticky; top:calc(var(--header-h, 132px) + 6px); z-index:4;
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    margin:0 0 12px; border-radius:13px; overflow:hidden;
+    background:linear-gradient(160deg, #16274A 0%, #0B1426 80%);
+    border:1px solid rgba(201,164,92,.42);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 10px 20px -14px rgba(11,20,38,.65);
+  }
+  .tp-live-cell{
+    display:flex; flex-direction:column; gap:2px; min-width:0;
+    padding:8px 6px 9px; border-right:1px solid rgba(255,255,255,.10);
+  }
+  @media (min-width:640px){ .tp-live-cell{ padding:10px 12px 11px } }
+  .tp-live-cell:last-of-type{ border-right:0 }
+  .tp-live-k{
+    font-size:10px; font-weight:800; letter-spacing:.02em; line-height:1.3;
+    color:rgba(226,232,244,.64); white-space:nowrap;
+  }
+  .tp-live-v{
+    font-family:var(--mono); font-size:clamp(12px, 3.4vw, 15px); font-weight:800; letter-spacing:-.03em;
+    line-height:1.28; color:#f4f6fa; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    font-variant-numeric:tabular-nums;
+  }
+  .tp-live-total{ background:linear-gradient(160deg, rgba(201,164,92,.20) 0%, rgba(201,164,92,.05) 100%) }
+  .tp-live-total .tp-live-k{ color:var(--gold-bright) }
+  .tp-live-total .tp-live-v{ color:var(--gold-bright); font-size:clamp(13px, 3.8vw, 16.5px) }
+  .tp-live-foot{
+    grid-column:1 / -1; padding:5px 9px; border-top:1px solid rgba(255,255,255,.08);
+    background:rgba(0,0,0,.20); font-size:9.5px; font-weight:700; line-height:1.4;
+    color:rgba(230,205,154,.88); letter-spacing:-.01em; text-align:center;
+  }
   .tp-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; min-width:0 }
   .tp-title{ font-size:13.5px; font-weight:800; letter-spacing:-.01em }
   .tp-count{
@@ -1311,8 +1348,8 @@
     background:linear-gradient(160deg, #16274A 0%, #0B1426 80%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 8px 16px -12px rgba(11,20,38,.6);
   }
-  .tp-sum span{ font-size:11px; font-weight:600; line-height:1.45; color:rgba(226,232,244,.78) }
-  .tp-sum b{ margin-left:auto; font-family:var(--mono); font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--gold-bright) }
+  .tp-sum .tp-sum-eq{ flex:1 1 auto; min-width:0; font-size:10.5px; font-weight:600; line-height:1.45; color:rgba(226,232,244,.78) }
+  .tp-sum b{ flex:none; margin-left:auto; font-family:var(--mono); font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--gold-bright); white-space:nowrap }
   .tp-note{ margin:8px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted-2) }
 
   /* ───────── 차종 검색 · 브랜드 하위 필터 ───────── */
@@ -1819,8 +1856,10 @@
                 <div class="spec-row"><span class="spec-k">고객 유형</span><span class="spec-v" id="specCustomer">개인사업자</span></div>
                 <div class="spec-row"><span class="spec-k">차종 구분</span><span class="spec-v" id="specOrigin">국산차</span></div>
                 <div class="spec-row"><span class="spec-k">선택 트림</span><span class="spec-v" id="specTrim">프리미엄</span></div>
+                <div class="spec-row"><span class="spec-k">기본 차량가</span><span class="spec-v mono" id="specBasePrice">4,833만 원</span></div>
                 <div class="spec-row"><span class="spec-k">선택 옵션</span><span class="spec-v" id="specOpts">없음</span></div>
-                <div class="spec-row"><span class="spec-k">차량가 합계</span><span class="spec-v mono" id="specPrice">약 4,833만원</span></div>
+                <div class="spec-row"><span class="spec-k">옵션가</span><span class="spec-v mono" id="specOptPrice">0원</span></div>
+                <div class="spec-row"><span class="spec-k">차량가 합계 <em class="spec-auto">자동 반영</em></span><span class="spec-v mono" id="specPrice">약 4,833만원</span></div>
                 <div class="spec-row"><span class="spec-k">예상 잔존가치</span><span class="spec-v mono" id="specResidual">약 2,561만원 (53%)</span></div>
                 <div class="spec-row"><span class="spec-k">총 납입 예상</span><span class="spec-v mono" id="specTotal">약 3,815만원</span></div>
               </div>
@@ -2810,7 +2849,9 @@ var DSP = (function () {
     ];
     if (m.car.trim) {
       lines.push('· 트림: ' + m.car.trim);
+      lines.push('· 기본 차량가: ' + fmt(m.P - m.car.optTotal) + '만원');
       lines.push('· 선택 옵션: ' + (m.car.optNames.length ? m.car.optNames.join(', ') + ' (+' + fmtWon(m.car.optTotal) + ')' : '없음'));
+      lines.push('· 옵션가: ' + (m.car.optTotal > 0 ? '+' + fmtWon(m.car.optTotal) : '0원'));
     }
     lines.push('· 차종 구분: ' + (ORIGIN_LABEL[m.car.origin] || '국산차'));
     lines.push('· 계약 기간: ' + m.term + '개월');
@@ -2971,7 +3012,9 @@ var DSP = (function () {
   var importNote = byId('importNote');
   var specOrigin = byId('specOrigin');
   var specTrim = byId('specTrim');
+  var specBasePrice = byId('specBasePrice');
   var specOpts = byId('specOpts');
+  var specOptPrice = byId('specOptPrice');
   var otherFields = byId('otherFields');
   var otherNameInput = byId('otherName');
   var otherPriceInput = byId('otherPrice');
@@ -3348,7 +3391,13 @@ var DSP = (function () {
     var d = trimOf(state.carModel);
     trimPanelCar = state.carModel;
     if (!d) { trimPanel.hidden = true; trimPanel.innerHTML = ''; return; }
-    var h = '<div class="tp-head">' +
+    var h = '<div class="tp-live" id="trimLiveBar" aria-live="polite" aria-atomic="true">' +
+      '<div class="tp-live-cell"><span class="tp-live-k">차량가</span><span class="tp-live-v" id="trimLiveBase">-</span></div>' +
+      '<div class="tp-live-cell"><span class="tp-live-k">옵션가</span><span class="tp-live-v" id="trimLiveOpt">0원</span></div>' +
+      '<div class="tp-live-cell tp-live-total"><span class="tp-live-k">합계</span><span class="tp-live-v" id="trimLiveTotal">-</span></div>' +
+      '<div class="tp-live-foot">선택 즉시 합계가 차량가 합계 · 월 납입액에 자동 반영됩니다</div>' +
+      '</div>' +
+      '<div class="tp-head">' +
       '<span class="tp-title">트림 선택</span>' +
       '<span class="tp-count">' + d.trims.length + '개 트림</span></div>' +
       '<p class="tp-meta"><span>' + d.label + '</span><span class="tp-src">' + d.src + ' · ' + d.asOf + ' 기준</span></p>' +
@@ -3399,12 +3448,21 @@ var DSP = (function () {
     for (var j = 0; j < boxes.length; j++) {
       boxes[j].checked = sel.indexOf(parseInt(boxes[j].getAttribute('data-opt'), 10)) !== -1;
     }
+    var basePrice = d.trims[ti].price, extra = 0;
+    for (var n = 0; n < sel.length; n++) extra += d.opts[sel[n]].price;
+    var totalPrice = basePrice + extra;
+    var extraTxt = extra > 0 ? '+' + DSP.fmtWon(extra) : '0원';
+    var liveBase = trimPanel.querySelector('#trimLiveBase');
+    var liveOpt = trimPanel.querySelector('#trimLiveOpt');
+    var liveTotal = trimPanel.querySelector('#trimLiveTotal');
+    if (liveBase) liveBase.textContent = DSP.fmtWon(basePrice);
+    if (liveOpt) liveOpt.textContent = extraTxt;
+    if (liveTotal) liveTotal.textContent = DSP.fmtWon(totalPrice);
     var sum = trimPanel.querySelector('.tp-sum');
     if (sum) {
-      var basePrice = d.trims[ti].price, extra = 0;
-      for (var n = 0; n < sel.length; n++) extra += d.opts[sel[n]].price;
-      sum.innerHTML = '<span>트림 ' + d.trims[ti].name + ' · 옵션 ' + sel.length + '개 (+' + DSP.fmtWon(extra) + ')</span>' +
-        '<b>차량가 ' + DSP.fmtWon(basePrice + extra) + '</b>';
+      sum.innerHTML = '<span class="tp-sum-eq">차량가 ' + DSP.fmtWon(basePrice) + ' + 옵션가 ' +
+        (extra > 0 ? DSP.fmtWon(extra) : '0원') + ' =</span>' +
+        '<b>총 ' + DSP.fmtWon(totalPrice) + '</b>';
     }
   }
 
@@ -3468,11 +3526,13 @@ var DSP = (function () {
     }
 
     if (specTrim) specTrim.textContent = m.car.trim ? m.car.trim : '직접 입력';
+    if (specBasePrice) specBasePrice.textContent = DSP.fmtWon(m.P - (m.car.optTotal || 0));
     if (specOpts) {
       specOpts.textContent = m.car.trim
         ? (m.car.optNames.length ? m.car.optNames.join(', ') + ' (+' + DSP.fmtWon(m.car.optTotal) + ')' : '없음')
         : '직접 입력';
     }
+    if (specOptPrice) specOptPrice.textContent = (m.car.optTotal > 0 ? '+' + DSP.fmtWon(m.car.optTotal) : '0원');
     specPrice.textContent = '약 ' + fmt(m.P) + '만원';
     specResidual.textContent = '약 ' + fmt(m.residualAmt) + '만원 (' + Math.round(m.res * 100) + '%)';
     specTotal.textContent = '약 ' + fmt(m.total) + '만원';
