@@ -1238,6 +1238,83 @@
     }
   }
 
+  /* ───────── 트림·옵션 선택 패널 ───────── */
+  .trim-panel{
+    margin-top:14px; padding:14px 13px; border-radius:16px; min-width:0;
+    background:linear-gradient(180deg, var(--gold-tint) 0%, var(--card) 62%);
+    border:1px solid var(--gold-line);
+  }
+  @media (min-width:640px){ .trim-panel{ padding:16px 16px } }
+  .tp-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; min-width:0 }
+  .tp-title{ font-size:13.5px; font-weight:800; letter-spacing:-.01em }
+  .tp-count{
+    flex:none; font-size:10.5px; font-weight:800; line-height:1.5; color:var(--gold-deep);
+    border:1px solid var(--gold-line); background:var(--card); padding:1px 7px; border-radius:999px;
+  }
+  .tp-meta{ display:flex; flex-wrap:wrap; gap:0 6px; margin:0 0 9px; font-size:10.5px; line-height:1.45; color:var(--muted); font-family:var(--mono); letter-spacing:-.01em }
+  .tp-meta .tp-src{ white-space:nowrap }
+  .trim-list{ display:grid; grid-template-columns:minmax(0,1fr); gap:7px }
+  @media (min-width:620px){ .trim-list{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  .trim-opt{ position:relative; display:block; cursor:pointer; min-width:0 }
+  .trim-opt input{ position:absolute; width:1px; height:1px; margin:0; opacity:0; pointer-events:none }
+  .trim-box{
+    display:flex; align-items:center; gap:9px; min-height:48px; min-width:0; padding:10px 11px 10px 13px;
+    background:var(--card); border:1.5px solid var(--line-2); border-radius:12px; color:var(--ink);
+    transition:background .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease), transform .1s var(--ease);
+  }
+  .trim-opt:hover .trim-box{ border-color:var(--muted-2) }
+  .trim-opt input:active + .trim-box{ transform:scale(.985) }
+  .trim-opt input:checked + .trim-box{
+    background:var(--sel-bg); border-color:var(--sel-border);
+    box-shadow:0 12px 22px -18px rgba(11,20,38,.5);
+  }
+  .trim-opt input:focus-visible + .trim-box{ outline:2px solid var(--gold); outline-offset:2px }
+  .trim-name{ flex:1 1 auto; min-width:0; font-size:13.5px; font-weight:800; letter-spacing:-.02em; line-height:1.32 }
+  .trim-price{ flex:none; font-family:var(--mono); font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); white-space:nowrap }
+  .trim-opt .tick{ width:18px; height:18px }
+  .trim-opt input:checked + .trim-box .tick{ background:var(--navy-950); border-color:var(--navy-950); color:var(--gold-bright) }
+  .trim-opt input:checked + .trim-box .tick svg{ opacity:1 }
+  .tp-head-opts{ margin-top:15px; padding-top:12px; border-top:1px dashed var(--line) }
+  .tp-sub{ margin-left:auto; flex:none; font-size:10.5px; color:var(--muted) }
+  .opt-list{ display:grid; grid-template-columns:minmax(0,1fr); gap:6px }
+  @media (min-width:620px){ .opt-list{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  .chk-opt{ position:relative; display:block; cursor:pointer; min-width:0 }
+  .chk-opt input{ position:absolute; width:1px; height:1px; margin:0; opacity:0; pointer-events:none }
+  .chk-box{
+    display:flex; align-items:center; gap:9px; min-height:46px; min-width:0; padding:8px 11px;
+    background:var(--card); border:1.5px solid var(--line-2); border-radius:11px; color:var(--ink);
+    transition:background .16s var(--ease), border-color .16s var(--ease), transform .1s var(--ease);
+  }
+  .chk-opt:hover .chk-box{ border-color:var(--muted-2) }
+  .chk-opt input:active + .chk-box{ transform:scale(.985) }
+  .chk-opt input:checked + .chk-box{ background:var(--sel-bg); border-color:var(--sel-border) }
+  .chk-opt input:focus-visible + .chk-box{ outline:2px solid var(--gold); outline-offset:2px }
+  .chk-mark{
+    flex:none; width:19px; height:19px; border-radius:6px; border:1.5px solid var(--line-2);
+    display:grid; place-items:center; color:var(--gold-bright);
+    transition:background .15s, border-color .15s, color .15s;
+  }
+  .chk-mark svg{ opacity:0; transition:opacity .15s }
+  .chk-opt input:checked + .chk-box .chk-mark{ background:var(--navy-950); border-color:var(--navy-950) }
+  .chk-opt input:checked + .chk-box .chk-mark svg{ opacity:1 }
+  .chk-txt{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px }
+  .chk-name{ font-size:12.5px; font-weight:800; letter-spacing:-.015em; line-height:1.35 }
+  .chk-note{ font-size:10px; color:var(--muted); line-height:1.4 }
+  .chk-price{ flex:none; font-family:var(--mono); font-size:11.5px; font-weight:800; letter-spacing:-.02em; color:var(--gold-deep); white-space:nowrap }
+  .tp-empty{
+    margin:0; padding:11px 12px; border-radius:11px; background:var(--surface);
+    border:1px dashed var(--line-2); font-size:11.5px; line-height:1.6; color:var(--muted);
+  }
+  .tp-sum{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:2px 10px;
+    margin-top:13px; padding:11px 13px; border-radius:12px;
+    background:linear-gradient(160deg, #16274A 0%, #0B1426 80%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 8px 16px -12px rgba(11,20,38,.6);
+  }
+  .tp-sum span{ font-size:11px; font-weight:600; line-height:1.45; color:rgba(226,232,244,.78) }
+  .tp-sum b{ margin-left:auto; font-family:var(--mono); font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--gold-bright) }
+  .tp-note{ margin:8px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted-2) }
+
 </style>
 </head>
 <body>
@@ -1447,7 +1524,7 @@
         <p class="s-lead">48개월 · 무보증 · 연 2만km 기준 가장 낮은 참고 월 납입액이에요. 카드를 누르면 해당 차종과 조건이 간편 견적에 바로 담깁니다.</p>
       </div>
       <div class="pop-grid" id="popularGrid"></div>
-      <p class="pop-note">※ 위 금액은 차량 기본 트림 가격 기준의 참고용 추정치이며, 실제 견적은 트림·옵션·신용등급·당월 프로모션에 따라 달라집니다. 차량 이미지는 분위기 연출 컷으로 실제 차종·트림과 다를 수 있습니다.</p>
+      <p class="pop-note">※ 위 금액은 차종별 대표 트림(기본 선택)의 가격 기준 참고용 추정치이며, 실제 견적은 트림·옵션·신용등급·당월 프로모션에 따라 달라집니다. 차량 이미지는 분위기 연출 컷으로 실제 차종·트림과 다를 수 있습니다.</p>
       <p class="pop-more"><a href="stock.html">오늘의 선구매 즉시출고 재고 보기 →</a></p>
     </div>
   </section>
@@ -1505,11 +1582,12 @@
             <div class="block-head">
               <span class="block-no">02</span>
               <h3 class="block-title" id="t-car">차종 선택</h3>
-              <span class="block-sub">차량가는 기본 트림 참고값</span>
+              <span class="block-sub">트림·옵션 선택 포함</span>
             </div>
             <div class="car-filter" id="carFilter" role="group" aria-label="차종 구분 선택"></div>
             <p class="filter-hint" id="filterHint" hidden></p>
             <div id="carGrid" aria-labelledby="t-car"></div>
+            <div class="trim-panel" id="trimPanel" hidden></div>
             <div class="car-note" id="importNote" hidden>
               <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"/><path d="M12 8.2v4.6M12 16.1v.1"/>
@@ -1676,10 +1754,10 @@
               <div class="quote-model" id="quoteModel">장기렌트 · 그랜저 하이브리드</div>
               <div class="quote-figure" aria-live="polite" aria-atomic="true">
                 <span class="q-pre">월 약</span>
-                <span class="q-num" id="quoteFigure">76만 ~ 85만원대</span>
+                <span class="q-num" id="quoteFigure">75만 ~ 84만원대</span>
               </div>
               <div class="q-bar" aria-hidden="true">
-                <div class="q-bar-track"><div class="q-bar-fill" id="qBarFill" style="left:63%;width:8%"></div></div>
+                <div class="q-bar-track"><div class="q-bar-fill" id="qBarFill" style="left:60%;width:8%"></div></div>
                 <div class="q-bar-scale"><span>0</span><span id="qBarMid">60만</span><span id="qBarMax">120만</span></div>
               </div>
             </div>
@@ -1690,9 +1768,11 @@
                 <div class="spec-row"><span class="spec-k">연간 주행거리</span><span class="spec-v" id="specMileage">연 2만 km</span></div>
                 <div class="spec-row"><span class="spec-k">고객 유형</span><span class="spec-v" id="specCustomer">개인사업자</span></div>
                 <div class="spec-row"><span class="spec-k">차종 구분</span><span class="spec-v" id="specOrigin">국산차</span></div>
-                <div class="spec-row"><span class="spec-k">차량가 참고</span><span class="spec-v mono" id="specPrice">약 4,900만원</span></div>
-                <div class="spec-row"><span class="spec-k">예상 잔존가치</span><span class="spec-v mono" id="specResidual">약 2,597만원 (53%)</span></div>
-                <div class="spec-row"><span class="spec-k">총 납입 예상</span><span class="spec-v mono" id="specTotal">약 3,864만원</span></div>
+                <div class="spec-row"><span class="spec-k">선택 트림</span><span class="spec-v" id="specTrim">프리미엄</span></div>
+                <div class="spec-row"><span class="spec-k">선택 옵션</span><span class="spec-v" id="specOpts">없음</span></div>
+                <div class="spec-row"><span class="spec-k">차량가 합계</span><span class="spec-v mono" id="specPrice">약 4,833만원</span></div>
+                <div class="spec-row"><span class="spec-k">예상 잔존가치</span><span class="spec-v mono" id="specResidual">약 2,561만원 (53%)</span></div>
+                <div class="spec-row"><span class="spec-k">총 납입 예상</span><span class="spec-v mono" id="specTotal">약 3,815만원</span></div>
               </div>
               <p class="quote-note">실제 견적은 <b>트림·옵션·신용등급·당월 프로모션·지역</b>에 따라 달라집니다. 위 금액은 참고용 예상 범위입니다.</p>
               <p class="consult-flow">
@@ -2204,7 +2284,7 @@
       <span>주소 <b>경기도 안양시 만안구 문예로 50 한림시티빌 2층 비즈스페이스 203-12호</b></span>
     </div>
     <p class="foot-note">
-      이 페이지의 예상 납입액은 차량 기본 트림 가격을 기준으로 계산한 참고용 추정치입니다.
+      이 페이지의 예상 납입액은 선택하신 트림·옵션의 제조사 권장 가격을 기준으로 계산한 참고용 추정치입니다.
       실제 견적은 트림·옵션·신용등급·당월 프로모션·지역·심사 결과에 따라 달라지며, 계약 조건은 금융사·렌트사 약정이 기준입니다.
     </p>
     <p class="foot-note foot-law">
@@ -2246,25 +2326,262 @@ var DSP = (function () {
 
   // price: 참고 차량가(만원), tax: 자동차세 연간(만원), ins: 보험료 연간 비율, res: [36,48,60]개월 잔존가치율
   var CARS = {
-    avante:   { name: '아반떼',            cls: '준중형 세단',   origin: 'domestic', price: 2400, tax: 29, ins: 0.022, res: [0.60, 0.50, 0.41] },
-    sonata:   { name: '쏘나타',            cls: '중형 세단',     origin: 'domestic', price: 3350, tax: 52, ins: 0.022, res: [0.61, 0.51, 0.42] },
-    grandeur: { name: '그랜저 하이브리드', cls: '준대형 세단',   origin: 'domestic', price: 4900, tax: 65, ins: 0.022, res: [0.63, 0.53, 0.44] },
-    sportage: { name: '스포티지',          cls: '준중형 SUV',    origin: 'domestic', price: 3540, tax: 30, ins: 0.022, res: [0.64, 0.54, 0.45] },
-    sorento:  { name: '쏘렌토 하이브리드', cls: '중형 SUV',      origin: 'domestic', price: 4600, tax: 30, ins: 0.022, res: [0.66, 0.56, 0.47] },
-    carnival: { name: '카니발 하이브리드', cls: '대형 MPV',      origin: 'domestic', price: 5200, tax: 30, ins: 0.022, res: [0.65, 0.55, 0.46] },
-    g80:      { name: '제네시스 G80',      cls: '프리미엄 세단', origin: 'domestic', price: 7800, tax: 75, ins: 0.022, res: [0.58, 0.48, 0.39] },
-    gv80:     { name: '제네시스 GV80',     cls: '프리미엄 SUV',  origin: 'domestic', price: 9000, tax: 90, ins: 0.022, res: [0.61, 0.51, 0.42] },
+    avante:   { name: '아반떼',            cls: '준중형 세단',   origin: 'domestic', price: 2398, tax: 29, ins: 0.022, res: [0.60, 0.50, 0.41] },
+    sonata:   { name: '쏘나타',            cls: '중형 세단',     origin: 'domestic', price: 3321, tax: 52, ins: 0.022, res: [0.61, 0.51, 0.42] },
+    grandeur: { name: '그랜저 하이브리드', cls: '준대형 세단',   origin: 'domestic', price: 4833, tax: 65, ins: 0.022, res: [0.63, 0.53, 0.44] },
+    sportage: { name: '스포티지',          cls: '준중형 SUV',    origin: 'domestic', price: 3557, tax: 30, ins: 0.022, res: [0.64, 0.54, 0.45] },
+    sorento:  { name: '쏘렌토 하이브리드', cls: '중형 SUV',      origin: 'domestic', price: 4576, tax: 30, ins: 0.022, res: [0.66, 0.56, 0.47] },
+    carnival: { name: '카니발 하이브리드', cls: '대형 MPV',      origin: 'domestic', price: 4987, tax: 30, ins: 0.022, res: [0.65, 0.55, 0.46] },
+    g80:      { name: '제네시스 G80',      cls: '프리미엄 세단', origin: 'domestic', price: 7160, tax: 75, ins: 0.022, res: [0.58, 0.48, 0.39] },
+    gv80:     { name: '제네시스 GV80',     cls: '프리미엄 SUV',  origin: 'domestic', price: 8050, tax: 90, ins: 0.022, res: [0.61, 0.51, 0.42] },
     eclass:   { name: '벤츠 E클래스',      cls: 'E200 / E300',   origin: 'imported', price: 7750, tax: 52, ins: 0.029, res: [0.60, 0.50, 0.41] },
     bmw5:     { name: 'BMW 5시리즈',       cls: '520i',          origin: 'imported', price: 7200, tax: 52, ins: 0.029, res: [0.57, 0.47, 0.38] },
     glc:      { name: '벤츠 GLC',          cls: 'GLC 200 / 300', origin: 'imported', price: 8250, tax: 52, ins: 0.029, res: [0.61, 0.51, 0.42] },
     xc60:     { name: '볼보 XC60',         cls: 'B5',            origin: 'imported', price: 6570, tax: 51, ins: 0.028, res: [0.55, 0.45, 0.36] },
-    modely:   { name: '테슬라 모델 Y',     cls: '전기 SUV',      origin: 'imported', price: 5000, tax: 13, ins: 0.030, res: [0.50, 0.40, 0.31] },
+    modely:   { name: '테슬라 모델 Y',     cls: '전기 SUV',      origin: 'imported', price: 4999, tax: 13, ins: 0.030, res: [0.50, 0.40, 0.31] },
     other:    { name: '기타 차종',         cls: '직접 입력',     origin: 'other',    price: 4000, tax: 45, ins: 0.022, res: [0.60, 0.50, 0.41] }
+  };
+
+  // ── 차종별 트림·옵션 (2027년형 · 2026년 12월 확인 제조사 공식 가격표 기준, 단위 만원) ──
+  // 출처·기준일·확인 못 한 항목은 dsp-homepage/car-options-data.md 참고.
+  // def: 기본 선택 트림 인덱스(기존 대표 차량가에 가장 가까운 트림), opts: 대표 선택 옵션(가격 확인된 것만)
+  var DETAIL = {
+    avante: {
+      label: '2027년형 · 2.0 가솔린', asOf: '2026-12-01', src: '현대자동차 공식 가격표', def: 0,
+      trims: [
+        { name: '모던', price: 2398 },
+        { name: '프리미엄', price: 2771 },
+        { name: '인스퍼레이션', price: 3152 }
+      ],
+      opts: [
+        { name: '와이드 선루프', price: 90, note: '프리미엄 이상' },
+        { name: '플레오스 커넥트 14.6인치 + 9.9인치', price: 83, note: '프리미엄' },
+        { name: '현대 스마트센스Ⅱ', price: 40, note: '프리미엄' },
+        { name: '익스테리어 디자인', price: 140, note: '프리미엄' },
+        { name: '플래티넘Ⅰ', price: 93, note: '프리미엄' },
+        { name: '컴포트', price: 76, note: '프리미엄' },
+        { name: '빌트인 캠 2 Plus', price: 65, note: '인스퍼레이션' },
+        { name: 'BANG & OLUFSEN 사운드', price: 110, note: '인스퍼레이션' }
+      ]
+    },
+    sonata: {
+      label: '2027년형 · 2.0 가솔린', asOf: '2026-11', src: '현대자동차 공식 가격표', def: 2,
+      trims: [
+        { name: '프리미엄', price: 2876 },
+        { name: 'S', price: 3028 },
+        { name: '익스클루시브', price: 3321 },
+        { name: '인스퍼레이션', price: 3615 },
+        { name: '블랙 N Line', price: 3675 }
+      ],
+      opts: [
+        { name: '인포테인먼트 내비Ⅰ', price: 140, note: '12.3인치 내비게이션 패키지' },
+        { name: '플래티넘Ⅰ', price: 130, note: '익스클루시브' },
+        { name: '파노라마 선루프', price: 119, note: '인스퍼레이션' },
+        { name: '파킹 어시스트Ⅰ', price: 98, note: '프리미엄·S' },
+        { name: '컴포트Ⅱ (2열 편의)', price: 67, note: '프리미엄·익스클루시브' },
+        { name: '컴포트Ⅰ (1열 편의)', price: 64, note: '프리미엄' },
+        { name: '익스테리어 디자인Ⅰ (18인치 휠)', price: 64, note: 'S·익스클루시브' },
+        { name: '현대 스마트센스Ⅰ', price: 45, note: '프리미엄' }
+      ]
+    },
+    grandeur: {
+      label: '2027년형 · 1.6 터보 하이브리드', asOf: '2026-10-21', src: '현대자동차 공식 가격표', def: 0,
+      trims: [
+        { name: '프리미엄', price: 4833 },
+        { name: '익스클루시브', price: 5282 },
+        { name: '캘리그래피', price: 5899 },
+        { name: '블랙 잉크', price: 5989 }
+      ],
+      opts: [
+        { name: '파노라마 선루프', price: 120 },
+        { name: '빌트인 캠 2 Plus', price: 65 },
+        { name: '현대 스마트센스Ⅰ', price: 140, note: '내비게이션 포함' },
+        { name: '파킹 어시스트', price: 170 },
+        { name: '프리미엄 초이스', price: 120, note: '천연가죽 시트·디지털 키 2 등' },
+        { name: 'LED 메탈 패키지[HGA]', price: 54 },
+        { name: '블랙 루프 스킨[HGA]', price: 37 },
+        { name: '빌트인 공기청정기 2.0[HGA]', price: 59 }
+      ]
+    },
+    sportage: {
+      label: '2027년형 · 1.6 터보 가솔린', asOf: '2026-11', src: '기아 공식 가격표', def: 2,
+      trims: [
+        { name: '프레스티지', price: 2944 },
+        { name: '노블레스', price: 3322 },
+        { name: '시그니처', price: 3557 },
+        { name: '블랙 에디션', price: 3587 },
+        { name: 'X-Line', price: 3622 }
+      ],
+      opts: [
+        { name: '전자식 4WD', price: 223, note: '블랙 에디션 제외' },
+        { name: '모니터링 팩', price: 114, note: '노블레스부터' },
+        { name: '파노라마 선루프', price: 109, note: '프레스티지 119' },
+        { name: '컴포트Ⅰ', price: 104, note: '프레스티지' },
+        { name: '드라이브 와이즈', price: 91, note: '노블레스부터' },
+        { name: '스타일', price: 69, note: '프레스티지·노블레스 89' },
+        { name: 'KRELL 프리미엄 사운드', price: 59, note: '노블레스부터' },
+        { name: '빌트인 캠 2', price: 45, note: '전 트림' }
+      ]
+    },
+    sorento: {
+      label: '2027년형 · 1.6 터보 하이브리드 2WD', asOf: '2026-11-01', src: '기아 공식 가격표', def: 2,
+      trims: [
+        { name: '프레스티지', price: 3963 },
+        { name: '노블레스', price: 4299 },
+        { name: '시그니처', price: 4576 },
+        { name: 'X-Line', price: 4670 },
+        { name: '블랙 에디션', price: 4795 }
+      ],
+      opts: [
+        { name: '전자식 4WD', price: 232, note: '선택 시 세제혜택 100만 원 제외' },
+        { name: '드라이브 와이즈', price: 129, note: '12.3인치 클러스터 필요' },
+        { name: '스타일', price: 124, note: '프레스티지·노블레스 114' },
+        { name: 'HUD + 빌트인 캠 2', price: 119, note: '12.3인치 클러스터 필요' },
+        { name: '파노라마 선루프', price: 109, note: '프레스티지 스타일 선택 시' },
+        { name: '6인승', price: 84, note: '2열 독립시트' },
+        { name: 'KRELL 프리미엄 사운드', price: 64, note: '노블레스부터' },
+        { name: '12.3인치 클러스터', price: 59, note: '프레스티지' }
+      ]
+    },
+    carnival: {
+      label: '2027년형 · 1.6 터보 하이브리드 9인승', asOf: '2026-10', src: '기아 공식 가격표', def: 3,
+      trims: [
+        { name: '프레스티지', price: 4141 },
+        { name: '노블레스', price: 4576 },
+        { name: '시그니처', price: 4911 },
+        { name: 'X-Line', price: 4987 },
+        { name: '블랙 에디션', price: 5047 }
+      ],
+      opts: [
+        { name: '모니터링 팩', price: 120, note: '프레스티지 90' },
+        { name: '드라이브 와이즈', price: 75, note: '프레스티지 120' },
+        { name: '듀얼 선루프', price: 80, note: '노블레스 이상' },
+        { name: '컨비니언스', price: 110, note: '프레스티지' },
+        { name: '12.3인치 클러스터', price: 60, note: '프레스티지' }
+      ]
+    },
+    g80: {
+      label: '2027년형 · 2.5 터보 / 3.5 터보 / 하이브리드', asOf: '2026-12-01', src: '제네시스 공식 가격표', def: 8,
+      trims: [
+        { name: '2.5 터보 기본형 2WD', price: 6185 },
+        { name: '2.5 터보 기본형 AWD', price: 6465 },
+        { name: '2.5 터보 스포츠 패키지 2WD', price: 6720 },
+        { name: '2.5 터보 스포츠 패키지 AWD', price: 7000 },
+        { name: '2.5 터보 블랙 AWD', price: 8605 },
+        { name: '3.5 터보 기본형 AWD', price: 7125 },
+        { name: '3.5 터보 블랙 AWD', price: 9035 },
+        { name: '하이브리드 2.5 터보 기본형 2WD', price: 6880 },
+        { name: '하이브리드 2.5 터보 기본형 AWD', price: 7160 },
+        { name: '하이브리드 2.5 터보 블랙 AWD', price: 9625 }
+      ],
+      opts: [
+        { name: '컴포트 패키지', price: 450 },
+        { name: '파퓰러 패키지', price: 365, note: '드라이빙 어시스턴스 + 빌트인 캠' },
+        { name: '드라이빙 어시스턴스 패키지', price: 295 },
+        { name: '시그니처 디자인 셀렉션Ⅰ', price: 285 },
+        { name: '뱅앤올룹슨 사운드 패키지', price: 190 },
+        { name: '파노라마 선루프', price: 140 },
+        { name: '천연 가죽 패키지', price: 135 },
+        { name: '빌트인 캠 패키지', price: 85 }
+      ]
+    },
+    gv80: {
+      label: '2027년형 · 2.5 터보 / 3.5 터보 / 하이브리드', asOf: '2026-10-06', src: '제네시스 공식 가격표', def: 4,
+      trims: [
+        { name: '2.5 터보 2WD', price: 6985 },
+        { name: '2.5 터보 AWD', price: 7355 },
+        { name: '하이브리드 2WD', price: 7680 },
+        { name: '3.5 터보 AWD', price: 7905 },
+        { name: '하이브리드 AWD', price: 8050 },
+        { name: 'Black 2.5 터보 AWD', price: 9590 },
+        { name: 'Black 3.5 터보 AWD', price: 10010 },
+        { name: 'Hybrid Black AWD', price: 10325 }
+      ],
+      opts: [
+        { name: '파퓰러 패키지', price: 410, note: '헤드업 디스플레이 + 드라이빙 어시스턴스' },
+        { name: '드라이빙 어시스턴스 패키지', price: 295 },
+        { name: '뒷좌석 컴포트 패키지', price: 290, note: '하이브리드 250' },
+        { name: '6인승', price: 250, note: '2열 독립시트' },
+        { name: '뱅앤올룹슨 사운드 패키지', price: 190 },
+        { name: '앞좌석 컴포트 패키지', price: 160 },
+        { name: '파노라마 선루프', price: 140 },
+        { name: '빌트인 캠 패키지', price: 85 }
+      ]
+    },
+    eclass: {
+      label: '2027년형 (MY27)', asOf: '2026-11-04', src: '메르세데스-벤츠 코리아 가격표', def: 0,
+      trims: [
+        { name: 'E 200 EXCLUSIVE', price: 7750 },
+        { name: 'E 200 AMG Line', price: 8100 },
+        { name: 'E 220 d 4MATIC AVANTGARDE', price: 8750 },
+        { name: 'E 300 4MATIC EXCLUSIVE', price: 9480 },
+        { name: 'E 300 4MATIC AMG Line', price: 10010 },
+        { name: 'E 450 4MATIC AMG Line', price: 11720 },
+        { name: 'E 450 4MATIC EXCLUSIVE', price: 12950 }
+      ],
+      opts: [],
+      optNote: '메르세데스-벤츠 가격표는 선택 옵션의 개별 가격을 표기하지 않아 트림만 선택할 수 있습니다. 옵션은 상담 시 확인해 주세요.'
+    },
+    bmw5: {
+      label: '2027년형', asOf: '2026-11', src: 'BMW 코리아 가격표', def: 0,
+      trims: [
+        { name: '520i', price: 7200 },
+        { name: '520i M Sport', price: 7610 },
+        { name: '523d', price: 7910 },
+        { name: '523d xDrive', price: 8220 },
+        { name: '530i xDrive', price: 8650 },
+        { name: '530i xDrive M Sport', price: 9120 },
+        { name: '530e', price: 9150 },
+        { name: '530e M Sport', price: 9480 },
+        { name: '530e xDrive M Sport Pro', price: 10120 }
+      ],
+      opts: [],
+      optNote: 'BMW 가격표에 선택 옵션 가격이 표기되지 않아 트림만 선택할 수 있습니다. 옵션은 상담 시 확인해 주세요.'
+    },
+    glc: {
+      label: '2027년형 (MY27)', asOf: '2026-12-02', src: '메르세데스-벤츠 코리아 가격표', def: 2,
+      trims: [
+        { name: 'GLC 300 4MATIC', price: 7700 },
+        { name: 'GLC 220 d 4MATIC', price: 8220 },
+        { name: 'GLC 300 4MATIC AVANTGARDE', price: 8250 },
+        { name: 'GLC 300 4MATIC AMG Line', price: 9550 }
+      ],
+      opts: [],
+      optNote: 'GLC는 주요 편의 사양이 기본 포함되고 가격표에 선택 옵션 가격이 없어 트림만 선택할 수 있습니다. 에어매틱·리어 액슬 스티어링 등은 상담 시 확인해 주세요.'
+    },
+    xc60: {
+      label: '2027년형', asOf: '2026-12', src: '볼보 코리아 MY27 가격표', def: 0,
+      trims: [
+        { name: 'B5 AWD Plus Bright', price: 6570 },
+        { name: 'B5 AWD Ultra Bright', price: 7330 },
+        { name: 'B5 AWD Ultra Dark', price: 7330 },
+        { name: 'T8 AWD Ultra Bright', price: 9120 }
+      ],
+      opts: [],
+      optNote: 'XC60은 트림 선택 중심의 모델로, 공식 확인된 유료 선택 옵션이 액세서리 위주라 트림만 선택할 수 있습니다. 옵션은 상담 시 확인해 주세요.'
+    },
+    modely: {
+      label: '2027년형 · 전기', asOf: '2026-12', src: '테슬라 코리아 주문 화면', def: 0,
+      trims: [
+        { name: 'Premium RWD', price: 4999 },
+        { name: 'Premium Long Range AWD', price: 6699 },
+        { name: 'Premium L AWD', price: 7299 }
+      ],
+      opts: [
+        { name: '향상된 오토파일럿', price: 452.2 },
+        { name: '20인치 헬릭스 2.0 휠', price: 257.1, note: '롱레인지 AWD·L' },
+        { name: 'Zen Grey 인테리어', price: 192.9 },
+        { name: '펄 화이트 멀티코트', price: 128.6, note: '외장 색상' },
+        { name: '다이아몬드 블랙', price: 192.9, note: '외장 색상' },
+        { name: '글래시어 블루', price: 192.9, note: '외장 색상' },
+        { name: '울트라 레드', price: 275.9, note: '외장 색상' },
+        { name: '퀵실버', price: 275.9, note: '외장 색상' }
+      ]
+    }
   };
 
   var CAR_ORDER = ['avante', 'sonata', 'grandeur', 'sportage', 'sorento', 'carnival', 'g80', 'gv80',
                    'eclass', 'bmw5', 'glc', 'xc60', 'modely', 'other'];
-
   var TERM_IDX = { '36': 0, '48': 1, '60': 2 };
 
   var PRODUCT_LABEL  = { rent: '장기렌트', lease: '리스' };
@@ -2281,7 +2598,7 @@ var DSP = (function () {
   var DEFAULTS = {
     productType: 'rent', carModel: 'grandeur', term: '48',
     upfront: 'none', mileage: '20000', customerType: 'sole',
-    carOtherName: '', carOtherPrice: ''
+    carOtherName: '', carOtherPrice: '', carTrim: '', carOpts: ''
   };
 
   var ALLOWED = {
@@ -2313,18 +2630,57 @@ var DSP = (function () {
     return n;
   }
 
+  // 가격 표시(만원) — 소수점이 있으면 한 자리까지(예: 452.2만 원)
+  function fmtWon(n) {
+    n = Number(n) || 0;
+    if (Math.abs(n - Math.round(n)) > 0.001) {
+      var w = Math.floor(n), d = (n - w).toFixed(1).slice(2);
+      return fmt(w) + '.' + d + '만 원';
+    }
+    return fmt(n) + '만 원';
+  }
+
+  // 선택 옵션 인덱스 목록(문자열 '0,2' 등)을 유효한 인덱스 배열로 정리
+  function parseOpts(raw, n) {
+    var out = [], seen = {};
+    var parts = String(raw == null ? '' : raw).split(',');
+    for (var i = 0; i < parts.length; i++) {
+      var k = parseInt(parts[i], 10);
+      if (isFinite(k) && k >= 0 && k < n && !seen[k]) { seen[k] = 1; out.push(k); }
+    }
+    out.sort(function (a, b) { return a - b; });
+    return out;
+  }
+
   function carOf(state) {
     var base = CARS[state.carModel] || CARS.grandeur;
     if (state.carModel === 'other') {
       var nm = String(state.carOtherName || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
       return {
         id: 'other', name: nm || '기타 차종', cls: base.cls, origin: 'other',
-        price: otherPrice(state.carOtherPrice), tax: base.tax, ins: base.ins, res: base.res
+        price: otherPrice(state.carOtherPrice), tax: base.tax, ins: base.ins, res: base.res,
+        trim: '', optNames: [], optTotal: 0
       };
+    }
+    var det = DETAIL[state.carModel] || null;
+    var price = base.price, trim = '', optNames = [], optTotal = 0;
+    if (det) {
+      var ti = parseInt(state.carTrim, 10);
+      if (!(ti >= 0 && ti < det.trims.length)) ti = det.def || 0;
+      trim = det.trims[ti].name;
+      price = det.trims[ti].price;
+      var sel = parseOpts(state.carOpts, det.opts.length);
+      for (var j = 0; j < sel.length; j++) {
+        var op = det.opts[sel[j]];
+        price += op.price;
+        optTotal += op.price;
+        optNames.push(op.name);
+      }
     }
     return {
       id: state.carModel, name: base.name, cls: base.cls, origin: base.origin,
-      price: base.price, tax: base.tax, ins: base.ins, res: base.res
+      price: price, tax: base.tax, ins: base.ins, res: base.res,
+      trim: trim, optNames: optNames, optTotal: optTotal
     };
   }
 
@@ -2367,23 +2723,29 @@ var DSP = (function () {
     var initText = '';
     if (up.type === 'prepay') initText = ' (예상 초기 납부 ' + fmt(m.initial) + '만원)';
     else if (up.type === 'deposit') initText = ' (예상 보증금 ' + fmt(m.initial) + '만원 · 만기 반환)';
-    return [
+    var lines = [
       '[DSP커뮤니케이션 신차 장기렌트·리스 견적 요청]',
       '· 상품 유형: ' + PRODUCT_LABEL[state.productType],
-      '· 차종: ' + m.car.name,
-      '· 차종 구분: ' + (ORIGIN_LABEL[m.car.origin] || '국산차'),
-      '· 계약 기간: ' + m.term + '개월',
-      '· 초기 비용: ' + UPFRONT_LABEL[state.upfront] + initText,
-      '· 연간 주행거리: ' + MILEAGE_NUM[state.mileage],
-      '· 고객 유형: ' + CUSTOMER_LABEL[state.customerType],
-      '· 참고 차량가: ' + fmt(m.P) + '만원',
-      '· 참고 예상 범위: 월 약 ' + m.low + '만 ~ ' + m.high + '만원대',
-      '※ 참고용 예상 범위이며, 실제 견적은 트림·신용등급·당월 프로모션에 따라 달라집니다.'
-    ].join('\n');
+      '· 차종: ' + m.car.name
+    ];
+    if (m.car.trim) {
+      lines.push('· 트림: ' + m.car.trim);
+      lines.push('· 선택 옵션: ' + (m.car.optNames.length ? m.car.optNames.join(', ') + ' (+' + fmtWon(m.car.optTotal) + ')' : '없음'));
+    }
+    lines.push('· 차종 구분: ' + (ORIGIN_LABEL[m.car.origin] || '국산차'));
+    lines.push('· 계약 기간: ' + m.term + '개월');
+    lines.push('· 초기 비용: ' + UPFRONT_LABEL[state.upfront] + initText);
+    lines.push('· 연간 주행거리: ' + MILEAGE_NUM[state.mileage]);
+    lines.push('· 고객 유형: ' + CUSTOMER_LABEL[state.customerType]);
+    lines.push((m.car.trim ? '· 참고 차량가(트림·옵션 포함): ' : '· 참고 차량가: ') + fmt(m.P) + '만원');
+    lines.push('· 참고 예상 범위: 월 약 ' + m.low + '만 ~ ' + m.high + '만원대');
+    lines.push('※ 참고용 예상 범위이며, 실제 견적은 트림·옵션·신용등급·당월 프로모션에 따라 달라집니다.');
+    return lines.join('\n');
   }
 
   return {
     CARS: CARS,
+    DETAIL: DETAIL,
     CAR_ORDER: CAR_ORDER,
     DEFAULTS: DEFAULTS,
     ALLOWED: ALLOWED,
@@ -2394,6 +2756,8 @@ var DSP = (function () {
     MILEAGE_LABEL: MILEAGE_LABEL,
     UPFRONT_LABEL: UPFRONT_LABEL,
     fmt: fmt,
+    fmtWon: fmtWon,
+    parseOpts: parseOpts,
     parseUpfront: parseUpfront,
     otherPrice: otherPrice,
     carOf: carOf,
@@ -2483,9 +2847,12 @@ var DSP = (function () {
   var filterHint = byId('filterHint');
   var importNote = byId('importNote');
   var specOrigin = byId('specOrigin');
+  var specTrim = byId('specTrim');
+  var specOpts = byId('specOpts');
   var otherFields = byId('otherFields');
   var otherNameInput = byId('otherName');
   var otherPriceInput = byId('otherPrice');
+  var trimPanel = byId('trimPanel');
   var productDiff = byId('productDiff');
   var quoteModel = byId('quoteModel');
   var quoteFigure = byId('quoteFigure');
@@ -2509,6 +2876,7 @@ var DSP = (function () {
   var state = {};
   var carFilter = 'all';
   var otherPriceCardLabel = null;
+  var trimPanelCar = null;
 
   // ── 지금 인기 차종 카드 (48개월 · 무보증 · 오토리스/렌트 최저 참고가, 2026년 11월 판매 순위 반영) ──
   var POPULAR = [
@@ -2584,7 +2952,7 @@ var DSP = (function () {
         save(k, v);
       }
     }
-    if (hasCar) wantFilter = 'all';
+    if (hasCar) { wantFilter = 'all'; resetTrimForCar(); }
     if (wantFilter === 'all' || wantFilter === 'domestic' || wantFilter === 'imported') {
       if (carFilter !== wantFilter) setFilter(wantFilter);
     }
@@ -2611,7 +2979,9 @@ var DSP = (function () {
 
   function carCardHTML(id) {
     var c = DSP.CARS[id];
-    var priceText = id === 'other' ? '직접 입력' : '약 ' + fmt(c.price) + '만원';
+    var cdet = DSP.DETAIL ? DSP.DETAIL[id] : null;
+    var priceText = '직접 입력';
+    if (id !== 'other') priceText = cdet ? fmt(cdet.trims[0].price) + '만원~' : '약 ' + fmt(c.price) + '만원';
     return '<label class="opt car-opt">' +
       '<input type="radio" name="carModel" data-key="carModel" value="' + id + '">' +
       '<span class="opt-box">' +
@@ -2703,6 +3073,92 @@ var DSP = (function () {
       if (storage) { try { tv = storage.getItem(tk); } catch (e) { tv = null; } }
       state[tk] = (tv !== null) ? tv : '';
     }
+    var d = trimOf(state.carModel);
+    var st = null, so = null;
+    if (storage) { try { st = storage.getItem('carTrim'); so = storage.getItem('carOpts'); } catch (e) { st = null; so = null; } }
+    if (d) {
+      var ti = parseInt(st, 10);
+      if (!(ti >= 0 && ti < d.trims.length)) ti = d.def || 0;
+      state.carTrim = String(ti);
+      state.carOpts = DSP.parseOpts(so, d.opts.length).join(',');
+    } else {
+      state.carTrim = '';
+      state.carOpts = '';
+    }
+  }
+
+  // ── 트림·옵션 선택 패널 ──
+  function trimOf(id) { return (DSP.DETAIL && DSP.DETAIL[id]) || null; }
+
+  function resetTrimForCar() {
+    var d = trimOf(state.carModel);
+    state.carTrim = d ? String(d.def || 0) : '';
+    state.carOpts = '';
+    save('carTrim', state.carTrim);
+    save('carOpts', state.carOpts);
+  }
+
+  function buildTrimPanel() {
+    if (!trimPanel) return;
+    var d = trimOf(state.carModel);
+    trimPanelCar = state.carModel;
+    if (!d) { trimPanel.hidden = true; trimPanel.innerHTML = ''; return; }
+    var h = '<div class="tp-head">' +
+      '<span class="tp-title">트림 선택</span>' +
+      '<span class="tp-count">' + d.trims.length + '개 트림</span></div>' +
+      '<p class="tp-meta"><span>' + d.label + '</span><span class="tp-src">' + d.src + ' · ' + d.asOf + ' 기준</span></p>' +
+      '<div class="trim-list" role="radiogroup" aria-label="트림 선택">';
+    for (var i = 0; i < d.trims.length; i++) {
+      h += '<label class="trim-opt">' +
+        '<input type="radio" name="carTrim" value="' + i + '">' +
+        '<span class="trim-box"><span class="trim-name">' + d.trims[i].name + '</span>' +
+        '<span class="trim-price">' + fmt(d.trims[i].price) + '만 원</span>' +
+        '<span class="tick" aria-hidden="true">' + TICK + '</span></span></label>';
+    }
+    h += '</div>';
+    h += '<div class="tp-head tp-head-opts"><span class="tp-title">선택 옵션</span><span class="tp-sub">추가 금액 · 여러 개 선택</span></div>';
+    if (d.opts.length) {
+      h += '<div class="opt-list" role="group" aria-label="선택 옵션">';
+      for (var j = 0; j < d.opts.length; j++) {
+        var o = d.opts[j];
+        h += '<label class="chk-opt">' +
+          '<input type="checkbox" name="carOpt" value="' + j + '" data-opt="' + j + '">' +
+          '<span class="chk-box"><span class="chk-mark" aria-hidden="true">' + TICK + '</span>' +
+          '<span class="chk-txt"><span class="chk-name">' + o.name + '</span>' +
+          (o.note ? '<span class="chk-note">' + o.note + '</span>' : '') +
+          '</span><span class="chk-price">+' + DSP.fmtWon(o.price) + '</span></span></label>';
+      }
+      h += '</div>';
+    } else {
+      h += '<p class="tp-empty">' + (d.optNote || '선택 옵션 가격은 상담 시 확인해 주세요.') + '</p>';
+    }
+    h += '<div class="tp-sum" id="trimSum" aria-live="polite"></div>' +
+      '<p class="tp-note">트림·옵션 가격은 ' + d.asOf + ' 기준 ' + d.src + '(2027년형) 값입니다. 실제 견적은 색상·프로모션·재고에 따라 달라질 수 있습니다.</p>';
+    trimPanel.innerHTML = h;
+    trimPanel.hidden = false;
+  }
+
+  function syncTrimPanel() {
+    if (!trimPanel) return;
+    if (trimPanelCar !== state.carModel) buildTrimPanel();
+    var d = trimOf(state.carModel);
+    if (!d) return;
+    var ti = parseInt(state.carTrim, 10);
+    if (!(ti >= 0 && ti < d.trims.length)) ti = d.def || 0;
+    var radios = trimPanel.querySelectorAll('input[name="carTrim"]');
+    for (var i = 0; i < radios.length; i++) radios[i].checked = (parseInt(radios[i].value, 10) === ti);
+    var sel = DSP.parseOpts(state.carOpts, d.opts.length);
+    var boxes = trimPanel.querySelectorAll('input[data-opt]');
+    for (var j = 0; j < boxes.length; j++) {
+      boxes[j].checked = sel.indexOf(parseInt(boxes[j].getAttribute('data-opt'), 10)) !== -1;
+    }
+    var sum = trimPanel.querySelector('.tp-sum');
+    if (sum) {
+      var basePrice = d.trims[ti].price, extra = 0;
+      for (var n = 0; n < sel.length; n++) extra += d.opts[sel[n]].price;
+      sum.innerHTML = '<span>트림 ' + d.trims[ti].name + ' · 옵션 ' + sel.length + '개 (+' + DSP.fmtWon(extra) + ')</span>' +
+        '<b>차량가 ' + DSP.fmtWon(basePrice + extra) + '</b>';
+    }
   }
 
   function applyToForm() {
@@ -2764,6 +3220,12 @@ var DSP = (function () {
       }
     }
 
+    if (specTrim) specTrim.textContent = m.car.trim ? m.car.trim : '직접 입력';
+    if (specOpts) {
+      specOpts.textContent = m.car.trim
+        ? (m.car.optNames.length ? m.car.optNames.join(', ') + ' (+' + DSP.fmtWon(m.car.optTotal) + ')' : '없음')
+        : '직접 입력';
+    }
     specPrice.textContent = '약 ' + fmt(m.P) + '만원';
     specResidual.textContent = '약 ' + fmt(m.residualAmt) + '만원 (' + Math.round(m.res * 100) + '%)';
     specTotal.textContent = '약 ' + fmt(m.total) + '만원';
@@ -2784,6 +3246,8 @@ var DSP = (function () {
     var lhtml = '';
     for (var j = 0; j < tip.items.length; j++) lhtml += '<li>' + tip.items[j] + '</li>';
     taxList.innerHTML = lhtml;
+
+    syncTrimPanel();
 
     if (copyFallback && !copyFallback.hidden && copyFallbackText) {
       copyFallbackText.value = DSP.copyText(state, m);
@@ -2856,7 +3320,37 @@ var DSP = (function () {
     if (DSP.ALLOWED[k].indexOf(t.value) === -1) return;
     state[k] = t.value;
     save(k, t.value);
+    if (k === 'carModel') resetTrimForCar();
     render();
+  });
+
+  // 트림 선택(라디오) · 옵션 선택(체크박스)
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.type === 'radio' && t.name === 'carTrim') {
+      var d = trimOf(state.carModel);
+      if (!d) return;
+      var ti = parseInt(t.value, 10);
+      if (!(ti >= 0 && ti < d.trims.length)) return;
+      state.carTrim = String(ti);
+      save('carTrim', state.carTrim);
+      render();
+      return;
+    }
+    if (t.type === 'checkbox' && t.getAttribute('data-opt') !== null) {
+      var d2 = trimOf(state.carModel);
+      if (!d2) return;
+      var cur = DSP.parseOpts(state.carOpts, d2.opts.length);
+      var idx = parseInt(t.getAttribute('data-opt'), 10);
+      var at = cur.indexOf(idx);
+      if (t.checked && at === -1) cur.push(idx);
+      if (!t.checked && at !== -1) cur.splice(at, 1);
+      cur.sort(function (a, b) { return a - b; });
+      state.carOpts = cur.join(',');
+      save('carOpts', state.carOpts);
+      render();
+    }
   });
 
   if (otherNameInput) {
@@ -2889,10 +3383,20 @@ var DSP = (function () {
     var k = e.key;
     if (DSP.ALLOWED[k]) {
       state[k] = (e.newValue !== null && DSP.ALLOWED[k].indexOf(e.newValue) !== -1) ? e.newValue : DSP.DEFAULTS[k];
+      if (k === 'carModel') resetTrimForCar();
     } else if (k === 'carOtherName' || k === 'carOtherPrice') {
       state[k] = e.newValue || '';
       if (k === 'carOtherName' && otherNameInput) otherNameInput.value = state[k];
       if (k === 'carOtherPrice' && otherPriceInput) otherPriceInput.value = state[k];
+    } else if (k === 'carTrim' || k === 'carOpts') {
+      var sd = trimOf(state.carModel);
+      if (!sd) return;
+      if (k === 'carTrim') {
+        var sti = parseInt(e.newValue, 10);
+        state.carTrim = String((sti >= 0 && sti < sd.trims.length) ? sti : (sd.def || 0));
+      } else {
+        state.carOpts = DSP.parseOpts(e.newValue, sd.opts.length).join(',');
+      }
     } else {
       return;
     }
@@ -2920,7 +3424,7 @@ var DSP = (function () {
   window.DSPQuote = {
     summary: function () {
       var m = DSP.compute(state);
-      return DSP.PRODUCT_LABEL[state.productType] + ' ' + m.car.name + ' · ' +
+      return DSP.PRODUCT_LABEL[state.productType] + ' ' + m.car.name + (m.car.trim ? ' ' + m.car.trim : '') + ' · ' +
         m.term + '개월 · ' + DSP.UPFRONT_LABEL[state.upfront] + ' · ' +
         DSP.MILEAGE_LABEL[state.mileage] + ' · ' + DSP.CUSTOMER_LABEL[state.customerType] +
         ' (참고 월 ' + m.low + '만~' + m.high + '만원)';
