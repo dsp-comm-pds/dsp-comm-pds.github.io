@@ -914,6 +914,25 @@
   .q-dep-total span{ flex:none; font-size:10.5px; font-weight:700; color:var(--muted) }
   .q-dep-total b{ min-width:0; text-align:right; font-family:var(--mono); font-size:12px; font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.35; font-variant-numeric:tabular-nums }
 
+  /* 보증금 vs 선납금 비교 — 접이식(기본 닫힘) */
+  .q-dep.q-fold{ padding:0; overflow:hidden }
+  .q-fold-sum{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; min-height:46px; padding:10px 11px 10px 12px; cursor:pointer; list-style:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; user-select:none }
+  .q-fold-sum::-webkit-details-marker{ display:none }
+  .q-fold-sum::marker{ content:"" }
+  .q-fold-sum:focus-visible{ outline:2px solid var(--gold); outline-offset:-3px; border-radius:14px }
+  .q-fold-title{ display:flex; flex-wrap:wrap; align-items:baseline; gap:1px 4px; min-width:0; font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35 }
+  .q-fold-sub{ font-size:9.5px; font-weight:700; color:var(--muted-2); letter-spacing:-.02em; white-space:nowrap }
+  .q-fold-state{ flex:none; display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800; color:var(--gold-deep); letter-spacing:-.02em; white-space:nowrap }
+  .q-fold-arrow{ width:15px; height:15px; transition:transform .2s var(--ease) }
+  .q-dep[open] .q-fold-arrow{ transform:rotate(180deg) }
+  .q-fold-state .t-open{ display:inline }
+  .q-fold-state .t-close{ display:none }
+  .q-dep[open] .q-fold-state .t-open{ display:none }
+  .q-dep[open] .q-fold-state .t-close{ display:inline }
+  .q-fold-body{ padding:0 10px 10px; border-top:1px dashed var(--line) }
+  .q-dep-tip{ margin:8px 0 0; font-size:10px; font-weight:600; color:var(--muted); line-height:1.45 }
+  .q-fold-body #depCompare{ margin-top:1px }
+
   .btn-gold{
     background:linear-gradient(180deg,#EBD6A8 0%, #C9A45C 54%, #B28A42 100%); color:var(--navy-950); border-color:#9C7A3A;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.58), inset 0 -2px 0 rgba(90,63,15,.42), 0 14px 24px -16px rgba(138,106,47,.75), 0 1px 2px rgba(0,0,0,.15);
@@ -2090,14 +2109,19 @@
                 <div class="q-term-grid" id="termCompareGrid"></div>
               </div>
 
-              <!-- ⓶ 보증금 vs 선납금 3행 비교 -->
-              <div class="q-dep" aria-label="보증금 vs 선납금 비교">
-                <div class="q-dep-head">
-                  <span class="q-dep-title">보증금 vs 선납금 비교</span>
-                  <span class="q-dep-sub">차량가 30% 기준 · 1탭 적용</span>
+              <!-- ⓶ 보증금 vs 선납금 3행 비교 (접이식 · 기본 닫힘) -->
+              <details class="q-dep q-fold" id="depFold" aria-label="보증금 vs 선납금 비교">
+                <summary class="q-fold-sum">
+                  <span class="q-fold-title">보증금 vs 선납금 비교 <span class="q-fold-sub">(무보증·30% · 눌러서 보기)</span></span>
+                  <span class="q-fold-state" aria-hidden="true"><span class="t-open">열기</span><span class="t-close">닫기</span>
+                    <svg class="q-fold-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                  </span>
+                </summary>
+                <div class="q-fold-body">
+                  <p class="q-dep-tip">차량가 30% 기준 · 행의 버튼을 누르면 그 조건으로 전환돼요.</p>
+                  <div id="depCompare"></div>
                 </div>
-                <div id="depCompare"></div>
-              </div>
+              </details>
 
               <p class="quote-note">실제 견적은 <b>트림·옵션·신용등급·당월 프로모션·지역</b>에 따라 달라집니다. 위 금액은 참고용 예상 범위입니다.</p>
               <p class="consult-flow">
