@@ -1,0 +1,52 @@
+{
+  "name": "DSP커뮤니케이션 · 신차 장기렌트·리스",
+  "short_name": "DSP커뮤니케이션",
+  "description": "신차 장기렌트·리스 간편 견적과 오늘의 선구매 즉시출고 재고를 한눈에 확인하세요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0B1426",
+  "theme_color": "#0B1426",
+  "categories": ["business", "shopping", "finance"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "간편 견적",
+      "short_name": "간편견적",
+      "description": "신차 장기렌트·리스 예상 월 납입액 간편 견적",
+      "url": "./#quote",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "즉시출고 재고",
+      "short_name": "즉시출고",
+      "description": "오늘의 선구매 즉시출고 재고 확인",
+      "url": "./stock.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
