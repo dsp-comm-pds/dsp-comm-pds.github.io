@@ -789,7 +789,10 @@
 
   /* 견적 요약 카드 */
   .aside{ min-width:0 }
-  @media (min-width:980px){ .aside{ position:sticky; top:calc(var(--header-h) + 16px) } }
+  @media (min-width:980px){
+    /* 요약 카드가 화면보다 길면 고정하지 않음(하단 버튼까지 스크롤로 닿게) — JS가 높이를 보고 is-sticky 부여 */
+    .aside.is-sticky{ position:sticky; top:calc(var(--header-h) + 16px) }
+  }
   .quote-card{
     background:var(--card); border:1px solid var(--line); border-radius:22px;
     box-shadow:var(--shadow-lg); overflow:hidden; min-width:0;
@@ -856,6 +859,69 @@
   }
   .quote-note{ margin-top:10px; font-size:11px; line-height:1.6; color:var(--muted) }
   .quote-note b{ color:var(--ink-2); font-weight:700 }
+
+  /* ───────── 디디 벤치마크 4종: 총비용 4칸 · 보증금/선납 비교 · 1탭 전환 칩 · 견적서 저장 ───────── */
+  .q-cost{ margin-top:12px; padding:11px 11px 10px; border-radius:14px; background:var(--surface); border:1px solid var(--line); min-width:0 }
+  .q-cost-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; min-width:0 }
+  .q-cost-title{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35 }
+  .q-cost-tag{ flex:none; font-size:9.5px; font-weight:800; color:var(--gold-deep); background:var(--gold-tint); border:1px solid var(--gold-line); border-radius:999px; padding:2px 7px; white-space:nowrap }
+  .q-cost-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  .q-cost-cell{ padding:8px 9px 9px; border-radius:11px; background:var(--card); border:1px solid var(--line); min-width:0 }
+  .q-cost-k{ display:block; font-size:10px; font-weight:700; color:var(--muted); line-height:1.35 }
+  .q-cost-v{ display:block; margin-top:2px; font-family:var(--mono); font-size:clamp(11px, 3.2vw, 13px); font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.35; word-break:normal; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+  .q-cost-sub{ display:block; margin-top:2px; font-size:9.5px; font-weight:600; color:var(--muted-2); line-height:1.4 }
+  .q-cost-note{ margin-top:8px; font-size:10.5px; line-height:1.55; color:var(--muted) }
+  .q-cost-note b{ color:var(--ink-2); font-weight:800 }
+
+  .q-chips{ display:flex; flex-wrap:wrap; gap:5px; margin-top:10px }
+  .q-chip{ display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding:5px 10px; border-radius:999px; border:1.5px solid var(--line-2); background:var(--card); color:var(--ink-2); font-size:11.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; cursor:pointer; transition:transform .1s var(--ease), border-color .15s var(--ease), background .15s var(--ease), color .15s var(--ease) }
+  .q-chip:active{ transform:scale(.98) }
+  .q-chip:hover{ border-color:var(--muted-2) }
+  .q-chip.is-on{ background:var(--navy-950); border-color:var(--navy-950); color:var(--gold-bright) }
+  .q-chip-primary{ border-color:var(--gold-line); background:var(--gold-tint); color:var(--ink) }
+  .q-chip-primary.is-on{ background:var(--navy-950); border-color:var(--navy-950); color:var(--gold-bright) }
+
+  .q-term{ margin-top:7px; padding:10px; border-radius:13px; background:var(--surface); border:1px solid var(--line) }
+  .q-term-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:7px; min-width:0 }
+  .q-term-title{ font-size:11.5px; font-weight:800; color:var(--ink) }
+  .q-term-sub{ font-size:9.5px; color:var(--muted-2); white-space:nowrap }
+  .q-term-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px }
+  .q-term-col{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:1px; width:100%; min-width:0; padding:9px 7px 8px; border-radius:11px; border:1.5px solid var(--line-2); background:var(--card); text-align:left; cursor:pointer; transition:border-color .15s var(--ease), background .15s var(--ease) }
+  .q-term-col:hover{ border-color:var(--muted-2) }
+  .q-term-col.is-cur{ border-color:var(--gold); background:var(--gold-tint) }
+  .q-term-t{ font-size:11.5px; font-weight:800; color:var(--ink); line-height:1.3 }
+  .q-term-m{ font-family:var(--mono); font-size:11px; font-weight:800; color:var(--ink); letter-spacing:-.04em; line-height:1.35; white-space:nowrap }
+  .q-term-s{ font-size:9.5px; font-weight:600; color:var(--muted); line-height:1.35; letter-spacing:-.02em; white-space:nowrap }
+
+  .q-dep{ margin-top:10px; padding:10px; border-radius:14px; background:var(--surface); border:1px solid var(--line) }
+  .q-dep-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:2px; min-width:0 }
+  .q-dep-title{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink) }
+  .q-dep-sub{ font-size:9.5px; color:var(--muted-2); white-space:nowrap }
+  .q-dep-row{ margin-top:7px; padding:9px 10px; border-radius:12px; background:var(--card); border:1.5px solid var(--line); transition:border-color .15s var(--ease) }
+  .q-dep-row.is-cur{ border-color:var(--gold); box-shadow:0 0 0 2px rgba(201,164,92,.14) }
+  .q-dep-top{ display:flex; align-items:center; justify-content:space-between; gap:8px }
+  .q-dep-name{ display:flex; align-items:center; gap:5px; min-width:0; font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35 }
+  .q-dep-now{ flex:none; padding:1px 6px; border-radius:999px; background:var(--navy-950); color:var(--gold-bright); font-size:8.5px; font-weight:800; line-height:1.5 }
+  .q-dep-apply{ flex:none; min-height:30px; padding:4px 11px; border-radius:9px; border:1.5px solid var(--navy-950); background:var(--navy-950); color:var(--gold-bright); font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer; transition:transform .1s var(--ease), filter .15s var(--ease) }
+  .q-dep-apply:active{ transform:scale(.98) }
+  .q-dep-apply:hover{ filter:brightness(1.2) }
+  .q-dep-row.is-cur .q-dep-apply{ background:var(--card); color:var(--muted); border-color:var(--line-2); pointer-events:none }
+  .q-dep-stats{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px 8px; margin-top:6px }
+  .q-dep-stat{ min-width:0 }
+  .q-dep-stat span{ display:block; font-size:9.5px; font-weight:600; color:var(--muted); line-height:1.35 }
+  .q-dep-stat b{ display:block; font-family:var(--mono); font-size:11px; font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.4; white-space:nowrap }
+  .q-dep-total{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-top:7px; padding-top:6px; border-top:1px dashed var(--line) }
+  .q-dep-total span{ flex:none; font-size:10.5px; font-weight:700; color:var(--muted) }
+  .q-dep-total b{ min-width:0; text-align:right; font-family:var(--mono); font-size:12px; font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.35; font-variant-numeric:tabular-nums }
+
+  .btn-gold{
+    background:linear-gradient(180deg,#EBD6A8 0%, #C9A45C 54%, #B28A42 100%); color:var(--navy-950); border-color:#9C7A3A;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.58), inset 0 -2px 0 rgba(90,63,15,.42), 0 14px 24px -16px rgba(138,106,47,.75), 0 1px 2px rgba(0,0,0,.15);
+  }
+  .btn-gold:hover{ filter:brightness(1.04) }
+  .btn-gold:active{ filter:brightness(.97); box-shadow:inset 0 1px 0 rgba(255,255,255,.42), inset 0 -1px 0 rgba(124,89,27,.44), 0 5px 12px -9px rgba(201,164,92,.70) }
+  .btn-gold svg{ color:var(--navy-950) }
+  .btn-save-img svg{ color:var(--gold-deep) }
   .consult-flow{
     display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px;
     margin-top:12px; padding:9px 11px; border-radius:11px;
@@ -1283,6 +1349,60 @@
     background:rgba(0,0,0,.20); font-size:9.5px; font-weight:700; line-height:1.4;
     color:rgba(230,205,154,.88); letter-spacing:-.01em; text-align:center;
   }
+  /* 수입차 예상 프로모션 할인 입력 (수입차 선택 시에만 노출) */
+  .disc-box{ margin:-2px 0 12px; padding:11px 11px 10px; border-radius:13px; background:var(--card); border:1px solid var(--gold-line); box-shadow:var(--shadow-sm); min-width:0 }
+  .disc-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; min-width:0 }
+  .disc-title{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35 }
+  .disc-title small{ margin-left:4px; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:0 }
+  .disc-now{ flex:none; padding:2px 8px; border-radius:999px; background:var(--navy-950); color:var(--gold-bright); font-family:var(--mono); font-size:11px; font-weight:800; letter-spacing:-.02em; white-space:nowrap }
+  .disc-row{ display:flex; flex-direction:column; gap:6px; min-width:0 }
+  .disc-chips{ display:flex; flex-wrap:wrap; gap:5px; min-width:0 }
+  .disc-chip{ flex:1 1 0; min-width:44px; min-height:38px; padding:5px 8px; border-radius:10px; border:1.5px solid var(--line-2); background:var(--surface); color:var(--ink-2); font-family:var(--mono); font-size:12.5px; font-weight:800; letter-spacing:-.02em; cursor:pointer; transition:background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .1s var(--ease) }
+  .disc-chip:active{ transform:scale(.97) }
+  .disc-chip:hover{ border-color:var(--muted-2) }
+  .disc-chip.is-on{ background:var(--navy-950); border-color:var(--navy-950); color:var(--gold-bright) }
+  .disc-input-wrap{ display:flex; align-items:center; gap:6px; min-height:42px; padding:0 10px; border-radius:10px; border:1.5px solid var(--line-2); background:var(--card); min-width:0 }
+  .disc-input-wrap:focus-within{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,164,92,.20) }
+  .disc-input-k{ flex:none; font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap }
+  .disc-input-wrap input{ flex:1 1 auto; width:100%; min-width:0; height:36px; padding:0; border:0; outline:0; background:transparent; color:var(--ink); font-family:var(--mono); font-size:14px; font-weight:800; text-align:right; letter-spacing:-.02em }
+  .disc-input-wrap input::placeholder{ color:var(--muted-2); font-weight:600 }
+  .disc-unit{ flex:none; font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap }
+  .disc-note{ margin-top:8px; font-size:10.5px; line-height:1.55; color:var(--muted) }
+  /* 국산차 특판 출고 안내 (할인율·금액 추정 없이 한 줄 안내만) */
+  .dom-badge{ display:flex; align-items:flex-start; gap:6px; margin:-2px 0 12px; padding:8px 10px; border-radius:11px; background:var(--gold-tint); border:1px dashed var(--gold-line); min-width:0 }
+  .dom-badge svg{ flex:none; margin-top:1px; color:var(--gold-deep) }
+  .dom-badge-txt{ font-size:11px; font-weight:700; line-height:1.5; color:var(--ink-2); letter-spacing:-.01em }
+  /* 국산차 출고 방식 토글 (특판 출고 ↔ 대리점 출고) */
+  .ship-box{ margin:-2px 0 10px; padding:10px 10px 9px; border-radius:13px; background:var(--card); border:1px solid var(--gold-line); box-shadow:var(--shadow-sm); min-width:0 }
+  .ship-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:6px; min-width:0 }
+  .ship-title{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35 }
+  .ship-sub{ font-size:9.5px; color:var(--muted-2); white-space:nowrap }
+  .ship-seg{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  .ship-opt{ position:relative; display:block; cursor:pointer; min-width:0 }
+  .ship-opt input{ position:absolute; width:1px; height:1px; margin:0; opacity:0; pointer-events:none }
+  .ship-in{ display:flex; flex-direction:column; align-items:flex-start; gap:1px; min-height:46px; padding:7px 10px; border-radius:10px; border:1.5px solid var(--line-2); background:var(--surface); color:var(--ink); transition:background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .1s var(--ease) }
+  .ship-opt:active .ship-in{ transform:scale(.985) }
+  .ship-opt input:checked + .ship-in{ background:var(--navy-950); border-color:var(--navy-950); color:#ffffff }
+  .ship-opt input:focus-visible + .ship-in{ outline:2px solid var(--gold); outline-offset:2px }
+  .ship-in b{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3 }
+  .ship-in small{ font-size:9.5px; font-weight:700; color:var(--muted); line-height:1.3 }
+  .ship-opt input:checked + .ship-in small{ color:var(--gold-bright) }
+  .ship-note{ margin-top:8px; font-size:10.5px; line-height:1.5; font-weight:700; color:var(--ink-2) }
+  /* 고객 탁송지 (선택) — 탁송료는 추정하지 않고 상담 안내 */
+  .drop-box{ margin:-2px 0 12px; padding:10px 10px 9px; border-radius:13px; background:var(--card); border:1px solid var(--line); min-width:0 }
+  .drop-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:7px; min-width:0 }
+  .drop-title{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35 }
+  .drop-title small{ margin-left:3px; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:0 }
+  .drop-sub{ font-size:9.5px; color:var(--muted-2); white-space:nowrap }
+  .drop-row{ display:flex; gap:6px; min-width:0 }
+  .drop-sel-wrap{ position:relative; flex:0 0 44%; min-width:0 }
+  .drop-sel-wrap::after{ content:"▾"; position:absolute; right:10px; top:50%; transform:translateY(-50%); font-size:11px; color:var(--muted); pointer-events:none }
+  .drop-select{ width:100%; height:42px; padding:0 24px 0 9px; border:1.5px solid var(--line-2); border-radius:10px; background:var(--surface); font-family:var(--ui); font-size:11.5px; font-weight:700; color:var(--ink); outline:0; -webkit-appearance:none; appearance:none }
+  .drop-select:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,164,92,.20) }
+  .drop-input{ flex:1 1 auto; min-width:0; height:42px; padding:0 10px; border:1.5px solid var(--line-2); border-radius:10px; background:var(--card); font-family:var(--ui); font-size:12px; font-weight:600; color:var(--ink); outline:0 }
+  .drop-input::placeholder{ color:var(--muted-2); font-weight:500 }
+  .drop-input:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,164,92,.20) }
+  .drop-note{ margin-top:7px; font-size:10.5px; line-height:1.55; color:var(--muted) }
   .tp-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; min-width:0 }
   .tp-title{ font-size:13.5px; font-weight:800; letter-spacing:-.01em }
   .tp-count{
@@ -1914,9 +2034,71 @@
                 <div class="spec-row"><span class="spec-k">선택 옵션</span><span class="spec-v" id="specOpts">없음</span></div>
                 <div class="spec-row"><span class="spec-k">옵션가</span><span class="spec-v mono" id="specOptPrice">0원</span></div>
                 <div class="spec-row"><span class="spec-k">차량가 합계 <em class="spec-auto">자동 반영</em></span><span class="spec-v mono" id="specPrice">약 4,833만원</span></div>
+                <div class="spec-row" id="specDiscountRow" hidden><span class="spec-k">예상 할인 <em class="spec-auto">수입차</em></span><span class="spec-v mono" id="specDiscount">0원</span></div>
+                <div class="spec-row" id="specAppliedRow" hidden><span class="spec-k">실적용 차량가</span><span class="spec-v mono" id="specApplied">약 7,250만원</span></div>
+                <div class="spec-row" id="specShipRow"><span class="spec-k">출고 기준</span><span class="spec-v" id="specShip">특판 출고 (자동 할인 적용 · 상담 확인)</span></div>
+                <div class="spec-row" id="specDropRow" hidden><span class="spec-k">탁송지</span><span class="spec-v" id="specDrop">-</span></div>
                 <div class="spec-row"><span class="spec-k">예상 잔존가치</span><span class="spec-v mono" id="specResidual">약 2,561만원 (53%)</span></div>
                 <div class="spec-row"><span class="spec-k">총 납입 예상</span><span class="spec-v mono" id="specTotal">약 3,815만원</span></div>
               </div>
+
+              <!-- ⓵ 반납 vs 인수 총비용 4칸 (모두 계산식 기준 예상값) -->
+              <div class="q-cost" id="quoteSummary" aria-label="반납·인수 총비용 예상 요약">
+                <div class="q-cost-head">
+                  <span class="q-cost-title">반납 vs 인수 총비용</span>
+                  <span class="q-cost-tag">계산식 기준 예상값</span>
+                </div>
+                <div class="q-cost-grid">
+                  <div class="q-cost-cell">
+                    <span class="q-cost-k">초기 필요 현금</span>
+                    <span class="q-cost-v" id="qCostInitial">0원</span>
+                    <span class="q-cost-sub" id="qCostInitialSub">무보증 · 초기 납입 없음</span>
+                  </div>
+                  <div class="q-cost-cell">
+                    <span class="q-cost-k">만기 인수가</span>
+                    <span class="q-cost-v" id="qCostResidual">약 2,561만원</span>
+                    <span class="q-cost-sub" id="qCostResidualSub">잔존가치 53% 기준 · 취득세·등록비 별도</span>
+                  </div>
+                  <div class="q-cost-cell">
+                    <span class="q-cost-k">반납 총비용</span>
+                    <span class="q-cost-v" id="qCostReturn">3,600만 ~ 4,032만원</span>
+                    <span class="q-cost-sub" id="qCostReturnSub">월 납입 × 48개월</span>
+                  </div>
+                  <div class="q-cost-cell">
+                    <span class="q-cost-k">인수 총비용</span>
+                    <span class="q-cost-v" id="qCostBuy">6,161만 ~ 6,593만원</span>
+                    <span class="q-cost-sub" id="qCostBuySub">반납 총비용 + 만기 인수가</span>
+                  </div>
+                </div>
+                <p class="q-cost-note">모든 금액은 위 계산식 범위 기준 <b>예상값</b>이며, 보증금은 만기 환급 가정으로 반납 총비용에서 제외했습니다. 만기 인수가·반납/인수 조건은 금융사 원본 견적에서 확정됩니다.</p>
+              </div>
+
+              <!-- ⓷ 1탭 빠른 전환 칩 -->
+              <div class="q-chips" role="group" aria-label="빠른 조건 전환">
+                <button type="button" class="q-chip q-chip-primary" id="chipTerm" aria-expanded="false" aria-controls="termCompare">36·48·60개월 비교</button>
+                <button type="button" class="q-chip" id="chipProduct">리스로 보기</button>
+                <button type="button" class="q-chip" id="chipUpfront">보증금 30%로 보기</button>
+                <button type="button" class="q-chip" id="chipLineup" hidden>가솔린으로 보기</button>
+              </div>
+
+              <!-- 36·48·60개월 비교 (토글) -->
+              <div class="q-term" id="termCompare" hidden>
+                <div class="q-term-head">
+                  <span class="q-term-title">기간별 예상 비교</span>
+                  <span class="q-term-sub">칸을 누르면 그 기간으로 전환</span>
+                </div>
+                <div class="q-term-grid" id="termCompareGrid"></div>
+              </div>
+
+              <!-- ⓶ 보증금 vs 선납금 3행 비교 -->
+              <div class="q-dep" aria-label="보증금 vs 선납금 비교">
+                <div class="q-dep-head">
+                  <span class="q-dep-title">보증금 vs 선납금 비교</span>
+                  <span class="q-dep-sub">차량가 30% 기준 · 1탭 적용</span>
+                </div>
+                <div id="depCompare"></div>
+              </div>
+
               <p class="quote-note">실제 견적은 <b>트림·옵션·신용등급·당월 프로모션·지역</b>에 따라 달라집니다. 위 금액은 참고용 예상 범위입니다.</p>
               <p class="consult-flow">
                 <span class="cf-no" aria-hidden="true">1</span> 선택 조건 복사
@@ -1924,17 +2106,23 @@
                 <span class="cf-no" aria-hidden="true">2</span> 카카오톡 오픈채팅에 붙여넣기
               </p>
               <div class="actions">
+                <a class="btn btn-gold" href="#apply" id="quoteApplyBtn" data-quote-apply>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M4 7.5l8 5.7 8-5.7"/>
+                  </svg>
+                  이 견적으로 상담 신청
+                </a>
+                <button type="button" class="btn btn-copy btn-save-img" id="saveQuoteImg">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3.5" y="5" width="17" height="14" rx="2.4"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4.5 17l5-4.5 3.5 3 2.5-2 4 3.5"/>
+                  </svg>
+                  견적서 이미지 저장
+                </button>
                 <a class="btn btn-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer" data-kakao>
                   <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor">
                     <path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/>
                   </svg>
                   카카오톡 오픈채팅 상담
-                </a>
-                <a class="btn btn-consult" href="#consult" data-quote-to-form>
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M4 7.5l8 5.7 8-5.7"/>
-                  </svg>
-                  이 조건으로 상담신청 남기기
                 </a>
                 <button type="button" class="btn btn-copy" data-copy>
                   <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -2833,7 +3021,7 @@ var DSP = (function () {
   var DEFAULTS = {
     productType: 'rent', carModel: 'grandeur', term: '48',
     upfront: 'none', mileage: '20000', customerType: 'sole',
-    carOtherName: '', carOtherPrice: '', carTrim: '', carOpts: ''
+    carOtherName: '', carOtherPrice: '', carTrim: '', carOpts: '', carDiscount: '', carShip: 'special'
   };
 
   var ALLOWED = {
@@ -2842,7 +3030,8 @@ var DSP = (function () {
     term: ['36', '48', '60'],
     upfront: ['none', 'prepay10', 'prepay20', 'prepay30', 'deposit10', 'deposit20', 'deposit30'],
     mileage: ['10000', '20000', '30000'],
-    customerType: ['personal', 'sole', 'corp']
+    customerType: ['personal', 'sole', 'corp'],
+    carShip: ['special', 'dealer']
   };
 
   function fmt(n) {
@@ -2960,10 +3149,39 @@ var DSP = (function () {
     };
   }
 
+  // 수입차 예상 프로모션 할인(만원). 브랜드별 할인율을 하드코딩하지 않고 사용자가 입력한 금액만 반영한다.
+  function parseDiscount(raw) {
+    var n = parseInt(String(raw == null ? '' : raw).replace(/[^\d]/g, ''), 10);
+    if (!isFinite(n) || n <= 0) return 0;
+    return n;
+  }
+  function discountOf(state, car) {
+    car = car || carOf(state);
+    // 국산차는 기본 '특판 출고'(자동 할인·금액 미상정) → 할인 0, '대리점 출고'일 때만 입력 할인 반영
+    var eligible = car.origin === 'imported' || (car.origin === 'domestic' && state && state.carShip === 'dealer');
+    if (!eligible) return 0;
+    var d = parseDiscount(state && state.carDiscount);
+    if (d > car.price) d = Math.floor(car.price);
+    return d;
+  }
+
+  // 고객 탁송지(선택) — 지역 구분 + 상세 지역. 탁송료는 임의로 계산하지 않는다.
+  var DROP_REGIONS = ['서울/경기/인천', '대전/세종/충청', '대구/경북', '부산/울산/경남', '광주/전라', '강원', '제주'];
+  function parseDropRegion(v) { v = String(v == null ? '' : v); return DROP_REGIONS.indexOf(v) !== -1 ? v : ''; }
+  function parseDropDetail(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 30); }
+  function dropText(state) {
+    var r = parseDropRegion(state && state.carDropRegion);
+    var d = parseDropDetail(state && state.carDropDetail);
+    if (!r && !d) return '';
+    return (r && d) ? (r + ' · ' + d) : (r || d);
+  }
+
   // 참고용 예상 월 납입액 (단위: 만원)
   function compute(state) {
     var car = carOf(state);
-    var P = car.price;
+    var P = car.price;                       // 차량가 합계 (할인 전)
+    var discount = discountOf(state, car);   // 수입차 예상 할인 (국산차·기타 차종은 0)
+    var Pe = Math.max(0, P - discount);      // 실적용 차량가
     var term = parseInt(state.term, 10) || 48;
     var idx = TERM_IDX[state.term] !== undefined ? TERM_IDX[state.term] : 1;
 
@@ -2974,22 +3192,23 @@ var DSP = (function () {
 
     var rate = state.productType === 'lease' ? 0.052 : 0.058;
     var up = parseUpfront(state.upfront);
-    var principal = P * (1 - (up.type === 'prepay' ? up.pct : 0));
+    var principal = Pe * (1 - (up.type === 'prepay' ? up.pct : 0));
     var dep = principal * (1 - res) / term;
     var interest = principal * (1 + res) / 2 * rate / 12;
-    var depositCut = up.type === 'deposit' ? P * up.pct * (rate + 0.025) / 12 : 0;
-    var fixed = state.productType === 'rent' ? (P * (car.ins || 0.022) + car.tax) / 12 : 0;
+    var depositCut = up.type === 'deposit' ? Pe * up.pct * (rate + 0.025) / 12 : 0;
+    var fixed = state.productType === 'rent' ? (Pe * (car.ins || 0.022) + car.tax) / 12 : 0;
 
     var point = dep + interest - depositCut + fixed;
     if (!isFinite(point) || point < 1) point = 1;
 
     var low = Math.max(1, Math.round(point * 0.94));
     var high = Math.max(low + 1, Math.round(point * 1.06));
-    var initial = (up.type === 'prepay' || up.type === 'deposit') ? P * up.pct : 0;
+    var initial = (up.type === 'prepay' || up.type === 'deposit') ? Pe * up.pct : 0;
 
     return {
-      car: car, P: P, term: term, res: res, point: point, low: low, high: high,
-      initial: initial, residualAmt: P * res, total: point * term, up: up
+      car: car, P: P, discount: discount, effectiveP: Pe,
+      term: term, res: res, point: point, low: low, high: high,
+      initial: initial, residualAmt: Pe * res, total: point * term, up: up
     };
   }
 
@@ -3012,10 +3231,23 @@ var DSP = (function () {
       lines.push('· 옵션가: ' + (m.car.optTotal > 0 ? '+' + fmtWon(m.car.optTotal) : '0원'));
     }
     lines.push('· 차종 구분: ' + (ORIGIN_LABEL[m.car.origin] || '국산차'));
+    if (m.car.origin === 'domestic') {
+      if (state.carShip === 'dealer') {
+        lines.push('· 출고 기준: 대리점 출고(제조사 확인 후 입력' + (m.discount > 0 ? ' · -' + fmt(m.discount) + '만원 → 실적용 차량가 ' + fmt(Math.round(m.effectiveP)) + '만원' : '') + ')');
+      } else {
+        lines.push('· 출고 기준: 특판 출고(자동 할인 적용 · 상담 확인)');
+      }
+    } else if (m.discount > 0) {
+      lines.push('· 예상 프로모션 할인: -' + fmt(m.discount) + '만원 (상담 시 확정 · 실적용 차량가 ' + fmt(Math.round(m.effectiveP)) + '만원)');
+    } else if (m.car.origin === 'imported') {
+      lines.push('· 할인: 이달 프로모션 할인 별도 확인');
+    }
     lines.push('· 계약 기간: ' + m.term + '개월');
     lines.push('· 초기 비용: ' + UPFRONT_LABEL[state.upfront] + initText);
     lines.push('· 연간 주행거리: ' + MILEAGE_NUM[state.mileage]);
     lines.push('· 고객 유형: ' + CUSTOMER_LABEL[state.customerType]);
+    var dt = dropText(state);
+    if (dt) lines.push('· 탁송지(선택): ' + dt + ' (탁송료는 지역·출고지에 따라 달라 상담 시 최종 안내)');
     lines.push((m.car.trim ? '· 참고 차량가(트림·옵션 포함): ' : '· 참고 차량가: ') + fmt(m.P) + '만원');
     lines.push('· 참고 예상 범위: 월 약 ' + m.low + '만 ~ ' + m.high + '만원대');
     lines.push('※ 참고용 예상 범위이며, 실제 견적은 트림·옵션·신용등급·당월 프로모션에 따라 달라집니다.');
@@ -3040,6 +3272,12 @@ var DSP = (function () {
     parseOpts: parseOpts,
     parseUpfront: parseUpfront,
     otherPrice: otherPrice,
+    parseDiscount: parseDiscount,
+    discountOf: discountOf,
+    DROP_REGIONS: DROP_REGIONS,
+    parseDropRegion: parseDropRegion,
+    parseDropDetail: parseDropDetail,
+    dropText: dropText,
     carOf: carOf,
     compute: compute,
     copyText: copyText,
@@ -3113,8 +3351,8 @@ var DSP = (function () {
     return IMPORT_CHIPS.indexOf(c.brand) !== -1 ? c.brand : 'etc';
   }
 
-  var KEYS = ['productType', 'carModel', 'term', 'upfront', 'mileage', 'customerType'];
-  var TEXT_KEYS = ['carOtherName', 'carOtherPrice'];
+  var KEYS = ['productType', 'carModel', 'term', 'upfront', 'mileage', 'customerType', 'carShip'];
+  var TEXT_KEYS = ['carOtherName', 'carOtherPrice', 'carDiscount', 'carDropRegion', 'carDropDetail'];
 
   var DIFFS = {
     rent: ['자동차세·보험료 포함', '하·허·호 번호판', '계약 종료 후 반납이 기본'],
@@ -3195,6 +3433,14 @@ var DSP = (function () {
   var specMileage = byId('specMileage');
   var specCustomer = byId('specCustomer');
   var specPrice = byId('specPrice');
+  var specDiscountRow = byId('specDiscountRow');
+  var specDiscount = byId('specDiscount');
+  var specAppliedRow = byId('specAppliedRow');
+  var specApplied = byId('specApplied');
+  var specShipRow = byId('specShipRow');
+  var specShip = byId('specShip');
+  var specDropRow = byId('specDropRow');
+  var specDrop = byId('specDrop');
   var specResidual = byId('specResidual');
   var specTotal = byId('specTotal');
   var taxTitle = byId('taxTitle');
@@ -3203,6 +3449,24 @@ var DSP = (function () {
   var copyFallback = byId('copyFallback');
   var copyFallbackText = byId('copyFallbackText');
   var popularGrid = byId('popularGrid');
+  var qCostInitial = byId('qCostInitial');
+  var qCostInitialSub = byId('qCostInitialSub');
+  var qCostResidual = byId('qCostResidual');
+  var qCostResidualSub = byId('qCostResidualSub');
+  var qCostReturn = byId('qCostReturn');
+  var qCostReturnSub = byId('qCostReturnSub');
+  var qCostBuy = byId('qCostBuy');
+  var qCostBuySub = byId('qCostBuySub');
+  var chipTerm = byId('chipTerm');
+  var chipProduct = byId('chipProduct');
+  var chipUpfront = byId('chipUpfront');
+  var chipLineup = byId('chipLineup');
+  var termCompare = byId('termCompare');
+  var termCompareGrid = byId('termCompareGrid');
+  var depCompare = byId('depCompare');
+  var saveQuoteImg = byId('saveQuoteImg');
+  var quoteApplyBtn = byId('quoteApplyBtn');
+  var asideEl = document.querySelector('.aside');
 
   var state = {};
   var carFilter = 'popular';
@@ -3545,6 +3809,9 @@ var DSP = (function () {
       if (storage) { try { tv = storage.getItem(tk); } catch (e) { tv = null; } }
       state[tk] = (tv !== null) ? tv : '';
     }
+    state.carDiscount = String(state.carDiscount || '').replace(/[^\d]/g, '').slice(0, 5);
+    state.carDropRegion = DSP.parseDropRegion(state.carDropRegion);
+    state.carDropDetail = DSP.parseDropDetail(state.carDropDetail);
     var rlus = DSP.lineupsOf(state.carModel);
     var rlv = null;
     if (storage) { try { rlv = storage.getItem('carLineup'); } catch (e) { rlv = null; } }
@@ -3581,6 +3848,11 @@ var DSP = (function () {
     state.carOpts = '';
     save('carTrim', state.carTrim);
     save('carOpts', state.carOpts);
+    // 차종을 바꾸면 출고 방식은 '특판 출고', 수입차/대리점 예상 할인은 0으로 초기화(다른 차종으로 이월 방지)
+    state.carShip = 'special';
+    save('carShip', 'special');
+    state.carDiscount = '';
+    save('carDiscount', '');
   }
 
   function buildTrimPanel() {
@@ -3610,6 +3882,69 @@ var DSP = (function () {
       '<div class="tp-live-cell"><span class="tp-live-k">옵션가</span><span class="tp-live-v" id="trimLiveOpt">0원</span></div>' +
       '<div class="tp-live-cell tp-live-total"><span class="tp-live-k">합계</span><span class="tp-live-v" id="trimLiveTotal">-</span></div>' +
       '<div class="tp-live-foot">선택 즉시 합계가 차량가 합계 · 월 납입액에 자동 반영됩니다</div>' +
+      '</div>' +
+      (function () {
+        var cb = DSP.CARS[state.carModel];
+        if (!cb) return '';
+        var origin = cb.origin;
+        if (origin !== 'domestic' && origin !== 'imported') return '';
+        var isDealer = (origin === 'domestic' && state.carShip === 'dealer');
+        var showDisc = (origin === 'imported') || isDealer;
+        var out = '';
+        if (origin === 'domestic') {
+          out += '<div class="ship-box" id="shipBox">' +
+            '<div class="ship-head"><span class="ship-title">출고 방식</span><span class="ship-sub">국산차 할인 적용 기준</span></div>' +
+            '<div class="ship-seg" role="radiogroup" aria-label="출고 방식 선택">' +
+              '<label class="ship-opt"><input type="radio" name="carShip" value="special"' + (!isDealer ? ' checked' : '') + '>' +
+                '<span class="ship-in"><b>특판 출고</b><small>자동 할인 적용</small></span></label>' +
+              '<label class="ship-opt"><input type="radio" name="carShip" value="dealer"' + (isDealer ? ' checked' : '') + '>' +
+                '<span class="ship-in"><b>대리점 출고</b><small>직접 입력</small></span></label>' +
+            '</div>' +
+            '<p class="ship-note" id="shipNote">' + (isDealer
+              ? '대리점 출고 · 제조사 이달 조건 확인 후 할인을 직접 입력해 주세요.'
+              : '특판 출고 · 국산차는 특판 할인이 자동 적용돼요 (정확한 할인 조건은 상담 시 확인)') + '</p>' +
+          '</div>';
+        }
+        if (showDisc) {
+          out += '<div class="disc-box" id="discBox">' +
+            '<div class="disc-head">' +
+              '<span class="disc-title">' + (origin === 'imported' ? '수입차 프로모션 할인<small>선택 · 만 원</small>' : '대리점 출고 예상 할인<small>선택 · 만 원 · 기본 0</small>') + '</span>' +
+              '<span class="disc-now" id="discNow">0만원</span>' +
+            '</div>' +
+            '<div class="disc-row">' +
+              '<div class="disc-chips" role="group" aria-label="예상 할인 빠른 선택">' +
+                '<button type="button" class="disc-chip" data-disc="0">0</button>' +
+                '<button type="button" class="disc-chip" data-disc="300">300</button>' +
+                '<button type="button" class="disc-chip" data-disc="500">500</button>' +
+                '<button type="button" class="disc-chip" data-disc="1000">1,000</button>' +
+              '</div>' +
+              '<label class="disc-input-wrap">' +
+                '<span class="disc-input-k">직접 입력</span>' +
+                '<input id="discInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="0" aria-label="예상 할인 (만 원)">' +
+                '<span class="disc-unit">만원</span>' +
+              '</label>' +
+            '</div>' +
+            '<p class="disc-note">' + (origin === 'imported'
+              ? '수입차는 브랜드·딜러사 프로모션에 따라 실제 할인이 들어갈 수 있어요. 정확한 이달 할인은 상담 시 확인해 드립니다.'
+              : '입력하신 할인은 예상 금액이며 실제 할인은 제조사·대리점 조건에 따라 달라집니다.') + '</p>' +
+          '</div>';
+        }
+        return out;
+      })() +
+      '<div class="drop-box" id="dropBox">' +
+        '<div class="drop-head"><span class="drop-title">고객 탁송지<small>선택</small></span><span class="drop-sub">지역·출고지별 · 상담 시 안내</span></div>' +
+        '<div class="drop-row">' +
+          '<span class="drop-sel-wrap"><select id="dropRegion" class="drop-select" aria-label="탁송 지역 선택">' +
+            '<option value="">지역 선택</option>' +
+            (function () {
+              var h = '', lists = DSP.DROP_REGIONS || [];
+              for (var ri = 0; ri < lists.length; ri++) h += '<option value="' + lists[ri] + '">' + lists[ri] + '</option>';
+              return h;
+            })() +
+          '</select></span>' +
+          '<input id="dropDetail" class="drop-input" type="text" maxlength="30" autocomplete="off" placeholder="예: 경기 안양시" aria-label="탁송 상세 지역">' +
+        '</div>' +
+        '<p class="drop-note">탁송료는 지역·출고지에 따라 달라져 상담 시 최종 안내해 드립니다.</p>' +
       '</div>' +
       '<div class="tp-head">' +
       '<span class="tp-title">트림 선택</span>' +
@@ -3651,9 +3986,24 @@ var DSP = (function () {
 
   function syncTrimPanel() {
     if (!trimPanel) return;
+    // 출고 방식·차종에 따라 할인 입력칸 존재 여부가 바뀌면 패널 재생성
+    var wantDisc = discountEligible();
+    if (wantDisc !== !!trimPanel.querySelector('#discBox')) trimPanelKey = null;
     if (trimPanelKey !== panelKey()) buildTrimPanel();
     var d = curDetail();
     if (!d) return;
+    var shipRadios = trimPanel.querySelectorAll('input[name="carShip"]');
+    for (var sr = 0; sr < shipRadios.length; sr++) shipRadios[sr].checked = (shipRadios[sr].value === (state.carShip === 'dealer' ? 'dealer' : 'special'));
+    var shipNote = trimPanel.querySelector('#shipNote');
+    if (shipNote) shipNote.textContent = state.carShip === 'dealer' ? '대리점 출고 · 제조사 이달 조건 확인 후 할인을 직접 입력해 주세요.' : '특판 출고 · 국산차는 특판 할인이 자동 적용돼요 (정확한 할인 조건은 상담 시 확인)';
+    // 고객 탁송지(지역 선택 + 상세 지역) 동기화
+    var dropSel = trimPanel.querySelector('#dropRegion');
+    if (dropSel) {
+      var drv = DSP.parseDropRegion(state.carDropRegion);
+      if (dropSel.value !== drv) dropSel.value = drv;
+    }
+    var dropIn = trimPanel.querySelector('#dropDetail');
+    if (dropIn && document.activeElement !== dropIn) dropIn.value = state.carDropDetail || '';
     var lus2 = DSP.lineupsOf(state.carModel);
     if (lus2) {
       var lj = DSP.lineupIdxOf(state.carModel, state.carLineup);
@@ -3685,6 +4035,23 @@ var DSP = (function () {
         (extra > 0 ? DSP.fmtWon(extra) : '0원') + ' =</span>' +
         '<b>총 ' + DSP.fmtWon(totalPrice) + '</b>';
     }
+    // 수입차 예상 할인 입력 UI 동기화
+    var discIn = trimPanel.querySelector('#discInput');
+    if (discIn) {
+      var dv = String(state.carDiscount || '');
+      if (document.activeElement !== discIn) discIn.value = dv;
+      var dn = parseInt(dv, 10);
+      if (!isFinite(dn) || dn < 0) dn = 0;
+      var discNow = trimPanel.querySelector('#discNow');
+      if (discNow) discNow.textContent = (dn > 0 ? fmt(dn) : '0') + '만원';
+      var dchips = trimPanel.querySelectorAll('[data-disc]');
+      for (var dc = 0; dc < dchips.length; dc++) {
+        var cv = dchips[dc].getAttribute('data-disc');
+        var on = (cv === '0') ? (dn === 0) : (String(dn) === cv);
+        dchips[dc].classList.toggle('is-on', on);
+        dchips[dc].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
   }
 
   function applyToForm() {
@@ -3700,6 +4067,172 @@ var DSP = (function () {
   function save(key, value) {
     if (!storage) return;
     try { storage.setItem(key, value); } catch (e) {}
+  }
+
+  // ── 디디 벤치마크 4종 도우미 (총비용 4칸 · 보증금/선납 비교 · 기간 비교 · 1탭 전환) ──
+  function qWon(n) { // 만원 → "1,450만원" / "0원"
+    n = Math.round(Number(n) || 0);
+    return n <= 0 ? '0원' : DSP.fmt(n) + '만원';
+  }
+  function qShort(n) { // 만원 → "1,450만" / "0원"
+    n = Math.round(Number(n) || 0);
+    return n <= 0 ? '0원' : DSP.fmt(n) + '만';
+  }
+  function qRange(lo, hi) { // 만원 → "3,600만 ~ 4,032만원"
+    lo = Math.round(lo); hi = Math.round(hi);
+    if (lo === hi) return DSP.fmt(lo) + '만원';
+    return DSP.fmt(lo) + '만 ~ ' + DSP.fmt(hi) + '만원';
+  }
+  function qRangeShort(lo, hi) { // 만원 → "3,600~4,032만"
+    lo = Math.round(lo); hi = Math.round(hi);
+    if (lo === hi) return DSP.fmt(lo) + '만';
+    return DSP.fmt(lo) + '~' + DSP.fmt(hi) + '만';
+  }
+  function qMonthShort(lo, hi) { return lo === hi ? lo + '만' : lo + '~' + hi + '만'; }
+
+  function withState(over) {
+    var s = {}, k;
+    for (k in state) { if (Object.prototype.hasOwnProperty.call(state, k)) s[k] = state[k]; }
+    for (k in over) { if (Object.prototype.hasOwnProperty.call(over, k)) s[k] = over[k]; }
+    return s;
+  }
+
+  // 반납·인수 총비용 모델 (단위: 만원, 모두 DSP.compute 범위 기준 예상값)
+  function costOf(s) {
+    var m = DSP.compute(s);
+    var up = m.up;
+    var prepay = up.type === 'prepay' ? m.initial : 0;
+    var deposit = up.type === 'deposit' ? m.initial : 0;
+    var initCash = prepay + deposit;
+    var returnLo = prepay + m.low * m.term;
+    var returnHi = prepay + m.high * m.term;
+    var netLo = initCash + m.low * m.term - deposit;
+    var netHi = initCash + m.high * m.term - deposit;
+    return {
+      m: m, prepay: prepay, deposit: deposit, initCash: initCash, refund: deposit,
+      returnLo: returnLo, returnHi: returnHi,
+      buyLo: returnLo + m.residualAmt, buyHi: returnHi + m.residualAmt,
+      netLo: netLo, netHi: netHi
+    };
+  }
+
+  // 다중 유종 차종의 반대 대표 유종 인덱스 (하이브리드 ↔ 가솔린, 없으면 다음 유종)
+  function altLineupIdx() {
+    var lus = DSP.lineupsOf(state.carModel);
+    if (!lus || lus.length < 2) return -1;
+    var cur = DSP.lineupIdxOf(state.carModel, state.carLineup);
+    var curLab = (lus[cur] && lus[cur].label) || '';
+    var curHev = /하이브리드|HEV|PHEV/i.test(curLab);
+    var tgt = -1;
+    for (var i = 0; i < lus.length; i++) {
+      if (i === cur) continue;
+      var lab = (lus[i].label || '');
+      if (curHev) { if (/가솔린/.test(lab) && !/하이브리드/.test(lab)) { tgt = i; break; } }
+      else if (/하이브리드|HEV|PHEV/i.test(lab)) { tgt = i; break; }
+    }
+    return tgt === -1 ? (cur + 1) % lus.length : tgt;
+  }
+
+  function setField(k, v) {
+    if (!DSP.ALLOWED[k] || DSP.ALLOWED[k].indexOf(v) === -1) return;
+    state[k] = v;
+    save(k, v);
+    applyToForm();
+    render();
+  }
+
+  // 예상 할인 입력이 유효한 경우: 수입차(항상) 또는 국산차 '대리점 출고' 선택 시
+  function discountEligible() {
+    var cb = DSP.CARS[state.carModel];
+    if (!cb) return false;
+    return cb.origin === 'imported' || (cb.origin === 'domestic' && state.carShip === 'dealer');
+  }
+
+  function renderDidiTools() {
+    var c = costOf(state);
+    var m = c.m, up = m.up;
+
+    if (qCostInitial) qCostInitial.textContent = qWon(c.initCash);
+    if (qCostInitialSub) qCostInitialSub.textContent = up.type === 'deposit' ? '보증금 · 만기 환급' : (up.type === 'prepay' ? '선납금 · 환급 없음' : '무보증 · 초기 납입 없음');
+    if (qCostResidual) qCostResidual.textContent = '약 ' + fmt(m.residualAmt) + '만원';
+    if (qCostResidualSub) qCostResidualSub.textContent = '잔존가치 ' + Math.round(m.res * 100) + '% 기준 · 취득세·등록비 별도';
+    if (qCostReturn) qCostReturn.textContent = qRange(c.returnLo, c.returnHi);
+    if (qCostReturnSub) qCostReturnSub.textContent = (c.prepay > 0 ? '선납금 ' + fmt(c.prepay) + '만 + ' : '') + '월 납입 × ' + m.term + '개월' + (c.deposit > 0 ? ' · 보증금 환급 가정' : '');
+    if (qCostBuy) qCostBuy.textContent = qRange(c.buyLo, c.buyHi);
+    if (qCostBuySub) qCostBuySub.textContent = '반납 총비용 + 만기 인수가';
+
+    if (chipProduct) chipProduct.textContent = state.productType === 'rent' ? '리스로 보기' : '렌트로 보기';
+    if (chipUpfront) chipUpfront.textContent = state.upfront === 'none' ? '보증금 30%로 보기' : '무보증으로 보기';
+    if (chipLineup) {
+      var tgt = altLineupIdx();
+      if (tgt < 0) {
+        chipLineup.hidden = true;
+      } else {
+        var lus = DSP.lineupsOf(state.carModel);
+        var lab2 = (lus[tgt] && lus[tgt].label) || '';
+        var shortLab = /하이브리드/.test(lab2) ? '하이브리드' : (/가솔린/.test(lab2) ? '가솔린' : (/디젤/.test(lab2) ? '디젤' : (/전기/.test(lab2) ? '전기' : (/LPi/.test(lab2) ? 'LPi' : lab2))));
+        chipLineup.hidden = false;
+        chipLineup.textContent = shortLab + (/[린]$/.test(shortLab) ? '으로' : '로') + ' 보기';
+        chipLineup.setAttribute('aria-label', '유종을 ' + lab2 + '으로 전환');
+      }
+    }
+    if (chipTerm) {
+      var open = !!(termCompare && !termCompare.hidden);
+      chipTerm.classList.toggle('is-on', open);
+      chipTerm.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    if (termCompareGrid) {
+      var terms = ['36', '48', '60'];
+      var th = '';
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i];
+        var tm = DSP.compute(withState({ term: t }));
+        var isCur = state.term === t;
+        th += '<button type="button" class="q-term-col' + (isCur ? ' is-cur' : '') + '" data-term-apply="' + t + '" aria-pressed="' + (isCur ? 'true' : 'false') + '" aria-label="' + t + '개월로 전환">' +
+          '<span class="q-term-t">' + t + '개월</span>' +
+          '<span class="q-term-m">' + qMonthShort(tm.low, tm.high) + '</span>' +
+          '<span class="q-term-s">총 ' + qRangeShort(tm.low * tm.term, tm.high * tm.term) + '</span>' +
+          '</button>';
+      }
+      termCompareGrid.innerHTML = th;
+    }
+
+    if (depCompare) {
+      var rows = [
+        { key: 'none', name: '무보증 · 무선납', cta: '무보증 적용' },
+        { key: 'deposit30', name: '보증금 30%', cta: '보증금 30% 적용' },
+        { key: 'prepay30', name: '선납금 30%', cta: '선납 30% 적용' }
+      ];
+      var dh = '';
+      for (var r = 0; r < rows.length; r++) {
+        var rw = rows[r];
+        var dc = costOf(withState({ upfront: rw.key }));
+        var cur = state.upfront === rw.key;
+        dh += '<div class="q-dep-row' + (cur ? ' is-cur' : '') + '" data-dep-row="' + rw.key + '">' +
+          '<div class="q-dep-top">' +
+            '<span class="q-dep-name">' + rw.name + (cur ? '<span class="q-dep-now">현재 적용</span>' : '') + '</span>' +
+            '<button type="button" class="q-dep-apply" data-upfront-apply="' + rw.key + '"' + (cur ? ' aria-disabled="true"' : '') + '>' + (cur ? '적용됨' : rw.cta) + '</button>' +
+          '</div>' +
+          '<div class="q-dep-stats">' +
+            '<div class="q-dep-stat"><span>초기 현금</span><b>' + qShort(dc.initCash) + '</b></div>' +
+            '<div class="q-dep-stat"><span>월 예상</span><b>' + qMonthShort(dc.m.low, dc.m.high) + '</b></div>' +
+            '<div class="q-dep-stat"><span>만기 환급</span><b>' + qShort(dc.refund) + '</b></div>' +
+          '</div>' +
+          '<div class="q-dep-total"><span>실부담 총액</span><b>' + qRange(dc.netLo, dc.netHi) + '</b></div>' +
+        '</div>';
+      }
+      depCompare.innerHTML = dh;
+    }
+  }
+
+  // 요약 카드가 화면 안에 통째로 들어올 때만 데스크톱 고정(아래 버튼까지 닿게)
+  function syncSticky() {
+    if (!asideEl) return;
+    asideEl.classList.remove('is-sticky');
+    if (!window.matchMedia || !window.matchMedia('(min-width:980px)').matches) return;
+    var headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 120;
+    if (asideEl.offsetHeight + headerH + 40 <= window.innerHeight) asideEl.classList.add('is-sticky');
   }
 
   function render() {
@@ -3759,6 +4292,31 @@ var DSP = (function () {
     }
     if (specOptPrice) specOptPrice.textContent = (m.car.optTotal > 0 ? '+' + DSP.fmtWon(m.car.optTotal) : '0원');
     specPrice.textContent = '약 ' + fmt(m.P) + '만원';
+    var isImportedCar = (m.car.origin === 'imported');
+    var isDomesticCar = (m.car.origin === 'domestic');
+    var isDealerShip = isDomesticCar && state.carShip === 'dealer';
+    if (specDiscountRow) {
+      specDiscountRow.hidden = !isImportedCar;
+      if (isImportedCar && specDiscount) specDiscount.textContent = m.discount > 0 ? '-' + DSP.fmt(m.discount) + '만원' : '이달 프로모션 할인 별도 확인';
+    }
+    if (specShipRow) {
+      specShipRow.hidden = !isDomesticCar;
+      if (specShip && isDomesticCar) {
+        specShip.textContent = isDealerShip
+          ? '대리점 출고 (제조사 확인 후 입력' + (m.discount > 0 ? ' · -' + DSP.fmt(m.discount) + '만원' : '') + ')'
+          : '특판 출고 (자동 할인 적용 · 상담 확인)';
+      }
+    }
+    var showApplied = m.discount > 0;
+    if (specAppliedRow) {
+      specAppliedRow.hidden = !showApplied;
+      if (showApplied && specApplied) specApplied.textContent = '약 ' + fmt(m.effectiveP) + '만원';
+    }
+    var dropLabel = DSP.dropText(state);
+    if (specDropRow) {
+      specDropRow.hidden = !dropLabel;
+      if (dropLabel && specDrop) specDrop.textContent = dropLabel;
+    }
     specResidual.textContent = '약 ' + fmt(m.residualAmt) + '만원 (' + Math.round(m.res * 100) + '%)';
     specTotal.textContent = '약 ' + fmt(m.total) + '만원';
 
@@ -3780,6 +4338,8 @@ var DSP = (function () {
     taxList.innerHTML = lhtml;
 
     syncTrimPanel();
+    renderDidiTools();
+    syncSticky();
 
     if (copyFallback && !copyFallback.hidden && copyFallbackText) {
       copyFallbackText.value = DSP.copyText(state, m);
@@ -3860,6 +4420,23 @@ var DSP = (function () {
   document.addEventListener('change', function (e) {
     var t = e.target;
     if (!t) return;
+    if (t.id === 'dropRegion') {
+      var rv = DSP.parseDropRegion(t.value);
+      state.carDropRegion = rv;
+      save('carDropRegion', rv);
+      render();
+      return;
+    }
+    if (t.type === 'radio' && t.name === 'carShip') {
+      var sv = (t.value === 'dealer') ? 'dealer' : 'special';
+      if (state.carShip === sv) return;
+      state.carShip = sv;
+      save('carShip', sv);
+      state.carDiscount = '';
+      save('carDiscount', '');
+      render();
+      return;
+    }
     if (t.type === 'radio' && t.name === 'carLineup') {
       var llus = DSP.lineupsOf(state.carModel);
       if (!llus) return;
@@ -3925,16 +4502,110 @@ var DSP = (function () {
   var fbClose = byId('copyFallbackClose');
   if (fbClose) fbClose.addEventListener('click', function () { copyFallback.hidden = true; });
 
+  // ── 1탭 전환 칩 · 보증금/선납 적용 · 기간 비교 · 견적서 이미지 저장 ──
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var applyUp = t.closest('[data-upfront-apply]');
+    if (applyUp) {
+      var val = applyUp.getAttribute('data-upfront-apply');
+      if (DSP.ALLOWED.upfront.indexOf(val) !== -1 && state.upfront !== val) {
+        setField('upfront', val);
+        showToast(val === 'none' ? '무보증 조건으로 전환했어요.' : (val === 'deposit30' ? '보증금 30% 조건으로 전환했어요.' : '선납금 30% 조건으로 전환했어요.'));
+      }
+      return;
+    }
+    var termBtn = t.closest('[data-term-apply]');
+    if (termBtn) {
+      var tv = termBtn.getAttribute('data-term-apply');
+      if (DSP.ALLOWED.term.indexOf(tv) !== -1) setField('term', tv);
+      return;
+    }
+    if (t.closest('#chipTerm')) {
+      if (termCompare) {
+        termCompare.hidden = !termCompare.hidden;
+        if (chipTerm) {
+          chipTerm.classList.toggle('is-on', !termCompare.hidden);
+          chipTerm.setAttribute('aria-expanded', termCompare.hidden ? 'false' : 'true');
+        }
+        if (!termCompare.hidden) {
+          try { termCompare.scrollIntoView({ block: 'nearest' }); } catch (e1) {}
+        }
+      }
+      return;
+    }
+    if (t.closest('#chipProduct')) { setField('productType', state.productType === 'rent' ? 'lease' : 'rent'); return; }
+    if (t.closest('#chipUpfront')) { setField('upfront', state.upfront === 'none' ? 'deposit30' : 'none'); return; }
+    if (t.closest('#chipLineup')) {
+      var tgt = altLineupIdx();
+      if (tgt < 0) return;
+      state.carLineup = String(tgt);
+      save('carLineup', state.carLineup);
+      var nd = curDetail();
+      state.carTrim = String(nd ? (nd.def || 0) : 0);
+      state.carOpts = '';
+      save('carTrim', state.carTrim);
+      save('carOpts', state.carOpts);
+      render();
+      return;
+    }
+    if (t.closest('#saveQuoteImg')) { saveQuoteImage(); return; }
+    var discChip = t.closest('[data-disc]');
+    if (discChip) {
+      var dval = discChip.getAttribute('data-disc');
+      if (discountEligible()) {
+        state.carDiscount = (dval === '0') ? '' : dval;
+        save('carDiscount', state.carDiscount);
+        render();
+      }
+      return;
+    }
+  });
+
+  // 예상 할인 직접 입력 (수입차 또는 국산차 대리점 출고)
+  function onDiscountInput(el) {
+    var car = DSP.carOf(state);
+    if (!discountEligible()) {
+      if (el.value) el.value = '';
+      state.carDiscount = '';
+      save('carDiscount', '');
+      render();
+      return;
+    }
+    var raw = String(el.value || '').replace(/[^\d]/g, '').slice(0, 5);
+    var n = parseInt(raw, 10);
+    var maxD = Math.floor(car.price);
+    if (raw !== '' && isFinite(n) && n > maxD) { n = maxD; raw = String(n); }
+    if (raw !== el.value) el.value = raw;
+    state.carDiscount = raw;
+    save('carDiscount', raw);
+    render();
+  }
+  function onDropDetailInput(el) {
+    var v = String(el.value || '').slice(0, 30);
+    if (v !== el.value) el.value = v;
+    state.carDropDetail = v;
+    save('carDropDetail', v);
+    render();
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'discInput') onDiscountInput(e.target);
+    else if (e.target && e.target.id === 'dropDetail') onDropDetailInput(e.target);
+  });
+
+  window.addEventListener('resize', function () { syncSticky(); });
+
   window.addEventListener('storage', function (e) {
     if (!e || !e.key) return;
     var k = e.key;
     if (DSP.ALLOWED[k]) {
       state[k] = (e.newValue !== null && DSP.ALLOWED[k].indexOf(e.newValue) !== -1) ? e.newValue : DSP.DEFAULTS[k];
       if (k === 'carModel') resetTrimForCar();
-    } else if (k === 'carOtherName' || k === 'carOtherPrice') {
+    } else if (k === 'carOtherName' || k === 'carOtherPrice' || k === 'carDiscount') {
       state[k] = e.newValue || '';
       if (k === 'carOtherName' && otherNameInput) otherNameInput.value = state[k];
       if (k === 'carOtherPrice' && otherPriceInput) otherPriceInput.value = state[k];
+      if (k === 'carDiscount') state.carDiscount = String(state.carDiscount || '').replace(/[^\d]/g, '').slice(0, 5);
     } else if (k === 'carLineup') {
       var slus = DSP.lineupsOf(state.carModel);
       var sli = parseInt(e.newValue, 10);
@@ -4007,14 +4678,301 @@ var DSP = (function () {
   renderPopular();
 
   // ── 상담 문의 폼 연동 — 지금 고른 견적 조건을 한 줄로 읽어갈 수 있게 최소한만 노출 ──
-  window.DSPQuote = {
-    summary: function () {
-      var m = DSP.compute(state);
-      return DSP.PRODUCT_LABEL[state.productType] + ' ' + m.car.name + (m.car.lineup ? ' ' + m.car.lineup : '') + (m.car.trim ? ' ' + m.car.trim : '') + ' · ' +
-        m.term + '개월 · ' + DSP.UPFRONT_LABEL[state.upfront] + ' · ' +
-        DSP.MILEAGE_LABEL[state.mileage] + ' · ' + DSP.CUSTOMER_LABEL[state.customerType] +
-        ' (참고 월 ' + m.low + '만~' + m.high + '만원)';
+  function quoteCondition() {
+    var m = DSP.compute(state);
+    return DSP.PRODUCT_LABEL[state.productType] + ' ' + m.car.name + (m.car.lineup ? ' ' + m.car.lineup : '') + (m.car.trim ? ' ' + m.car.trim : '') + ' · ' +
+      m.term + '개월 · ' + DSP.UPFRONT_LABEL[state.upfront] + ' · ' +
+      DSP.MILEAGE_LABEL[state.mileage] + ' · ' + DSP.CUSTOMER_LABEL[state.customerType] +
+      (m.discount > 0 ? ' · 예상 할인 -' + DSP.fmt(m.discount) + '만' : '') +
+      (DSP.dropText(state) ? ' · 탁송 ' + DSP.dropText(state) : '') +
+      ' (참고 월 ' + m.low + '만~' + m.high + '만원)';
+  }
+
+  function quoteMemo() {
+    var c = costOf(state);
+    var m = c.m, up = m.up, car = m.car;
+    var upText;
+    if (up.type === 'none') upText = '무보증 0% (초기 필요 현금 0원)';
+    else if (up.type === 'prepay') upText = DSP.UPFRONT_LABEL[state.upfront] + ' · 선납금 ' + fmt(m.initial) + '만원 (환급 없음)';
+    else upText = DSP.UPFRONT_LABEL[state.upfront] + ' · 보증금 ' + fmt(m.initial) + '만원 (만기 환급)';
+    var optText = car.trim
+      ? (car.optNames.length ? car.optNames.join(', ') + ' (+' + DSP.fmtWon(car.optTotal) + ')' : '없음')
+      : '직접 입력';
+    var lines = [
+      '[간편 견적 자동 입력]',
+      '· 상품: ' + DSP.PRODUCT_LABEL[state.productType],
+      '· 차종: ' + car.name + (car.lineup ? ' ' + car.lineup : '') + (car.trim ? ' / ' + car.trim : ''),
+      '· 선택 옵션: ' + optText,
+      '· 차량가 합계: ' + fmt(m.P) + '만원 (기본 ' + fmt(m.P - (car.optTotal || 0)) + '만원 + 옵션 ' + (car.optTotal > 0 ? DSP.fmtWon(car.optTotal) : '0원') + ')',
+      '· 계약 기간: ' + m.term + '개월 · 약정거리: ' + DSP.MILEAGE_LABEL[state.mileage],
+      '· 초기 비용: ' + upText,
+      '· 고객 유형: ' + DSP.CUSTOMER_LABEL[state.customerType],
+      '· 예상 월 납입액: 약 ' + m.low + '만 ~ ' + m.high + '만원 (참고용 예상 범위)',
+      '· 반납 총비용(예상): ' + qRange(c.returnLo, c.returnHi) + ' / 인수 총비용(예상): ' + qRange(c.buyLo, c.buyHi),
+      '· 만기 인수가(예상): 약 ' + fmt(m.residualAmt) + '만원 (취득세·등록비 별도)',
+      '※ 계산식 기준 예상값이며, 만기 인수가·반납/인수 조건은 금융사 원본 견적에서 확정됩니다.'
+    ];
+    var shipMemo = '';
+    if (m.car.origin === 'domestic') {
+      shipMemo = (state.carShip === 'dealer')
+        ? '· 출고 기준: 대리점 출고(제조사 확인 후 입력' + (m.discount > 0 ? ' · -' + fmt(m.discount) + '만원 → 실적용 차량가 ' + fmt(Math.round(m.effectiveP)) + '만원' : '') + ')'
+        : '· 출고 기준: 특판 출고(자동 할인 적용 · 상담 확인)';
+    } else if (m.car.origin === 'imported') {
+      shipMemo = m.discount > 0
+        ? '· 예상 프로모션 할인: -' + fmt(m.discount) + '만원 → 실적용 차량가 ' + fmt(Math.round(m.effectiveP)) + '만원 (상담 시 확정)'
+        : '· 할인: 이달 프로모션 할인 별도 확인 (브랜드·딜러사 프로모션)';
     }
+    if (shipMemo) lines.splice(5, 0, shipMemo);
+    var dropMemo = DSP.dropText(state);
+    if (dropMemo) lines.splice(shipMemo ? 6 : 5, 0, '· 탁송지(선택): ' + dropMemo + ' (탁송료는 상담 시 최종 안내)');
+    return lines.join('\n');
+  }
+
+  // ── 견적서 이미지(PNG) — 외부 CDN 없이 canvas로 직접 그리기 (CORS·오프라인 안전) ──
+  function qRoundRect(g, x, y, w, h, r) {
+    if (g.roundRect) { g.beginPath(); g.roundRect(x, y, w, h, r); return; }
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+  function qFitFont(g, text, maxW, size, weight, family) {
+    var s = size;
+    while (s > 14) {
+      g.font = weight + ' ' + s + 'px ' + family;
+      if (g.measureText(text).width <= maxW) break;
+      s -= 2;
+    }
+    return s;
+  }
+  function qEllipsis(g, text, maxW) {
+    text = String(text == null ? '' : text);
+    if (g.measureText(text).width <= maxW) return text;
+    var t = text;
+    while (t.length > 1 && g.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+    return t + '…';
+  }
+
+  function buildQuoteCanvas() {
+    var W = 1080, H = 1440;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var g = cv.getContext('2d');
+    var FAM = "'Pretendard','Apple SD Gothic Neo','Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif";
+    var c = costOf(state);
+    var m = c.m, up = m.up, car = m.car;
+
+    // 배경: 다크 네이비 + 우상단 샴페인 골드 글로우
+    g.fillStyle = '#0B1426'; g.fillRect(0, 0, W, H);
+    var lg = g.createLinearGradient(0, 0, W, H);
+    lg.addColorStop(0, '#16274A'); lg.addColorStop(0.55, '#0B1426'); lg.addColorStop(1, '#101D35');
+    g.fillStyle = lg; g.fillRect(0, 0, W, H);
+    var rg = g.createRadialGradient(W, 0, 0, W, 0, 760);
+    rg.addColorStop(0, 'rgba(201,164,92,0.38)'); rg.addColorStop(1, 'rgba(201,164,92,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+
+    // 골드 프레임
+    g.strokeStyle = 'rgba(201,164,92,0.45)'; g.lineWidth = 2;
+    qRoundRect(g, 26, 26, W - 52, H - 52, 34); g.stroke();
+
+    var L = 88, R = W - 88, innerW = R - L;
+    g.textBaseline = 'middle';
+
+    // 헤더
+    g.fillStyle = '#C9A45C'; g.beginPath(); g.arc(L + 10, 106, 10, 0, Math.PI * 2); g.fill();
+    g.textAlign = 'left';
+    g.fillStyle = '#FFFFFF'; g.font = '800 34px ' + FAM;
+    g.fillText('DSP커뮤니케이션', L + 34, 108);
+    var badge = '참고용 예상 견적';
+    g.font = '800 24px ' + FAM;
+    var bw = g.measureText(badge).width + 44;
+    qRoundRect(g, R - bw, 84, bw, 46, 23);
+    g.fillStyle = 'rgba(201,164,92,0.14)'; g.fill();
+    g.strokeStyle = 'rgba(201,164,92,0.55)'; g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#E2C58A'; g.textAlign = 'center';
+    g.fillText(badge, R - bw / 2, 108);
+    g.textAlign = 'left';
+
+    g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(L, 162); g.lineTo(R, 162); g.stroke();
+
+    // 킥커 · 날짜
+    g.fillStyle = '#C9A45C'; g.font = '800 24px ' + FAM;
+    g.fillText('QUICK QUOTE · 신차 장기렌트 / 오토리스', L, 206);
+    var today = new Date();
+    var dateStr = today.getFullYear() + '.' + ('0' + (today.getMonth() + 1)).slice(-2) + '.' + ('0' + today.getDate()).slice(-2) + ' 기준';
+    g.fillStyle = 'rgba(226,232,244,0.55)'; g.font = '600 22px ' + FAM; g.textAlign = 'right';
+    g.fillText(dateStr, R, 206); g.textAlign = 'left';
+
+    // 상품 · 차종
+    var modelTitle = DSP.PRODUCT_LABEL[state.productType] + ' · ' + car.name + (car.lineup ? ' ' + car.lineup : '');
+    qFitFont(g, modelTitle, innerW, 50, 800, FAM);
+    g.fillStyle = '#FFFFFF';
+    g.fillText(qEllipsis(g, modelTitle, innerW), L, 280);
+    g.font = '600 28px ' + FAM; g.fillStyle = 'rgba(226,232,244,0.72)';
+    g.fillText(qEllipsis(g, car.trim ? (car.trim + ' 트림') : '직접 입력 차종', innerW), L, 334);
+
+    // 월 예상 납입액
+    g.font = '800 32px ' + FAM; g.fillStyle = '#FFFFFF';
+    var pre = '월 약 ';
+    g.fillText(pre, L, 424);
+    var preW = g.measureText(pre).width;
+    var fig = m.low + '만 ~ ' + m.high + '만원대';
+    qFitFont(g, fig, innerW - preW - 8, 68, 900, FAM);
+    g.fillStyle = '#E2C58A';
+    g.fillText(fig, L + preW, 424);
+    g.font = '600 23px ' + FAM; g.fillStyle = 'rgba(226,232,244,0.55)';
+    g.fillText('참고용 예상 범위 · 실제 견적은 심사·당월 프로모션·지역에 따라 달라집니다', L, 478);
+
+    // 스펙 카드
+    var cardX = L, cardY = 514, cardW = innerW;
+
+    var optText = car.trim ? (car.optNames.length ? car.optNames.join(', ') + ' (+' + DSP.fmtWon(car.optTotal) + ')' : '없음') : '직접 입력';
+    var upText;
+    if (up.type === 'none') upText = '무보증 0% · 초기 현금 0원';
+    else if (up.type === 'prepay') upText = DSP.UPFRONT_LABEL[state.upfront] + ' · ' + fmt(m.initial) + '만원 (환급 없음)';
+    else upText = DSP.UPFRONT_LABEL[state.upfront] + ' · ' + fmt(m.initial) + '만원 (만기 환급)';
+
+    var specRows = [
+      ['상품 유형', DSP.PRODUCT_LABEL[state.productType]],
+      ['차종', car.name],
+      ['유종 · 트림', (car.lineup ? car.lineup + ' · ' : '') + (car.trim || '직접 입력')],
+      ['선택 옵션', optText],
+      ['기본 차량가', fmt(m.P - (car.optTotal || 0)) + '만원'],
+      ['옵션가', (car.optTotal > 0 ? '+' + DSP.fmtWon(car.optTotal) : '0원')],
+      ['차량가 합계', fmt(m.P) + '만원'],
+      ['계약 기간 · 약정거리', m.term + '개월 · ' + DSP.MILEAGE_LABEL[state.mileage]],
+      ['초기 비용', upText],
+      ['고객 유형', DSP.CUSTOMER_LABEL[state.customerType]]
+    ];
+    if (m.car.origin === 'imported') {
+      if (m.discount > 0) {
+        specRows.splice(7, 0, ['예상 프로모션 할인', '-' + fmt(m.discount) + '만원'], ['실적용 차량가', fmt(Math.round(m.effectiveP)) + '만원']);
+      } else {
+        specRows.splice(7, 0, ['할인', '이달 프로모션 할인 별도 확인']);
+      }
+    } else if (m.car.origin === 'domestic') {
+      if (state.carShip === 'dealer') {
+        specRows.splice(7, 0, ['출고 기준', '대리점 출고 (제조사 확인 후 입력' + (m.discount > 0 ? ' · -' + fmt(m.discount) + '만원' : '') + ')']);
+        if (m.discount > 0) specRows.splice(8, 0, ['실적용 차량가', fmt(Math.round(m.effectiveP)) + '만원']);
+      } else {
+        specRows.splice(7, 0, ['출고 기준', '특판 출고 (자동 할인 적용 · 상담 확인)']);
+      }
+    }
+    var dropPng = DSP.dropText(state);
+    if (dropPng) specRows.push(['탁송지(선택)', dropPng]);
+    var rowH = specRows.length > 12 ? 34 : (specRows.length > 10 ? 37 : 42);
+    var cardH = specRows.length * rowH + 26;
+    qRoundRect(g, cardX, cardY, cardW, cardH, 28);
+    g.fillStyle = 'rgba(255,255,255,0.055)'; g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 2; g.stroke();
+    var rowY = cardY + 22 + rowH / 2;
+    for (var i = 0; i < specRows.length; i++) {
+      if (i > 0) {
+        g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(cardX + 28, rowY - rowH / 2 - 1); g.lineTo(cardX + cardW - 28, rowY - rowH / 2 - 1); g.stroke();
+      }
+      g.textAlign = 'left'; g.font = '600 24px ' + FAM; g.fillStyle = '#8FA0BC';
+      g.fillText(specRows[i][0], cardX + 30, rowY);
+      var hi = (i === 6);
+      var vTxt = qEllipsis(g, specRows[i][1], 470);
+      qFitFont(g, vTxt, 470, hi ? 27 : 25, hi ? '800' : '700', FAM);
+      g.fillStyle = hi ? '#E2C58A' : '#FFFFFF';
+      g.textAlign = 'right';
+      g.fillText(qEllipsis(g, vTxt, 470), cardX + cardW - 30, rowY);
+      g.textAlign = 'left';
+      rowY += rowH;
+    }
+
+    // 반납 vs 인수 4칸
+    var gx = L, gy = 1000, gap = 16, gw = (innerW - gap) / 2, gh = 112;
+    var boxes = [
+      ['초기 필요 현금', qWon(c.initCash)],
+      ['만기 인수가 (예상)', '약 ' + fmt(m.residualAmt) + '만원'],
+      ['반납 총비용 (예상)', qRange(c.returnLo, c.returnHi)],
+      ['인수 총비용 (예상)', qRange(c.buyLo, c.buyHi)]
+    ];
+    for (var b = 0; b < boxes.length; b++) {
+      var bx = gx + (b % 2) * (gw + gap);
+      var by = gy + Math.floor(b / 2) * (gh + gap);
+      qRoundRect(g, bx, by, gw, gh, 22);
+      g.fillStyle = 'rgba(255,255,255,0.06)'; g.fill();
+      g.strokeStyle = 'rgba(201,164,92,0.34)'; g.lineWidth = 1.5; g.stroke();
+      g.textAlign = 'left'; g.font = '700 21px ' + FAM; g.fillStyle = '#8FA0BC';
+      g.fillText(boxes[b][0], bx + 24, by + 34);
+      qFitFont(g, boxes[b][1], gw - 48, 31, 800, FAM);
+      g.fillStyle = b >= 2 ? '#FFFFFF' : '#E2C58A';
+      g.fillText(qEllipsis(g, boxes[b][1], gw - 48), bx + 24, by + 76);
+    }
+
+    // 면책 · 안내
+    g.textAlign = 'left'; g.font = '600 21px ' + FAM; g.fillStyle = 'rgba(226,232,244,0.60)';
+    g.fillText('※ 모든 금액은 제조사 권장 차량가 기준 계산식에 따른 참고용 예상값입니다.', L, 1272);
+    g.fillText('만기 인수가·반납/인수 조건은 금융사 원본 견적에서 확정됩니다.', L, 1300);
+
+    // 푸터
+    g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(L, 1330); g.lineTo(R, 1330); g.stroke();
+    g.fillStyle = '#E2C58A'; g.font = '800 22px ' + FAM;
+    g.fillText('DSP커뮤니케이션 · 대표 박동수 · 010-9491-9310 · open.kakao.com/o/s1j11ir', L, 1362);
+    g.fillStyle = 'rgba(226,232,244,0.55)'; g.font = '600 19px ' + FAM;
+    g.fillText('여신금융협회 모집인등록번호 10-00014395 · 금융회사 위탁계약 모집인(계약 체결 권한 없음)', L, 1392);
+
+    return cv;
+  }
+
+  function quoteImageFilename() {
+    var m = DSP.compute(state);
+    var nm = (m.car.name || '차종').replace(/[\\/:*?"<>|\s]+/g, '_');
+    var d = new Date();
+    var ds = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    return 'DSP커뮤니케이션_견적서_' + nm + '_' + ds + '.png';
+  }
+  function triggerDownload(url, filename) {
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+  function saveQuoteImage() {
+    try {
+      var cv = buildQuoteCanvas();
+      window.__dspLastQuoteCanvas = cv;
+      var name = quoteImageFilename();
+      if (cv.toBlob) {
+        cv.toBlob(function (blob) {
+          if (!blob) { triggerDownload(cv.toDataURL('image/png'), name); return; }
+          var url = URL.createObjectURL(blob);
+          triggerDownload(url, name);
+          setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+        }, 'image/png');
+      } else {
+        triggerDownload(cv.toDataURL('image/png'), name);
+      }
+      showToast('견적서 이미지를 저장했어요. 카카오톡·문자로 보내보세요.');
+    } catch (e) {
+      showToast('견적서 이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요.');
+    }
+  }
+
+  window.DSPQuote = {
+    summary: quoteCondition,
+    condition: quoteCondition,
+    memo: quoteMemo,
+    costs: function () {
+      var c = costOf(state);
+      return {
+        initCash: c.initCash, residual: c.m.residualAmt,
+        returnLo: c.returnLo, returnHi: c.returnHi, buyLo: c.buyLo, buyHi: c.buyHi,
+        netLo: c.netLo, netHi: c.netHi, low: c.m.low, high: c.m.high, term: c.m.term, P: c.m.P
+      };
+    },
+    renderImage: function () { return buildQuoteCanvas(); }
   };
 
   // ── 현재 섹션 내비 표시 (지원되는 브라우저에서만) ──
@@ -4340,17 +5298,30 @@ var DSP = (function () {
     });
   }
 
+  var MEMO_MARK = '[간편 견적 자동 입력]';
+
   function fillFromQuote(focusField) {
     var q = window.DSPQuote;
-    if (!q || typeof q.summary !== 'function' || !condEl) return false;
-    var text = '';
-    try { text = String(q.summary() || ''); } catch (e) { return false; }
+    var fn = q && (q.condition || q.summary);
+    if (!fn || !condEl) return false;
+    var text = '', memo = '';
+    try {
+      text = String((q.condition || q.summary)() || '');
+      if (typeof q.memo === 'function') memo = String(q.memo() || '');
+    } catch (e) { return false; }
     if (!text) return false;
     condEl.value = text.length > 120 ? text.slice(0, 119) + '…' : text;
     clearError(condEl);
+    if (memoEl && memo) {
+      var cur = memoEl.value || '';
+      var at = cur.indexOf(MEMO_MARK);
+      var mine = (at !== -1 ? cur.slice(0, at) : cur).replace(/\s+$/, '');
+      memoEl.value = (mine ? mine + '\n\n' : '') + memo;
+      clearError(memoEl);
+    }
     if (condHint) {
       condHint.hidden = false;
-      condHint.textContent = '✓ 간편 견적에서 고른 조건을 불러왔습니다. 필요하면 수정하세요.';
+      condHint.textContent = '✓ 간편 견적에서 고른 조건을 불러왔어요. 아래 문의 내용에도 견적 요약을 채워 두었습니다. 필요하면 수정하세요.';
     }
     if (focusField) {
       try {
@@ -4365,6 +5336,23 @@ var DSP = (function () {
   if (loadBtn) {
     loadBtn.addEventListener('click', function () {
       if (!fillFromQuote(true)) toast('견적 조건을 불러오지 못했습니다. 직접 입력해 주세요.');
+    });
+  }
+
+  // '이 견적으로 상담 신청' — 폼 자동 입력 후 #apply 상담 폼으로 부드럽게 이동
+  var applyJumpers = document.querySelectorAll('[data-quote-apply]');
+  for (var j = 0; j < applyJumpers.length; j++) {
+    applyJumpers[j].addEventListener('click', function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (!fillFromQuote(false)) toast('견적 조건을 불러오지 못했습니다. 직접 입력해 주세요.');
+      var target = document.getElementById('apply') || document.getElementById('consult');
+      try {
+        if (target) {
+          var ty = target.getBoundingClientRect().top + window.pageYOffset - 130;
+          window.scrollTo({ top: ty, behavior: 'smooth' });
+        }
+      } catch (e) {}
+      if (condEl) { try { condEl.focus({ preventScroll: true }); } catch (e2) {} }
     });
   }
 

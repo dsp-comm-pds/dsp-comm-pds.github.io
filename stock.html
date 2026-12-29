@@ -115,7 +115,8 @@
   .section{ padding:56px 0 }
   @media (min-width:900px){ .section{ padding:92px 0 } }
   .section-soft{ background:var(--surface) }
-  .section[id], #consult{ scroll-margin-top:calc(var(--header-h) + 10px) }
+  .section[id], #consult, #apply{ scroll-margin-top:calc(var(--header-h) + 10px) }
+  .anchor-jump{ display:block; height:0; scroll-margin-top:calc(var(--header-h) + 10px) }
 
   /* 섹션 머리말 — 좌측 정렬 · 골드 헤어라인 에디토리얼 */
   .s-head{ max-width:660px; margin:0 auto; text-align:center }
@@ -788,7 +789,10 @@
 
   /* 견적 요약 카드 */
   .aside{ min-width:0 }
-  @media (min-width:980px){ .aside{ position:sticky; top:calc(var(--header-h) + 16px) } }
+  @media (min-width:980px){
+    /* 요약 카드가 화면보다 길면 고정하지 않음(하단 버튼까지 스크롤로 닿게) — JS가 높이를 보고 is-sticky 부여 */
+    .aside.is-sticky{ position:sticky; top:calc(var(--header-h) + 16px) }
+  }
   .quote-card{
     background:var(--card); border:1px solid var(--line); border-radius:22px;
     box-shadow:var(--shadow-lg); overflow:hidden; min-width:0;
@@ -848,8 +852,76 @@
     font-variant-numeric:tabular-nums;
   }
   .spec-v.mono{ font-family:var(--mono); letter-spacing:-.01em }
+  .spec-auto{
+    display:inline-block; margin-left:4px; padding:1px 6px; border-radius:999px; vertical-align:1px;
+    font-style:normal; font-size:9.5px; font-weight:800; line-height:1.4; letter-spacing:0;
+    color:var(--gold-deep); background:var(--gold-tint); border:1px solid var(--gold-line);
+  }
   .quote-note{ margin-top:10px; font-size:11px; line-height:1.6; color:var(--muted) }
   .quote-note b{ color:var(--ink-2); font-weight:700 }
+
+  /* ───────── 디디 벤치마크 4종: 총비용 4칸 · 보증금/선납 비교 · 1탭 전환 칩 · 견적서 저장 ───────── */
+  .q-cost{ margin-top:12px; padding:11px 11px 10px; border-radius:14px; background:var(--surface); border:1px solid var(--line); min-width:0 }
+  .q-cost-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; min-width:0 }
+  .q-cost-title{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35 }
+  .q-cost-tag{ flex:none; font-size:9.5px; font-weight:800; color:var(--gold-deep); background:var(--gold-tint); border:1px solid var(--gold-line); border-radius:999px; padding:2px 7px; white-space:nowrap }
+  .q-cost-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  .q-cost-cell{ padding:8px 9px 9px; border-radius:11px; background:var(--card); border:1px solid var(--line); min-width:0 }
+  .q-cost-k{ display:block; font-size:10px; font-weight:700; color:var(--muted); line-height:1.35 }
+  .q-cost-v{ display:block; margin-top:2px; font-family:var(--mono); font-size:clamp(11px, 3.2vw, 13px); font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.35; word-break:normal; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+  .q-cost-sub{ display:block; margin-top:2px; font-size:9.5px; font-weight:600; color:var(--muted-2); line-height:1.4 }
+  .q-cost-note{ margin-top:8px; font-size:10.5px; line-height:1.55; color:var(--muted) }
+  .q-cost-note b{ color:var(--ink-2); font-weight:800 }
+
+  .q-chips{ display:flex; flex-wrap:wrap; gap:5px; margin-top:10px }
+  .q-chip{ display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding:5px 10px; border-radius:999px; border:1.5px solid var(--line-2); background:var(--card); color:var(--ink-2); font-size:11.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; cursor:pointer; transition:transform .1s var(--ease), border-color .15s var(--ease), background .15s var(--ease), color .15s var(--ease) }
+  .q-chip:active{ transform:scale(.98) }
+  .q-chip:hover{ border-color:var(--muted-2) }
+  .q-chip.is-on{ background:var(--navy-950); border-color:var(--navy-950); color:var(--gold-bright) }
+  .q-chip-primary{ border-color:var(--gold-line); background:var(--gold-tint); color:var(--ink) }
+  .q-chip-primary.is-on{ background:var(--navy-950); border-color:var(--navy-950); color:var(--gold-bright) }
+
+  .q-term{ margin-top:7px; padding:10px; border-radius:13px; background:var(--surface); border:1px solid var(--line) }
+  .q-term-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:7px; min-width:0 }
+  .q-term-title{ font-size:11.5px; font-weight:800; color:var(--ink) }
+  .q-term-sub{ font-size:9.5px; color:var(--muted-2); white-space:nowrap }
+  .q-term-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px }
+  .q-term-col{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:1px; width:100%; min-width:0; padding:9px 7px 8px; border-radius:11px; border:1.5px solid var(--line-2); background:var(--card); text-align:left; cursor:pointer; transition:border-color .15s var(--ease), background .15s var(--ease) }
+  .q-term-col:hover{ border-color:var(--muted-2) }
+  .q-term-col.is-cur{ border-color:var(--gold); background:var(--gold-tint) }
+  .q-term-t{ font-size:11.5px; font-weight:800; color:var(--ink); line-height:1.3 }
+  .q-term-m{ font-family:var(--mono); font-size:11px; font-weight:800; color:var(--ink); letter-spacing:-.04em; line-height:1.35; white-space:nowrap }
+  .q-term-s{ font-size:9.5px; font-weight:600; color:var(--muted); line-height:1.35; letter-spacing:-.02em; white-space:nowrap }
+
+  .q-dep{ margin-top:10px; padding:10px; border-radius:14px; background:var(--surface); border:1px solid var(--line) }
+  .q-dep-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:2px; min-width:0 }
+  .q-dep-title{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink) }
+  .q-dep-sub{ font-size:9.5px; color:var(--muted-2); white-space:nowrap }
+  .q-dep-row{ margin-top:7px; padding:9px 10px; border-radius:12px; background:var(--card); border:1.5px solid var(--line); transition:border-color .15s var(--ease) }
+  .q-dep-row.is-cur{ border-color:var(--gold); box-shadow:0 0 0 2px rgba(201,164,92,.14) }
+  .q-dep-top{ display:flex; align-items:center; justify-content:space-between; gap:8px }
+  .q-dep-name{ display:flex; align-items:center; gap:5px; min-width:0; font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35 }
+  .q-dep-now{ flex:none; padding:1px 6px; border-radius:999px; background:var(--navy-950); color:var(--gold-bright); font-size:8.5px; font-weight:800; line-height:1.5 }
+  .q-dep-apply{ flex:none; min-height:30px; padding:4px 11px; border-radius:9px; border:1.5px solid var(--navy-950); background:var(--navy-950); color:var(--gold-bright); font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer; transition:transform .1s var(--ease), filter .15s var(--ease) }
+  .q-dep-apply:active{ transform:scale(.98) }
+  .q-dep-apply:hover{ filter:brightness(1.2) }
+  .q-dep-row.is-cur .q-dep-apply{ background:var(--card); color:var(--muted); border-color:var(--line-2); pointer-events:none }
+  .q-dep-stats{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px 8px; margin-top:6px }
+  .q-dep-stat{ min-width:0 }
+  .q-dep-stat span{ display:block; font-size:9.5px; font-weight:600; color:var(--muted); line-height:1.35 }
+  .q-dep-stat b{ display:block; font-family:var(--mono); font-size:11px; font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.4; white-space:nowrap }
+  .q-dep-total{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-top:7px; padding-top:6px; border-top:1px dashed var(--line) }
+  .q-dep-total span{ flex:none; font-size:10.5px; font-weight:700; color:var(--muted) }
+  .q-dep-total b{ min-width:0; text-align:right; font-family:var(--mono); font-size:12px; font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.35; font-variant-numeric:tabular-nums }
+
+  .btn-gold{
+    background:linear-gradient(180deg,#EBD6A8 0%, #C9A45C 54%, #B28A42 100%); color:var(--navy-950); border-color:#9C7A3A;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.58), inset 0 -2px 0 rgba(90,63,15,.42), 0 14px 24px -16px rgba(138,106,47,.75), 0 1px 2px rgba(0,0,0,.15);
+  }
+  .btn-gold:hover{ filter:brightness(1.04) }
+  .btn-gold:active{ filter:brightness(.97); box-shadow:inset 0 1px 0 rgba(255,255,255,.42), inset 0 -1px 0 rgba(124,89,27,.44), 0 5px 12px -9px rgba(201,164,92,.70) }
+  .btn-gold svg{ color:var(--navy-950) }
+  .btn-save-img svg{ color:var(--gold-deep) }
   .consult-flow{
     display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px;
     margin-top:12px; padding:9px 11px; border-radius:11px;
@@ -1245,6 +1317,57 @@
     border:1px solid var(--gold-line);
   }
   @media (min-width:640px){ .trim-panel{ padding:16px 16px } }
+  /* 실시간 금액 바 — 트림·옵션 선택 중에도 차량가 · 옵션가 · 합계를 항상 표시 */
+  .tp-live{
+    position:sticky; top:calc(var(--header-h, 132px) + 6px); z-index:4;
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    margin:0 0 12px; border-radius:13px; overflow:hidden;
+    background:linear-gradient(160deg, #16274A 0%, #0B1426 80%);
+    border:1px solid rgba(201,164,92,.42);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 10px 20px -14px rgba(11,20,38,.65);
+  }
+  .tp-live-cell{
+    display:flex; flex-direction:column; gap:2px; min-width:0;
+    padding:8px 6px 9px; border-right:1px solid rgba(255,255,255,.10);
+  }
+  @media (min-width:640px){ .tp-live-cell{ padding:10px 12px 11px } }
+  .tp-live-cell:last-of-type{ border-right:0 }
+  .tp-live-k{
+    font-size:10px; font-weight:800; letter-spacing:.02em; line-height:1.3;
+    color:rgba(226,232,244,.64); white-space:nowrap;
+  }
+  .tp-live-v{
+    font-family:var(--mono); font-size:clamp(12px, 3.4vw, 15px); font-weight:800; letter-spacing:-.03em;
+    line-height:1.28; color:#f4f6fa; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    font-variant-numeric:tabular-nums;
+  }
+  .tp-live-total{ background:linear-gradient(160deg, rgba(201,164,92,.20) 0%, rgba(201,164,92,.05) 100%) }
+  .tp-live-total .tp-live-k{ color:var(--gold-bright) }
+  .tp-live-total .tp-live-v{ color:var(--gold-bright); font-size:clamp(13px, 3.8vw, 16.5px) }
+  .tp-live-foot{
+    grid-column:1 / -1; padding:5px 9px; border-top:1px solid rgba(255,255,255,.08);
+    background:rgba(0,0,0,.20); font-size:9.5px; font-weight:700; line-height:1.4;
+    color:rgba(230,205,154,.88); letter-spacing:-.01em; text-align:center;
+  }
+  /* 수입차 예상 프로모션 할인 입력 (수입차 선택 시에만 노출) */
+  .disc-box{ margin:-2px 0 12px; padding:11px 11px 10px; border-radius:13px; background:var(--card); border:1px solid var(--gold-line); box-shadow:var(--shadow-sm); min-width:0 }
+  .disc-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; min-width:0 }
+  .disc-title{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35 }
+  .disc-title small{ margin-left:4px; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:0 }
+  .disc-now{ flex:none; padding:2px 8px; border-radius:999px; background:var(--navy-950); color:var(--gold-bright); font-family:var(--mono); font-size:11px; font-weight:800; letter-spacing:-.02em; white-space:nowrap }
+  .disc-row{ display:flex; flex-direction:column; gap:6px; min-width:0 }
+  .disc-chips{ display:flex; flex-wrap:wrap; gap:5px; min-width:0 }
+  .disc-chip{ flex:1 1 0; min-width:44px; min-height:38px; padding:5px 8px; border-radius:10px; border:1.5px solid var(--line-2); background:var(--surface); color:var(--ink-2); font-family:var(--mono); font-size:12.5px; font-weight:800; letter-spacing:-.02em; cursor:pointer; transition:background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .1s var(--ease) }
+  .disc-chip:active{ transform:scale(.97) }
+  .disc-chip:hover{ border-color:var(--muted-2) }
+  .disc-chip.is-on{ background:var(--navy-950); border-color:var(--navy-950); color:var(--gold-bright) }
+  .disc-input-wrap{ display:flex; align-items:center; gap:6px; min-height:42px; padding:0 10px; border-radius:10px; border:1.5px solid var(--line-2); background:var(--card); min-width:0 }
+  .disc-input-wrap:focus-within{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,164,92,.20) }
+  .disc-input-k{ flex:none; font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap }
+  .disc-input-wrap input{ flex:1 1 auto; width:100%; min-width:0; height:36px; padding:0; border:0; outline:0; background:transparent; color:var(--ink); font-family:var(--mono); font-size:14px; font-weight:800; text-align:right; letter-spacing:-.02em }
+  .disc-input-wrap input::placeholder{ color:var(--muted-2); font-weight:600 }
+  .disc-unit{ flex:none; font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap }
+  .disc-note{ margin-top:8px; font-size:10.5px; line-height:1.55; color:var(--muted) }
   .tp-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; min-width:0 }
   .tp-title{ font-size:13.5px; font-weight:800; letter-spacing:-.01em }
   .tp-count{
@@ -1311,9 +1434,104 @@
     background:linear-gradient(160deg, #16274A 0%, #0B1426 80%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 8px 16px -12px rgba(11,20,38,.6);
   }
-  .tp-sum span{ font-size:11px; font-weight:600; line-height:1.45; color:rgba(226,232,244,.78) }
-  .tp-sum b{ margin-left:auto; font-family:var(--mono); font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--gold-bright) }
+  .tp-sum .tp-sum-eq{ flex:1 1 auto; min-width:0; font-size:10.5px; font-weight:600; line-height:1.45; color:rgba(226,232,244,.78) }
+  .tp-sum b{ flex:none; margin-left:auto; font-family:var(--mono); font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--gold-bright); white-space:nowrap }
   .tp-note{ margin:8px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted-2) }
+  .spec-row[hidden]{ display:none }
+
+  /* ───────── 엔진·유종 선택 칩 (라인업 2개 이상 차종) ───────── */
+  .tp-lineups{
+    margin:0 0 10px; padding:10px 11px 11px; border-radius:13px; min-width:0;
+    background:var(--card); border:1px solid var(--gold-line);
+  }
+  .tp-lineups-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; min-width:0 }
+  .lu-row{ display:flex; flex-wrap:wrap; gap:6px }
+  .lu-chip{ position:relative; display:block; cursor:pointer; min-width:0 }
+  .lu-chip input{ position:absolute; width:1px; height:1px; margin:0; opacity:0; pointer-events:none }
+  .lu-box{
+    display:flex; flex-direction:column; align-items:flex-start; gap:1px; min-height:44px; padding:7px 11px 7px;
+    border-radius:11px; border:1.5px solid var(--line-2); background:var(--card); color:var(--ink);
+    transition:background .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease), transform .1s var(--ease);
+  }
+  .lu-chip:hover .lu-box{ border-color:var(--muted-2) }
+  .lu-chip input:active + .lu-box{ transform:scale(.985) }
+  .lu-chip input:checked + .lu-box{
+    background:var(--navy-950); border-color:var(--navy-950); color:var(--btn-ink);
+    box-shadow:0 10px 18px -14px rgba(11,20,38,.6);
+  }
+  .lu-chip input:focus-visible + .lu-box{ outline:2px solid var(--gold); outline-offset:2px }
+  .lu-name{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; white-space:nowrap }
+  .lu-price{ font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:-.02em; line-height:1.3; color:var(--muted); white-space:nowrap }
+  .lu-chip input:checked + .lu-box .lu-price{ color:var(--gold-bright) }
+
+  /* 유종 요약(차종 카드 보조) · 상담 남기기 링크 */
+  .car-fuels{ font-size:10px; font-weight:700; letter-spacing:-.01em; color:var(--gold-deep); line-height:1.35 }
+  .car-sub{ font-size:10.5px; color:var(--muted-2); line-height:1.4 }
+  .car-more{ margin:11px 0 0; font-size:11.5px; line-height:1.5; color:var(--muted); text-align:right }
+  .car-more a{ color:var(--gold-deep); font-weight:800; text-decoration:underline; text-underline-offset:2px; white-space:nowrap }
+  .tp-more{
+    margin:10px 0 0; padding-top:9px; border-top:1px dashed var(--line);
+    font-size:11.5px; line-height:1.5; color:var(--muted); text-align:center;
+  }
+  .tp-more a{ color:var(--gold-deep); font-weight:800; text-decoration:underline; text-underline-offset:2px; white-space:nowrap }
+
+  /* 검색 결과 없음 — 상담 안내 카드 */
+  .ce-title{ margin:0 0 3px; font-size:14px; font-weight:800; letter-spacing:-.02em; line-height:1.4; color:var(--ink) }
+  .ce-sub{ margin:0 0 11px; font-size:12px; line-height:1.6; color:var(--muted) }
+  .ce-sub b{ color:var(--ink-2); font-weight:800 }
+  .ce-btns{ display:flex; gap:7px; flex-wrap:wrap; margin:0 0 10px }
+  .ce-btn{
+    flex:1 1 132px; display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:9px 12px;
+    border-radius:11px; font-size:13px; font-weight:800; letter-spacing:-.02em; text-align:center;
+  }
+  .ce-primary{ background:var(--navy-950); border:1.5px solid var(--navy-950); color:var(--btn-ink) }
+  .ce-kakao{ background:#FEE500; border:1.5px solid #E6CF00; color:#191919 }
+  .ce-hint{ margin:0; font-size:11.5px; line-height:1.55; color:var(--muted-2) }
+  .ce-hint b{ color:var(--ink-2); font-weight:800 }
+
+  /* ───────── 차종 검색 · 브랜드 하위 필터 ───────── */
+  .car-search{ position:relative; display:flex; align-items:center; margin:0 0 10px; min-width:0; }
+  .car-search > svg{ position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
+  .car-search input{
+    width:100%; min-width:0; height:46px; padding:0 42px 0 38px; border-radius:12px;
+    border:1.5px solid var(--line-2); background:var(--card); color:var(--ink);
+    font-family:var(--ui); font-size:15px; font-weight:600; outline:none;
+    -webkit-appearance:none; appearance:none;
+  }
+  .car-search input::placeholder{ color:var(--muted-2); font-weight:400; font-size:13.5px; }
+  .car-search input:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,164,92,.22); }
+  .car-search input::-webkit-search-cancel-button,
+  .car-search input::-webkit-search-decoration{ -webkit-appearance:none; display:none; }
+  .car-search-clear{
+    position:absolute; right:8px; top:50%; transform:translateY(-50%);
+    width:30px; height:30px; border-radius:50%; border:0; cursor:pointer;
+    background:var(--surface); color:var(--muted); display:grid; place-items:center;
+  }
+  .car-search-clear[hidden]{ display:none }
+  .car-subfilter{
+    display:flex; align-items:center; gap:6px; margin:-4px 0 12px; padding:1px 0 2px;
+    overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .car-subfilter[hidden]{ display:none }
+  .car-subfilter::-webkit-scrollbar{ display:none }
+  .f-tab.f-sub{ min-height:32px; padding:4px 11px; font-size:12px; border-radius:10px; gap:4px; }
+  .f-tab.f-sub .f-count{ font-size:9.5px; padding:0 5px; line-height:1.6 }
+  .car-empty{
+    margin:0; padding:16px 14px; border-radius:12px; background:var(--surface);
+    border:1px dashed var(--line-2); font-size:12.5px; line-height:1.65; color:var(--muted);
+  }
+  .car-empty b{ color:var(--ink-2); font-weight:800 }
+  .car-empty + .car-group{ margin-top:14px; padding-top:13px; border-top:1px dashed var(--line) }
+
+  /* ───────── 간편견적 진입 첫 화면(모바일): 01 상품 → 02 차종·옵션 바로 보이게 ───────── */
+  @media (max-width:719px){
+    .quote-sec{ padding-top:18px; }
+    .quote-sec .s-head{ display:none; }
+    .quote-layout{ margin-top:0; }
+    #productDiff{ display:none; }
+    .quote-sec .block{ padding:14px 13px; border-radius:16px; }
+    .quote-sec .block-head{ margin-bottom:10px; }
+  }
 
 
   /* ══════════════════════════════════════════════════════════
@@ -1645,7 +1863,7 @@
     <div class="wrap">
       <div class="hero-in">
         <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>오늘의 선구매 즉시출고 — 전 차종</p>
-        <h1 id="hero-title">오늘 확인한 전 차종<br><span class="hero-gold">선구매 재고 <span id="stock-hero-total">60,035</span>대</span></h1>
+        <h1 id="hero-title">오늘 확인한 전 차종<br><span class="hero-gold">선구매 재고 <span id="stock-hero-total">58,439</span>대</span></h1>
         <p class="hero-sub">
           캐피탈·렌터카사가 미리 확보해 둔 선구매 차량을 매일 확인해 정리합니다.
           오늘 확인된 차종별 매물의 <strong>트림·차량가·남은 대수</strong>를 한눈에 보세요.
@@ -1678,17 +1896,17 @@
   <section class="stock-today" id="stock-today" aria-label="오늘의 선구매 즉시출고 재고 요약">
     <div class="wrap">
       <div class="stock-ts-row">
-        <p class="stock-ts" id="stock-updated">2026.12.29 (화) 09:33 기준</p>
+        <p class="stock-ts" id="stock-updated">2026.12.29 (화) 13:33 기준</p>
         <span class="stock-ts-more">매일 갱신</span>
       </div>
       <div class="stat-grid cols-4">
         <div class="stat is-total">
           <span class="stat-k">전체 선구매 재고</span>
-          <strong class="stat-v"><span id="stock-total-all">60,035</span><small>대</small></strong>
+          <strong class="stat-v"><span id="stock-total-all">58,439</span><small>대</small></strong>
         </div>
         <div class="stat">
           <span class="stat-k">확인된 매물</span>
-          <strong class="stat-v"><span id="stock-total-listings">11,364</span><small>건</small></strong>
+          <strong class="stat-v"><span id="stock-total-listings">11,329</span><small>건</small></strong>
         </div>
         <div class="stat">
           <span class="stat-k">브랜드</span>
@@ -1696,7 +1914,7 @@
         </div>
         <div class="stat">
           <span class="stat-k">차종</span>
-          <strong class="stat-v"><span id="stock-total-models">89</span><small>개</small></strong>
+          <strong class="stat-v"><span id="stock-total-models">88</span><small>개</small></strong>
         </div>
       </div>
     </div>
@@ -1733,30 +1951,30 @@
       <div class="s-head">
         <p class="s-kicker">BRANDS</p>
         <h2 class="s-title" id="brands-title">브랜드별 선구매 재고</h2>
-        <p class="s-lead">오늘 확인된 <b>15개 브랜드 · 89개 차종</b> 재고를 대수 순으로 정리했습니다.</p>
+        <p class="s-lead">오늘 확인된 <b>15개 브랜드 · 88개 차종</b> 재고를 대수 순으로 정리했습니다.</p>
       </div>
       <div class="brand-grid">
         <div class="brand-card r1">
           <span class="bc-top"><span class="bc-rank">1</span><span class="bc-name">현대</span></span>
-          <strong class="bc-qty">29,500<small>대</small></strong>
-          <span class="bc-models">27개 차종</span>
+          <strong class="bc-qty">28,136<small>대</small></strong>
+          <span class="bc-models">26개 차종</span>
           <span class="bc-bar" aria-hidden="true"><i style="width:100.0%"></i></span>
         </div>
         <div class="brand-card r2">
           <span class="bc-top"><span class="bc-rank">2</span><span class="bc-name">기아</span></span>
-          <strong class="bc-qty">21,750<small>대</small></strong>
+          <strong class="bc-qty">21,676<small>대</small></strong>
           <span class="bc-models">20개 차종</span>
-          <span class="bc-bar" aria-hidden="true"><i style="width:73.7%"></i></span>
+          <span class="bc-bar" aria-hidden="true"><i style="width:77.0%"></i></span>
         </div>
         <div class="brand-card r3">
           <span class="bc-top"><span class="bc-rank">3</span><span class="bc-name">제네시스</span></span>
-          <strong class="bc-qty">8,063<small>대</small></strong>
+          <strong class="bc-qty">7,904<small>대</small></strong>
           <span class="bc-models">9개 차종</span>
-          <span class="bc-bar" aria-hidden="true"><i style="width:27.3%"></i></span>
+          <span class="bc-bar" aria-hidden="true"><i style="width:28.1%"></i></span>
         </div>
         <div class="brand-card r4">
           <span class="bc-top"><span class="bc-rank">4</span><span class="bc-name">테슬라</span></span>
-          <strong class="bc-qty">372<small>대</small></strong>
+          <strong class="bc-qty">373<small>대</small></strong>
           <span class="bc-models">2개 차종</span>
           <span class="bc-bar" aria-hidden="true"><i style="width:1.3%"></i></span>
         </div>
@@ -1842,122 +2060,122 @@
         <li class="top-item" data-brand="기아" data-model="카니발" tabindex="0" role="button" aria-label="기아 카니발 상세 재고 보기">
           <span class="top-rank">1</span>
           <span class="top-name"><span class="top-brand">기아</span>카니발</span>
-          <span class="top-qty">6,806<small>대</small></span>
+          <span class="top-qty">6,851<small>대</small></span>
           <span class="top-bar" aria-hidden="true"><i style="width:100.0%"></i></span>
         </li>
         <li class="top-item" data-brand="현대" data-model="그랜저" tabindex="0" role="button" aria-label="현대 그랜저 상세 재고 보기">
           <span class="top-rank">2</span>
           <span class="top-name"><span class="top-brand">현대</span>그랜저</span>
-          <span class="top-qty">5,235<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:76.9%"></i></span>
+          <span class="top-qty">4,794<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:70.0%"></i></span>
         </li>
         <li class="top-item" data-brand="제네시스" data-model="G80" tabindex="0" role="button" aria-label="제네시스 G80 상세 재고 보기">
           <span class="top-rank">3</span>
           <span class="top-name"><span class="top-brand">제네시스</span>G80</span>
-          <span class="top-qty">3,807<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:55.9%"></i></span>
-        </li>
-        <li class="top-item" data-brand="현대" data-model="쏘나타 디 엣지" tabindex="0" role="button" aria-label="현대 쏘나타 디 엣지 상세 재고 보기">
-          <span class="top-rank">4</span>
-          <span class="top-name"><span class="top-brand">현대</span>쏘나타 디 엣지</span>
-          <span class="top-qty">3,608<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:53.0%"></i></span>
+          <span class="top-qty">3,601<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:52.6%"></i></span>
         </li>
         <li class="top-item" data-brand="현대" data-model="팰리세이드" tabindex="0" role="button" aria-label="현대 팰리세이드 상세 재고 보기">
-          <span class="top-rank">5</span>
+          <span class="top-rank">4</span>
           <span class="top-name"><span class="top-brand">현대</span>팰리세이드</span>
-          <span class="top-qty">3,419<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:50.2%"></i></span>
+          <span class="top-qty">3,363<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:49.1%"></i></span>
+        </li>
+        <li class="top-item" data-brand="현대" data-model="쏘나타 디 엣지" tabindex="0" role="button" aria-label="현대 쏘나타 디 엣지 상세 재고 보기">
+          <span class="top-rank">5</span>
+          <span class="top-name"><span class="top-brand">현대</span>쏘나타 디 엣지</span>
+          <span class="top-qty">3,281<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:47.9%"></i></span>
         </li>
         <li class="top-item" data-brand="현대" data-model="디 올 뉴 아반떼" tabindex="0" role="button" aria-label="현대 디 올 뉴 아반떼 상세 재고 보기">
           <span class="top-rank">6</span>
           <span class="top-name"><span class="top-brand">현대</span>디 올 뉴 아반떼</span>
-          <span class="top-qty">3,381<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:49.7%"></i></span>
+          <span class="top-qty">3,140<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:45.8%"></i></span>
         </li>
         <li class="top-item" data-brand="기아" data-model="봉고 3" tabindex="0" role="button" aria-label="기아 봉고 3 상세 재고 보기">
           <span class="top-rank">7</span>
           <span class="top-name"><span class="top-brand">기아</span>봉고 3</span>
           <span class="top-qty">2,810<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:41.3%"></i></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:41.0%"></i></span>
         </li>
         <li class="top-item" data-brand="현대" data-model="스타리아" tabindex="0" role="button" aria-label="현대 스타리아 상세 재고 보기">
           <span class="top-rank">8</span>
           <span class="top-name"><span class="top-brand">현대</span>스타리아</span>
-          <span class="top-qty">2,632<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:38.7%"></i></span>
+          <span class="top-qty">2,625<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:38.3%"></i></span>
         </li>
         <li class="top-item" data-brand="기아" data-model="K5" tabindex="0" role="button" aria-label="기아 K5 상세 재고 보기">
           <span class="top-rank">9</span>
           <span class="top-name"><span class="top-brand">기아</span>K5</span>
           <span class="top-qty">2,418<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:35.5%"></i></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:35.3%"></i></span>
         </li>
         <li class="top-item" data-brand="제네시스" data-model="GV70" tabindex="0" role="button" aria-label="제네시스 GV70 상세 재고 보기">
           <span class="top-rank">10</span>
           <span class="top-name"><span class="top-brand">제네시스</span>GV70</span>
-          <span class="top-qty">2,318<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:34.1%"></i></span>
-        </li>
-        <li class="top-item" data-brand="현대" data-model="파비스" tabindex="0" role="button" aria-label="현대 파비스 상세 재고 보기">
-          <span class="top-rank">11</span>
-          <span class="top-name"><span class="top-brand">현대</span>파비스</span>
-          <span class="top-qty">2,037<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:29.9%"></i></span>
-        </li>
-        <li class="top-item" data-brand="기아" data-model="니로" tabindex="0" role="button" aria-label="기아 니로 상세 재고 보기">
-          <span class="top-rank">12</span>
-          <span class="top-name"><span class="top-brand">기아</span>니로</span>
-          <span class="top-qty">1,654<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:24.3%"></i></span>
+          <span class="top-qty">2,324<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:33.9%"></i></span>
         </li>
         <li class="top-item" data-brand="기아" data-model="쏘렌토" tabindex="0" role="button" aria-label="기아 쏘렌토 상세 재고 보기">
-          <span class="top-rank">13</span>
+          <span class="top-rank">11</span>
           <span class="top-name"><span class="top-brand">기아</span>쏘렌토</span>
-          <span class="top-qty">1,653<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:24.3%"></i></span>
+          <span class="top-qty">1,781<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:26.0%"></i></span>
+        </li>
+        <li class="top-item" data-brand="현대" data-model="파비스" tabindex="0" role="button" aria-label="현대 파비스 상세 재고 보기">
+          <span class="top-rank">12</span>
+          <span class="top-name"><span class="top-brand">현대</span>파비스</span>
+          <span class="top-qty">1,698<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:24.8%"></i></span>
+        </li>
+        <li class="top-item" data-brand="기아" data-model="니로" tabindex="0" role="button" aria-label="기아 니로 상세 재고 보기">
+          <span class="top-rank">13</span>
+          <span class="top-name"><span class="top-brand">기아</span>니로</span>
+          <span class="top-qty">1,654<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:24.1%"></i></span>
         </li>
         <li class="top-item" data-brand="기아" data-model="K8" tabindex="0" role="button" aria-label="기아 K8 상세 재고 보기">
           <span class="top-rank">14</span>
           <span class="top-name"><span class="top-brand">기아</span>K8</span>
           <span class="top-qty">1,427<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:21.0%"></i></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:20.8%"></i></span>
         </li>
-        <li class="top-item" data-brand="현대" data-model="아이오닉 5" tabindex="0" role="button" aria-label="현대 아이오닉 5 상세 재고 보기">
+        <li class="top-item" data-brand="현대" data-model="아이오닉 9" tabindex="0" role="button" aria-label="현대 아이오닉 9 상세 재고 보기">
           <span class="top-rank">15</span>
-          <span class="top-name"><span class="top-brand">현대</span>아이오닉 5</span>
-          <span class="top-qty">1,222<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:18.0%"></i></span>
+          <span class="top-name"><span class="top-brand">현대</span>아이오닉 9</span>
+          <span class="top-qty">1,268<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:18.5%"></i></span>
         </li>
         <li class="top-item" data-brand="제네시스" data-model="GV80" tabindex="0" role="button" aria-label="제네시스 GV80 상세 재고 보기">
           <span class="top-rank">16</span>
           <span class="top-name"><span class="top-brand">제네시스</span>GV80</span>
-          <span class="top-qty">1,154<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:17.0%"></i></span>
+          <span class="top-qty">1,222<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:17.8%"></i></span>
         </li>
-        <li class="top-item" data-brand="현대" data-model="아이오닉 9" tabindex="0" role="button" aria-label="현대 아이오닉 9 상세 재고 보기">
+        <li class="top-item" data-brand="현대" data-model="아이오닉 5" tabindex="0" role="button" aria-label="현대 아이오닉 5 상세 재고 보기">
           <span class="top-rank">17</span>
-          <span class="top-name"><span class="top-brand">현대</span>아이오닉 9</span>
-          <span class="top-qty">1,144<small>대</small></span>
+          <span class="top-name"><span class="top-brand">현대</span>아이오닉 5</span>
+          <span class="top-qty">1,151<small>대</small></span>
           <span class="top-bar" aria-hidden="true"><i style="width:16.8%"></i></span>
         </li>
-        <li class="top-item" data-brand="기아" data-model="EV3" tabindex="0" role="button" aria-label="기아 EV3 상세 재고 보기">
-          <span class="top-rank">18</span>
-          <span class="top-name"><span class="top-brand">기아</span>EV3</span>
-          <span class="top-qty">1,095<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:16.1%"></i></span>
-        </li>
         <li class="top-item" data-brand="현대" data-model="디 올 뉴 투싼" tabindex="0" role="button" aria-label="현대 디 올 뉴 투싼 상세 재고 보기">
-          <span class="top-rank">19</span>
+          <span class="top-rank">18</span>
           <span class="top-name"><span class="top-brand">현대</span>디 올 뉴 투싼</span>
-          <span class="top-qty">967<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:14.2%"></i></span>
+          <span class="top-qty">951<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:13.9%"></i></span>
         </li>
         <li class="top-item" data-brand="현대" data-model="넥쏘" tabindex="0" role="button" aria-label="현대 넥쏘 상세 재고 보기">
-          <span class="top-rank">20</span>
+          <span class="top-rank">19</span>
           <span class="top-name"><span class="top-brand">현대</span>넥쏘</span>
-          <span class="top-qty">944<small>대</small></span>
-          <span class="top-bar" aria-hidden="true"><i style="width:13.9%"></i></span>
+          <span class="top-qty">946<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:13.8%"></i></span>
+        </li>
+        <li class="top-item" data-brand="현대" data-model="아이오닉 6" tabindex="0" role="button" aria-label="현대 아이오닉 6 상세 재고 보기">
+          <span class="top-rank">20</span>
+          <span class="top-name"><span class="top-brand">현대</span>아이오닉 6</span>
+          <span class="top-qty">924<small>대</small></span>
+          <span class="top-bar" aria-hidden="true"><i style="width:13.5%"></i></span>
         </li>
       </ol>
     </div>
@@ -1968,119 +2186,119 @@
     <div class="wrap">
       <div class="s-head">
         <p class="s-kicker">ALL MODELS</p>
-        <h2 class="s-title" id="all-title">전체 차종 89개</h2>
+        <h2 class="s-title" id="all-title">전체 차종 88개</h2>
         <p class="s-lead">브랜드별로 접어 두었습니다. 브랜드를 누른 뒤 차종을 누르면 <b>라인업·트림별 상세 재고</b>가 펼쳐집니다. 차종 이름은 위쪽 <b>검색창</b>에서도 바로 찾을 수 있습니다.</p>
       </div>
       <div class="acc-list" id="allModelsList">
       <details class="acc-item">
         <summary>
           <span class="acc-rank">1</span>
-          <span class="acc-name">현대 <small>27개 차종</small></span>
-          <span class="acc-qty">29,500<small>대</small></span>
+          <span class="acc-name">현대 <small>26개 차종</small></span>
+          <span class="acc-qty">28,136<small>대</small></span>
           <span class="acc-sign" aria-hidden="true"></span>
         </summary>
         <div class="acc-body">
           <div class="model-chips">
-<details class="model-chip md-item"><summary><b>그랜저</b><span>5,235대</span></summary>
+<details class="model-chip md-item"><summary><b>그랜저</b><span>4,794대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>5,235대</b> · 매물 518건 · 차량가 3,105만~8,474만원 · 가격 문의 102건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드</span><b>4,537대</b></div><ul class="md-trims"><li><span>캘리그래피</span><b>2,072대</b></li><li><span>익스클루시브</span><b>1,589대</b></li><li><span>프리미엄</span><b>394대</b></li><li><span>블랙 잉크</span><b>199대</b></li><li class="is-muted"><span>트림 미표기</span><b>283대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 2.5</span><b>306대</b></div><ul class="md-trims"><li><span>익스클루시브</span><b>200대</b></li><li><span>캘리그래피</span><b>32대</b></li><li><span>프리미엄</span><b>3대</b></li><li class="is-muted"><span>트림 미표기</span><b>71대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 3.5</span><b>16대</b></div><ul class="md-trims"><li><span>캘리그래피 2WD</span><b>5대</b></li><li><span>블랙 잉크 2WD</span><b>4대</b></li><li><span>익스클루시브 2WD</span><b>2대</b></li><li><span>캘리그래피 AWD</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>4대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 LPG 3.5 (일반판매용)</span><b>2대</b></div><ul class="md-trims"><li><span>프리미엄</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>374대</b></div></div></div>
+            <p class="md-sum">잔여 <b>4,794대</b> · 매물 506건 · 차량가 3,105만~8,374만원 · 가격 문의 104건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드</span><b>4,157대</b></div><ul class="md-trims"><li><span>캘리그래피</span><b>1,915대</b></li><li><span>익스클루시브</span><b>1,425대</b></li><li><span>프리미엄</span><b>370대</b></li><li><span>블랙 잉크</span><b>177대</b></li><li class="is-muted"><span>트림 미표기</span><b>270대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 2.5</span><b>314대</b></div><ul class="md-trims"><li><span>익스클루시브</span><b>266대</b></li><li><span>캘리그래피</span><b>40대</b></li><li><span>블랙 잉크</span><b>1대</b></li><li><span>프리미엄</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>6대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 3.5</span><b>12대</b></div><ul class="md-trims"><li><span>블랙 잉크 2WD</span><b>7대</b></li><li><span>익스클루시브 2WD</span><b>2대</b></li><li><span>캘리그래피 AWD</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 LPG 3.5 (장애인용/택시)</span><b>3대</b></div><ul class="md-trims"><li class="is-muted"><span>트림 미표기</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 LPG 3.5 (일반판매용)</span><b>2대</b></div><ul class="md-trims"><li><span>프리미엄</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>306대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>쏘나타 디 엣지</b><span>3,608대</span></summary>
+<details class="model-chip md-item"><summary><b>팰리세이드</b><span>3,363대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>3,608대</b> · 매물 304건 · 차량가 2,463만~4,390만원 · 가격 문의 30건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6</span><b>1,428대</b></div><ul class="md-trims"><li><span>에스</span><b>842대</b></li><li><span>인스퍼레이션</span><b>306대</b></li><li><span>익스클루시브</span><b>278대</b></li><li><span>프리미엄</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 2.0</span><b>1,214대</b></div><ul class="md-trims"><li><span>인스퍼레이션</span><b>936대</b></li><li><span>에스</span><b>28대</b></li><li><span>프리미엄</span><b>9대</b></li><li><span>익스클루시브</span><b>5대</b></li><li class="is-muted"><span>트림 미표기</span><b>236대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6</span><b>463대</b></div><ul class="md-trims"><li><span>익스클루시브</span><b>427대</b></li><li><span>에스</span><b>21대</b></li><li><span>인스퍼레이션</span><b>13대</b></li><li><span>블랙 N Line</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 2.0 하이브리드</span><b>344대</b></div><ul class="md-trims"><li><span>에스</span><b>95대</b></li><li><span>인스퍼레이션</span><b>86대</b></li><li><span>익스클루시브</span><b>57대</b></li><li><span>프리미엄</span><b>29대</b></li><li class="is-muted"><span>트림 미표기</span><b>77대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 2.0 하이브리드</span><b>82대</b></div><ul class="md-trims"><li><span>익스클루시브</span><b>36대</b></li><li><span>인스퍼레이션</span><b>22대</b></li><li><span>에스</span><b>11대</b></li><li><span>프리미엄</span><b>6대</b></li><li class="is-muted"><span>트림 미표기</span><b>7대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 2.0</span><b>10대</b></div><ul class="md-trims"><li><span>에스</span><b>5대</b></li><li><span>인스퍼레이션</span><b>4대</b></li><li><span>익스클루시브</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 LPG 2.0 (일반판매용)</span><b>5대</b></div><ul class="md-trims"><li><span>익스클루시브</span><b>4대</b></li><li><span>인스퍼레이션</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 LPG 2.0 (렌터카/장애인용)</span><b>3대</b></div><ul class="md-trims"><li><span>장애인용 익스클루시브 왼발장애</span><b>2대</b></li><li><span>장애인용 익스클루시브 왼손오른발장애</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 (N 라인)</span><b>2대</b></div><ul class="md-trims"><li><span>N 라인</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 LPG 2.0 (일반판매용)</span><b>2대</b></div><ul class="md-trims"><li><span>익스클루시브</span><b>1대</b></li><li><span>인스퍼레이션</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 LPG 2.0 (렌터카/장애인용/택시)</span><b>1대</b></div><ul class="md-trims"><li><span>렌터카 비즈니스1</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>54대</b></div></div></div>
+            <p class="md-sum">잔여 <b>3,363대</b> · 매물 525건 · 차량가 2,784만~8,872만원 · 가격 문의 21건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 하이브리드 (9인승)</span><b>1,095대</b></div><ul class="md-trims"><li><span>캘리그래피 2WD</span><b>427대</b></li><li><span>익스클루시브 2WD</span><b>228대</b></li><li><span>블랙잉크 4WD</span><b>163대</b></li><li><span>블랙잉크 2WD</span><b>161대</b></li><li><span>H-Pick 2WD</span><b>77대</b></li><li><span>캘리그래피 4WD</span><b>33대</b></li><li><span>H-Pick 4WD</span><b>4대</b></li><li><span>익스클루시브 4WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 하이브리드 (7인승)</span><b>723대</b></div><ul class="md-trims"><li><span>블랙잉크 2WD</span><b>284대</b></li><li><span>캘리그래피 4WD</span><b>171대</b></li><li><span>H-Pick 2WD</span><b>142대</b></li><li><span>익스클루시브 2WD</span><b>47대</b></li><li><span>캘리그래피 2WD</span><b>41대</b></li><li><span>H-Pick 4WD</span><b>28대</b></li><li><span>블랙잉크 4WD</span><b>7대</b></li><li><span>익스클루시브 4WD</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 (7인승)</span><b>443대</b></div><ul class="md-trims"><li><span>캘리그래피 4WD</span><b>157대</b></li><li><span>캘리그래피 2WD</span><b>79대</b></li><li><span>블랙잉크 4WD</span><b>70대</b></li><li><span>블랙잉크 2WD</span><b>61대</b></li><li><span>H-Pick 2WD</span><b>45대</b></li><li><span>익스클루시브 4WD</span><b>15대</b></li><li><span>H-Pick 4WD</span><b>10대</b></li><li><span>익스클루시브 2WD</span><b>6대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2025년형 가솔린 터보 2.5 하이브리드 (7인승)</span><b>337대</b></div><ul class="md-trims"><li><span>캘리그래피 4WD</span><b>164대</b></li><li><span>익스클루시브 2WD</span><b>99대</b></li><li><span>캘리그래피 2WD</span><b>59대</b></li><li><span>프레스티지 2WD</span><b>7대</b></li><li><span>익스클루시브 4WD</span><b>6대</b></li><li class="is-muted"><span>트림 미표기</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2025년형 가솔린 터보 2.5 (7인승)</span><b>225대</b></div><ul class="md-trims"><li><span>캘리그래피 2WD</span><b>78대</b></li><li><span>익스클루시브 2WD</span><b>27대</b></li><li><span>캘리그래피 4WD</span><b>27대</b></li><li><span>익스클루시브 4WD</span><b>4대</b></li><li><span>프레스티지 2WD</span><b>2대</b></li><li><span>프레스티지 4WD</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>86대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 (9인승)</span><b>63대</b></div><ul class="md-trims"><li><span>H-Pick 2WD</span><b>22대</b></li><li><span>블랙잉크 2WD</span><b>18대</b></li><li><span>블랙잉크 4WD</span><b>8대</b></li><li><span>익스클루시브 2WD</span><b>6대</b></li><li><span>익스클루시브 4WD</span><b>3대</b></li><li><span>H-Pick 4WD</span><b>2대</b></li><li><span>캘리그래피 2WD</span><b>2대</b></li><li><span>캘리그래피 4WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2025년형 가솔린 터보 2.5 (9인승)</span><b>22대</b></div><ul class="md-trims"><li><span>캘리그래피 2WD</span><b>3대</b></li><li><span>익스클루시브 4WD</span><b>1대</b></li><li><span>캘리그래피 4WD</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>17대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2025년형 가솔린 터보 2.5 하이브리드 (9인승)</span><b>17대</b></div><ul class="md-trims"><li><span>캘리그래피 4WD</span><b>10대</b></li><li><span>프레스티지 2WD</span><b>5대</b></li><li><span>캘리그래피 2WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 하이브리드 하이루프 (7/9인승)</span><b>5대</b></div><ul class="md-trims"><li><span>9인승 하이루프 2WD</span><b>3대</b></li><li><span>7인승 하이루프 4WD</span><b>1대</b></li><li><span>9인승 하이루프 4WD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 XRT (7/9인승)</span><b>3대</b></div><ul class="md-trims"><li><span>7인승 XRT 2WD</span><b>2대</b></li><li><span>9인승 XRT 2WD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 하이루프 (7/9인승)</span><b>3대</b></div><ul class="md-trims"><li><span>9인승 하이루프 4WD</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>427대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>팰리세이드</b><span>3,419대</span></summary>
+<details class="model-chip md-item"><summary><b>쏘나타 디 엣지</b><span>3,281대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>3,419대</b> · 매물 570건 · 차량가 2,784만~8,872만원 · 가격 문의 21건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 하이브리드 (9인승)</span><b>1,078대</b></div><ul class="md-trims"><li><span>캘리그래피 2WD</span><b>424대</b></li><li><span>익스클루시브 2WD</span><b>226대</b></li><li><span>블랙잉크 4WD</span><b>161대</b></li><li><span>블랙잉크 2WD</span><b>152대</b></li><li><span>H-Pick 2WD</span><b>77대</b></li><li><span>캘리그래피 4WD</span><b>31대</b></li><li><span>H-Pick 4WD</span><b>5대</b></li><li><span>익스클루시브 4WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 하이브리드 (7인승)</span><b>724대</b></div><ul class="md-trims"><li><span>블랙잉크 2WD</span><b>281대</b></li><li><span>캘리그래피 4WD</span><b>175대</b></li><li><span>H-Pick 2WD</span><b>138대</b></li><li><span>익스클루시브 2WD</span><b>48대</b></li><li><span>캘리그래피 2WD</span><b>42대</b></li><li><span>H-Pick 4WD</span><b>32대</b></li><li><span>블랙잉크 4WD</span><b>5대</b></li><li><span>익스클루시브 4WD</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 (7인승)</span><b>455대</b></div><ul class="md-trims"><li><span>캘리그래피 4WD</span><b>158대</b></li><li><span>캘리그래피 2WD</span><b>83대</b></li><li><span>블랙잉크 4WD</span><b>75대</b></li><li><span>블랙잉크 2WD</span><b>62대</b></li><li><span>H-Pick 2WD</span><b>43대</b></li><li><span>익스클루시브 4WD</span><b>16대</b></li><li><span>H-Pick 4WD</span><b>10대</b></li><li><span>익스클루시브 2WD</span><b>8대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2025년형 가솔린 터보 2.5 하이브리드 (7인승)</span><b>325대</b></div><ul class="md-trims"><li><span>캘리그래피 4WD</span><b>158대</b></li><li><span>익스클루시브 2WD</span><b>95대</b></li><li><span>캘리그래피 2WD</span><b>57대</b></li><li><span>프레스티지 2WD</span><b>8대</b></li><li><span>익스클루시브 4WD</span><b>5대</b></li><li class="is-muted"><span>트림 미표기</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2025년형 가솔린 터보 2.5 (7인승)</span><b>239대</b></div><ul class="md-trims"><li><span>캘리그래피 2WD</span><b>70대</b></li><li><span>캘리그래피 4WD</span><b>30대</b></li><li><span>익스클루시브 2WD</span><b>26대</b></li><li><span>익스클루시브 4WD</span><b>4대</b></li><li><span>프레스티지 2WD</span><b>3대</b></li><li><span>프레스티지 4WD</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>104대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 (9인승)</span><b>62대</b></div><ul class="md-trims"><li><span>H-Pick 2WD</span><b>23대</b></li><li><span>블랙잉크 2WD</span><b>16대</b></li><li><span>블랙잉크 4WD</span><b>8대</b></li><li><span>익스클루시브 2WD</span><b>6대</b></li><li><span>익스클루시브 4WD</span><b>3대</b></li><li><span>H-Pick 4WD</span><b>2대</b></li><li><span>캘리그래피 2WD</span><b>2대</b></li><li><span>캘리그래피 4WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2025년형 가솔린 터보 2.5 (9인승)</span><b>22대</b></div><ul class="md-trims"><li><span>캘리그래피 2WD</span><b>3대</b></li><li><span>익스클루시브 4WD</span><b>1대</b></li><li><span>캘리그래피 4WD</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>17대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2025년형 가솔린 터보 2.5 하이브리드 (9인승)</span><b>18대</b></div><ul class="md-trims"><li><span>캘리그래피 4WD</span><b>10대</b></li><li><span>프레스티지 2WD</span><b>5대</b></li><li><span>캘리그래피 2WD</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 하이브리드 하이루프 (7/9인승)</span><b>6대</b></div><ul class="md-trims"><li><span>9인승 하이루프 2WD</span><b>3대</b></li><li><span>7인승 하이루프 2WD</span><b>1대</b></li><li><span>7인승 하이루프 4WD</span><b>1대</b></li><li><span>9인승 하이루프 4WD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 XRT (7/9인승)</span><b>3대</b></div><ul class="md-trims"><li><span>7인승 XRT 2WD</span><b>2대</b></li><li><span>9인승 XRT 2WD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 하이루프 (7/9인승)</span><b>3대</b></div><ul class="md-trims"><li><span>9인승 하이루프 4WD</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>484대</b></div></div></div>
+            <p class="md-sum">잔여 <b>3,281대</b> · 매물 306건 · 차량가 2,463만~4,390만원 · 가격 문의 30건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6</span><b>1,485대</b></div><ul class="md-trims"><li><span>에스</span><b>894대</b></li><li><span>인스퍼레이션</span><b>327대</b></li><li><span>익스클루시브</span><b>262대</b></li><li><span>프리미엄</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 2.0</span><b>1,101대</b></div><ul class="md-trims"><li><span>인스퍼레이션</span><b>866대</b></li><li><span>에스</span><b>32대</b></li><li><span>프리미엄</span><b>10대</b></li><li><span>익스클루시브</span><b>6대</b></li><li class="is-muted"><span>트림 미표기</span><b>187대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 2.0 하이브리드</span><b>324대</b></div><ul class="md-trims"><li><span>에스</span><b>100대</b></li><li><span>인스퍼레이션</span><b>78대</b></li><li><span>익스클루시브</span><b>58대</b></li><li><span>프리미엄</span><b>18대</b></li><li class="is-muted"><span>트림 미표기</span><b>70대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6</span><b>212대</b></div><ul class="md-trims"><li><span>익스클루시브</span><b>174대</b></li><li><span>에스</span><b>21대</b></li><li><span>인스퍼레이션</span><b>13대</b></li><li><span>블랙 N Line</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 2.0 하이브리드</span><b>73대</b></div><ul class="md-trims"><li><span>익스클루시브</span><b>31대</b></li><li><span>인스퍼레이션</span><b>19대</b></li><li><span>에스</span><b>11대</b></li><li><span>프리미엄</span><b>5대</b></li><li class="is-muted"><span>트림 미표기</span><b>7대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 2.0</span><b>13대</b></div><ul class="md-trims"><li><span>에스</span><b>7대</b></li><li><span>인스퍼레이션</span><b>5대</b></li><li><span>익스클루시브</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 LPG 2.0 (일반판매용)</span><b>6대</b></div><ul class="md-trims"><li><span>익스클루시브</span><b>6대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 LPG 2.0 (렌터카/장애인용)</span><b>3대</b></div><ul class="md-trims"><li><span>장애인용 익스클루시브 왼발장애</span><b>2대</b></li><li><span>장애인용 익스클루시브 왼손오른발장애</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 (N 라인)</span><b>2대</b></div><ul class="md-trims"><li><span>N 라인</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 LPG 2.0 (일반판매용)</span><b>2대</b></div><ul class="md-trims"><li><span>익스클루시브</span><b>1대</b></li><li><span>인스퍼레이션</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>60대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>디 올 뉴 아반떼</b><span>3,381대</span></summary>
+<details class="model-chip md-item"><summary><b>디 올 뉴 아반떼</b><span>3,140대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>3,381대</b> · 매물 445건 · 차량가 2,408만~4,450만원 · 가격 문의 132건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 2.0</span><b>2,794대</b></div><ul class="md-trims"><li><span>프리미엄</span><b>1,146대</b></li><li><span>인스퍼레이션</span><b>929대</b></li><li><span>모던</span><b>712대</b></li><li class="is-muted"><span>트림 미표기</span><b>7대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.6 하이브리드</span><b>433대</b></div><ul class="md-trims"><li><span>프리미엄</span><b>158대</b></li><li><span>인스퍼레이션</span><b>155대</b></li><li><span>모던</span><b>120대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>154대</b></div></div></div>
+            <p class="md-sum">잔여 <b>3,140대</b> · 매물 432건 · 차량가 2,408만~4,885만원 · 가격 문의 131건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 2.0</span><b>2,504대</b></div><ul class="md-trims"><li><span>프리미엄</span><b>1,069대</b></li><li><span>인스퍼레이션</span><b>920대</b></li><li><span>모던</span><b>508대</b></li><li class="is-muted"><span>트림 미표기</span><b>7대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.6 하이브리드</span><b>463대</b></div><ul class="md-trims"><li><span>프리미엄</span><b>166대</b></li><li><span>인스퍼레이션</span><b>156대</b></li><li><span>모던</span><b>140대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>173대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>스타리아</b><span>2,632대</span></summary>
+<details class="model-chip md-item"><summary><b>스타리아</b><span>2,625대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>2,632대</b> · 매물 504건 · 차량가 3,259만~9,989만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 투어러(9/11인승)</span><b>382대</b></div><ul class="md-trims"><li><span>11인승 모던 2WD</span><b>234대</b></li><li><span>9인승 모던 2WD</span><b>81대</b></li><li><span>11인승 스마트 2WD</span><b>47대</b></li><li><span>9인승 스마트 2WD</span><b>20대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 LPG 3.5 투어러(11인승)</span><b>265대</b></div><ul class="md-trims"><li><span>11인승 모던 2WD</span><b>212대</b></li><li><span>11인승 스마트 2WD</span><b>44대</b></li><li class="is-muted"><span>트림 미표기</span><b>9대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 카고(2/5인승)(가격변경)</span><b>197대</b></div><ul class="md-trims"><li><span>5인승 모던</span><b>143대</b></li><li><span>2인승 모던</span><b>53대</b></li><li><span>5인승 스마트</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 라운지 모빌리티(7/9인승)</span><b>95대</b></div><ul class="md-trims"><li><span>7인승 모빌리티7</span><b>59대</b></li><li><span>9인승 모빌리티9</span><b>35대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 LPG 3.5 카고(3/5인승)(가격변경)</span><b>89대</b></div><ul class="md-trims"><li><span>3인승 모던</span><b>70대</b></li><li><span>5인승 모던</span><b>18대</b></li><li><span>3인승 스마트</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 라운지 (7/9인승)</span><b>33대</b></div><ul class="md-trims"><li><span>7인승 인스퍼레이션 2WD</span><b>18대</b></li><li><span>9인승 인스퍼레이션 2WD</span><b>9대</b></li><li><span>9인승 프레스티지 2WD</span><b>6대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 특장차 (일반/특수 구급차)</span><b>33대</b></div><ul class="md-trims"><li><span>5인승 일반 구급 2WD</span><b>2대</b></li><li><span>6인승 특수 구급 2WD</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>29대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 LPG 3.5 라운지 모빌리티(7인승)</span><b>28대</b></div><ul class="md-trims"><li><span>7인승 모빌리티7</span><b>10대</b></li><li class="is-muted"><span>트림 미표기</span><b>18대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 리무진 (6/9인승)</span><b>9대</b></div><ul class="md-trims"><li><span>9인승 인스퍼레이션 2WD</span><b>6대</b></li><li><span>6인승 인스퍼레이션 2WD</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 LPG 3.5 라운지(7인승)</span><b>1대</b></div><ul class="md-trims"><li><span>7인승 인스퍼레이션 2WD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>1,500대</b></div></div></div>
+            <p class="md-sum">잔여 <b>2,625대</b> · 매물 511건 · 차량가 3,259만~9,989만원</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 투어러(9/11인승)</span><b>380대</b></div><ul class="md-trims"><li><span>11인승 모던 2WD</span><b>228대</b></li><li><span>9인승 모던 2WD</span><b>79대</b></li><li><span>11인승 스마트 2WD</span><b>53대</b></li><li><span>9인승 스마트 2WD</span><b>20대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 LPG 3.5 투어러(11인승)</span><b>257대</b></div><ul class="md-trims"><li><span>11인승 모던 2WD</span><b>209대</b></li><li><span>11인승 스마트 2WD</span><b>43대</b></li><li class="is-muted"><span>트림 미표기</span><b>5대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 카고(2/5인승)(가격변경)</span><b>188대</b></div><ul class="md-trims"><li><span>5인승 모던</span><b>138대</b></li><li><span>2인승 모던</span><b>49대</b></li><li><span>5인승 스마트</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 라운지 모빌리티(7/9인승)</span><b>93대</b></div><ul class="md-trims"><li><span>7인승 모빌리티7</span><b>58대</b></li><li><span>9인승 모빌리티9</span><b>32대</b></li><li class="is-muted"><span>트림 미표기</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 LPG 3.5 카고(3/5인승)(가격변경)</span><b>92대</b></div><ul class="md-trims"><li><span>3인승 모던</span><b>73대</b></li><li><span>5인승 모던</span><b>17대</b></li><li><span>3인승 스마트</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 특장차 (일반/특수 구급차)</span><b>32대</b></div><ul class="md-trims"><li><span>5인승 일반 구급 2WD</span><b>2대</b></li><li><span>6인승 특수 구급 2WD</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>29대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 라운지 (7/9인승)</span><b>31대</b></div><ul class="md-trims"><li><span>7인승 인스퍼레이션 2WD</span><b>16대</b></li><li><span>9인승 인스퍼레이션 2WD</span><b>10대</b></li><li><span>9인승 프레스티지 2WD</span><b>5대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 LPG 3.5 라운지 모빌리티(7인승)</span><b>28대</b></div><ul class="md-trims"><li><span>7인승 모빌리티7</span><b>10대</b></li><li class="is-muted"><span>트림 미표기</span><b>18대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 리무진 (6/9인승)</span><b>9대</b></div><ul class="md-trims"><li><span>9인승 인스퍼레이션 2WD</span><b>6대</b></li><li><span>6인승 인스퍼레이션 2WD</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 LPG 3.5 라운지(7인승)</span><b>1대</b></div><ul class="md-trims"><li><span>7인승 인스퍼레이션 2WD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>1,514대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>파비스</b><span>2,037대</span></summary>
+<details class="model-chip md-item"><summary><b>파비스</b><span>1,698대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>2,037대</b> · 매물 114건 · 차량가 2,265만~5,524만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>2,037대</b></div></div></div>
+            <p class="md-sum">잔여 <b>1,698대</b> · 매물 99건 · 차량가 2,265만~5,524만원</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>1,698대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>아이오닉 5</b><span>1,222대</span></summary>
+<details class="model-chip md-item"><summary><b>아이오닉 9</b><span>1,268대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>1,222대</b> · 매물 571건 · 차량가 4,583만~7,168만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (롱레인지)</span><b>928대</b></div><ul class="md-trims"><li><span>인스퍼레이션 2WD</span><b>297대</b></li><li><span>프리미엄 2WD</span><b>218대</b></li><li><span>모던 2WD</span><b>124대</b></li><li><span>프리미엄 4WD</span><b>74대</b></li><li><span>인스퍼레이션 4WD</span><b>54대</b></li><li><span>모던 4WD</span><b>25대</b></li><li><span>N Line 4WD</span><b>21대</b></li><li><span>N Line 2WD</span><b>20대</b></li><li><span>이-라이트 2WD</span><b>9대</b></li><li class="is-muted"><span>트림 미표기</span><b>86대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (스탠다드)</span><b>73대</b></div><ul class="md-trims"><li><span>이-밸류 플러스 2WD</span><b>72대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (영업용)</span><b>12대</b></div><ul class="md-trims"><li><span>영업용 4WD</span><b>10대</b></li><li><span>영업용 2WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>209대</b></div></div></div>
+            <p class="md-sum">잔여 <b>1,268대</b> · 매물 528건 · 차량가 4,666만~9,602만원 · 가격 문의 4건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (6인승)</span><b>1,092대</b></div><ul class="md-trims"><li><span>블랙잉크 4WD (성능형)</span><b>317대</b></li><li><span>프레스티지 2WD</span><b>256대</b></li><li><span>캘리그래피 4WD (성능형)</span><b>145대</b></li><li><span>익스클루시브 2WD</span><b>82대</b></li><li><span>캘리그래피 4WD (항속형)</span><b>73대</b></li><li><span>프레스티지 4WD (성능형)</span><b>71대</b></li><li><span>프레스티지 4WD (항속형)</span><b>48대</b></li><li><span>블랙잉크 2WD</span><b>32대</b></li><li><span>캘리그래피 2WD</span><b>20대</b></li><li><span>익스클루시브 4WD (성능형)</span><b>3대</b></li><li><span>블랙잉크 4WD (항속형)</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>43대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (7인승)</span><b>144대</b></div><ul class="md-trims"><li><span>블랙잉크 4WD (성능형)</span><b>31대</b></li><li><span>프레스티지 2WD</span><b>28대</b></li><li><span>캘리그래피 4WD (성능형)</span><b>17대</b></li><li><span>익스클루시브 2WD</span><b>15대</b></li><li><span>프레스티지 4WD (성능형)</span><b>13대</b></li><li><span>익스클루시브 4WD (항속형)</span><b>12대</b></li><li><span>블랙잉크 4WD (항속형)</span><b>9대</b></li><li><span>캘리그래피 4WD (항속형)</span><b>6대</b></li><li><span>프레스티지 4WD (항속형)</span><b>5대</b></li><li><span>블랙잉크 2WD</span><b>3대</b></li><li><span>익스클루시브 4WD (성능형)</span><b>2대</b></li><li><span>캘리그래피 2WD</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>32대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>아이오닉 9</b><span>1,144대</span></summary>
+<details class="model-chip md-item"><summary><b>아이오닉 5</b><span>1,151대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>1,144대</b> · 매물 496건 · 차량가 5,091만~9,602만원 · 가격 문의 4건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (6인승)</span><b>995대</b></div><ul class="md-trims"><li><span>블랙잉크 4WD (성능형)</span><b>273대</b></li><li><span>프레스티지 2WD</span><b>251대</b></li><li><span>캘리그래피 4WD (성능형)</span><b>124대</b></li><li><span>익스클루시브 2WD</span><b>81대</b></li><li><span>캘리그래피 4WD (항속형)</span><b>72대</b></li><li><span>프레스티지 4WD (성능형)</span><b>56대</b></li><li><span>프레스티지 4WD (항속형)</span><b>44대</b></li><li><span>블랙잉크 2WD</span><b>31대</b></li><li><span>캘리그래피 2WD</span><b>18대</b></li><li><span>익스클루시브 4WD (성능형)</span><b>3대</b></li><li><span>블랙잉크 4WD (항속형)</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>41대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (7인승)</span><b>143대</b></div><ul class="md-trims"><li><span>블랙잉크 4WD (성능형)</span><b>30대</b></li><li><span>프레스티지 2WD</span><b>29대</b></li><li><span>캘리그래피 4WD (성능형)</span><b>18대</b></li><li><span>익스클루시브 2WD</span><b>15대</b></li><li><span>익스클루시브 4WD (항속형)</span><b>12대</b></li><li><span>프레스티지 4WD (성능형)</span><b>12대</b></li><li><span>블랙잉크 4WD (항속형)</span><b>9대</b></li><li><span>캘리그래피 4WD (항속형)</span><b>6대</b></li><li><span>프레스티지 4WD (항속형)</span><b>5대</b></li><li><span>블랙잉크 2WD</span><b>2대</b></li><li><span>익스클루시브 4WD (성능형)</span><b>2대</b></li><li><span>캘리그래피 2WD</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>6대</b></div></div></div>
+            <p class="md-sum">잔여 <b>1,151대</b> · 매물 560건 · 차량가 4,583만~7,168만원</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (롱레인지)</span><b>866대</b></div><ul class="md-trims"><li><span>인스퍼레이션 2WD</span><b>274대</b></li><li><span>프리미엄 2WD</span><b>202대</b></li><li><span>모던 2WD</span><b>113대</b></li><li><span>프리미엄 4WD</span><b>71대</b></li><li><span>인스퍼레이션 4WD</span><b>54대</b></li><li><span>모던 4WD</span><b>25대</b></li><li><span>N Line 2WD</span><b>20대</b></li><li><span>N Line 4WD</span><b>20대</b></li><li><span>이-라이트 2WD</span><b>9대</b></li><li class="is-muted"><span>트림 미표기</span><b>78대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (스탠다드)</span><b>64대</b></div><ul class="md-trims"><li><span>이-밸류 플러스 2WD</span><b>63대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (영업용)</span><b>12대</b></div><ul class="md-trims"><li><span>영업용 4WD</span><b>10대</b></li><li><span>영업용 2WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>209대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>디 올 뉴 투싼</b><span>967대</span></summary>
+<details class="model-chip md-item"><summary><b>디 올 뉴 투싼</b><span>951대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>967대</b> · 매물 226건 · 차량가 2,645만~4,985만원 · 가격 문의 91건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드</span><b>487대</b></div><ul class="md-trims"><li><span>익스클루시브 2WD</span><b>317대</b></li><li><span>H-Pick 2WD</span><b>112대</b></li><li><span>인스퍼레이션 2WD</span><b>25대</b></li><li><span>익스클루시브 4WD</span><b>17대</b></li><li><span>XRT 2WD</span><b>11대</b></li><li class="is-muted"><span>트림 미표기</span><b>5대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6</span><b>456대</b></div><ul class="md-trims"><li><span>익스클루시브 2WD</span><b>401대</b></li><li><span>H-Pick 2WD</span><b>31대</b></li><li><span>인스퍼레이션 2WD</span><b>11대</b></li><li class="is-muted"><span>트림 미표기</span><b>13대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>24대</b></div></div></div>
+            <p class="md-sum">잔여 <b>951대</b> · 매물 238건 · 차량가 2,503만~4,985만원 · 가격 문의 92건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6</span><b>496대</b></div><ul class="md-trims"><li><span>익스클루시브 2WD</span><b>393대</b></li><li><span>H-Pick 2WD</span><b>63대</b></li><li><span>인스퍼레이션 2WD</span><b>21대</b></li><li class="is-muted"><span>트림 미표기</span><b>19대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드</span><b>413대</b></div><ul class="md-trims"><li><span>익스클루시브 2WD</span><b>234대</b></li><li><span>H-Pick 2WD</span><b>113대</b></li><li><span>인스퍼레이션 2WD</span><b>30대</b></li><li><span>익스클루시브 4WD</span><b>17대</b></li><li><span>XRT 2WD</span><b>10대</b></li><li><span>인스퍼레이션 4WD</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>8대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>42대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>넥쏘</b><span>944대</span></summary>
+<details class="model-chip md-item"><summary><b>넥쏘</b><span>946대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>944대</b> · 매물 251건 · 차량가 8,045만~9,540만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 수소전기</span><b>924대</b></div><ul class="md-trims"><li><span>익스클루시브</span><b>476대</b></li><li><span>프레스티지</span><b>357대</b></li><li><span>모던</span><b>91대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 수소전기</span><b>20대</b></div><ul class="md-trims"><li><span>프레스티지</span><b>20대</b></li></ul></div></div>
+            <p class="md-sum">잔여 <b>946대</b> · 매물 251건 · 차량가 8,045만~9,540만원</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 수소전기</span><b>926대</b></div><ul class="md-trims"><li><span>익스클루시브</span><b>477대</b></li><li><span>프레스티지</span><b>357대</b></li><li><span>모던</span><b>92대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 수소전기</span><b>20대</b></div><ul class="md-trims"><li><span>프레스티지</span><b>20대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>아이오닉 6</b><span>924대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>924대</b> · 매물 380건 · 차량가 5,109만~7,133만원 · 가격 문의 2건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (롱레인지)</span><b>640대</b></div><ul class="md-trims"><li><span>프레스티지 2WD</span><b>295대</b></li><li><span>익스클루시브 2WD</span><b>116대</b></li><li><span>프레스티지 AWD</span><b>115대</b></li><li><span>이-라이트 2WD</span><b>40대</b></li><li><span>익스클루시브 AWD</span><b>37대</b></li><li><span>N라인 (익스클루시브) AWD</span><b>14대</b></li><li><span>N라인 (익스클루시브) 2WD</span><b>12대</b></li><li><span>N 라인 (프레스티지) AWD</span><b>5대</b></li><li><span>이-라이트 AWD</span><b>3대</b></li><li><span>N 라인 (프레스티지) 2WD</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (스탠다드)</span><b>284대</b></div><ul class="md-trims"><li><span>이-밸류 플러스 2WD</span><b>209대</b></li><li><span>프레스티지 2WD</span><b>46대</b></li><li><span>익스클루시브 2WD</span><b>28대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div></div>
+            <p class="md-sum">잔여 <b>924대</b> · 매물 380건 · 차량가 5,012만~7,133만원 · 가격 문의 2건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (롱레인지)</span><b>640대</b></div><ul class="md-trims"><li><span>프레스티지 2WD</span><b>296대</b></li><li><span>익스클루시브 2WD</span><b>116대</b></li><li><span>프레스티지 AWD</span><b>115대</b></li><li><span>이-라이트 2WD</span><b>40대</b></li><li><span>익스클루시브 AWD</span><b>37대</b></li><li><span>N라인 (익스클루시브) AWD</span><b>14대</b></li><li><span>N라인 (익스클루시브) 2WD</span><b>12대</b></li><li><span>N 라인 (프레스티지) AWD</span><b>5대</b></li><li><span>이-라이트 AWD</span><b>3대</b></li><li><span>N 라인 (프레스티지) 2WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (스탠다드)</span><b>284대</b></div><ul class="md-trims"><li><span>이-밸류 플러스 2WD</span><b>209대</b></li><li><span>프레스티지 2WD</span><b>46대</b></li><li><span>익스클루시브 2WD</span><b>28대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>싼타페</b><span>732대</span></summary>
+<details class="model-chip md-item"><summary><b>더 뉴 싼타페</b><span>721대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>732대</b> · 매물 91건 · 차량가 3,657만~7,062만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 2.5 2WD</span><b>538대</b></div><ul class="md-trims"><li><span>H-Pick (5인승)</span><b>268대</b></li><li><span>익스클루시브 (5인승)</span><b>110대</b></li><li><span>H-Pick (6인승)</span><b>60대</b></li><li><span>블랙잉크 (5인승)</span><b>26대</b></li><li><span>블랙 익스테리어 (5인승)</span><b>21대</b></li><li><span>블랙잉크 (6인승)</span><b>20대</b></li><li><span>프레스티지 (5인승)</span><b>18대</b></li><li><span>캘리그래피 (5인승)</span><b>12대</b></li><li><span>익스클루시브 (6인승)</span><b>1대</b></li><li><span>캘리그래피 (7인승)</span><b>1대</b></li><li><span>프레스티지 (6인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 2WD</span><b>160대</b></div><ul class="md-trims"><li><span>블랙잉크 (6인승)</span><b>82대</b></li><li><span>캘리그래피 (6인승)</span><b>29대</b></li><li><span>블랙잉크 (7인승)</span><b>22대</b></li><li><span>H-Pick (7인승)</span><b>19대</b></li><li><span>캘리그래피 (7인승)</span><b>5대</b></li><li><span>프레스티지 (5인승)</span><b>2대</b></li><li><span>익스클루시브 (7인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 2.5 AWD</span><b>22대</b></div><ul class="md-trims"><li><span>캘리그래피 (6인승)</span><b>9대</b></li><li><span>H-Pick (5인승)</span><b>8대</b></li><li><span>캘리그래피 (5인승)</span><b>2대</b></li><li><span>H-Pick (6인승)</span><b>1대</b></li><li><span>익스클루시브 (5인승)</span><b>1대</b></li><li><span>프레스티지 (7인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 AWD</span><b>10대</b></div><ul class="md-trims"><li><span>블랙잉크 (6인승)</span><b>4대</b></li><li><span>익스클루시브 (5인승)</span><b>3대</b></li><li><span>캘리그래피 (7인승)</span><b>2대</b></li><li><span>캘리그래피 (5인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>2대</b></div></div></div>
+            <p class="md-sum">잔여 <b>721대</b> · 매물 223건 · 차량가 2,799만~5,799만원 · 가격 문의 10건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 2WD</span><b>373대</b></div><ul class="md-trims"><li><span>H-Pick (5인승)</span><b>265대</b></li><li><span>익스클루시브 (5인승)</span><b>67대</b></li><li><span>캘리그래피 (5인승)</span><b>26대</b></li><li><span>캘리그래피 (6인승)</span><b>5대</b></li><li><span>블랙 잉크 (5인승)</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>8대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 2WD</span><b>261대</b></div><ul class="md-trims"><li><span>H-Pick (5인승)</span><b>149대</b></li><li><span>익스클루시브 (5인승)</span><b>51대</b></li><li><span>캘리그래피 (5인승)</span><b>47대</b></li><li><span>블랙 잉크 (5인승)</span><b>10대</b></li><li><span>XRT (5인승)</span><b>4대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 AWD</span><b>50대</b></div><ul class="md-trims"><li><span>H-Pick (5인승)</span><b>16대</b></li><li><span>익스클루시브 (5인승)</span><b>15대</b></li><li><span>블랙 잉크 (5인승)</span><b>10대</b></li><li><span>캘리그래피 (5인승)</span><b>7대</b></li><li><span>캘리그래피 (6인승)</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 AWD</span><b>15대</b></div><ul class="md-trims"><li><span>익스클루시브 (5인승)</span><b>5대</b></li><li><span>캘리그래피 (5인승)</span><b>5대</b></li><li><span>H-Pick (5인승)</span><b>4대</b></li><li><span>블랙 잉크 (5인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>22대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>코나</b><span>672대</span></summary>
+<details class="model-chip md-item"><summary><b>코나</b><span>698대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>672대</b> · 매물 177건 · 차량가 2,463만~5,554만원 · 가격 문의 2건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.6 하이브리드</span><b>175대</b></div><ul class="md-trims"><li><span>H-Pick 2WD</span><b>121대</b></li><li><span>인스퍼레이션 2WD</span><b>47대</b></li><li><span>프리미엄 2WD</span><b>7대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6</span><b>155대</b></div><ul class="md-trims"><li><span>H-Pick 2WD</span><b>117대</b></li><li><span>프리미엄 2WD</span><b>17대</b></li><li><span>인스퍼레이션 2WD</span><b>12대</b></li><li><span>N Line 2WD</span><b>4대</b></li><li><span>프리미엄 4WD</span><b>3대</b></li><li><span>모던 2WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>342대</b></div></div></div>
+            <p class="md-sum">잔여 <b>698대</b> · 매물 170건 · 차량가 2,463만~5,554만원 · 가격 문의 2건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.6 하이브리드</span><b>192대</b></div><ul class="md-trims"><li><span>H-Pick 2WD</span><b>124대</b></li><li><span>인스퍼레이션 2WD</span><b>61대</b></li><li><span>프리미엄 2WD</span><b>7대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6</span><b>164대</b></div><ul class="md-trims"><li><span>H-Pick 2WD</span><b>127대</b></li><li><span>프리미엄 2WD</span><b>16대</b></li><li><span>인스퍼레이션 2WD</span><b>12대</b></li><li><span>N Line 2WD</span><b>4대</b></li><li><span>프리미엄 4WD</span><b>3대</b></li><li><span>모던 2WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>342대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>더 뉴 싼타페</b><span>595대</span></summary>
+<details class="model-chip md-item"><summary><b>싼타페</b><span>583대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>595대</b> · 매물 215건 · 차량가 2,799만~5,799만원 · 가격 문의 10건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 2WD</span><b>285대</b></div><ul class="md-trims"><li><span>H-Pick (5인승)</span><b>201대</b></li><li><span>익스클루시브 (5인승)</span><b>38대</b></li><li><span>캘리그래피 (5인승)</span><b>22대</b></li><li><span>H-Pick (7인승)</span><b>14대</b></li><li><span>익스클루시브 (7인승)</span><b>5대</b></li><li><span>블랙 잉크 (5인승)</span><b>2대</b></li><li><span>캘리그래피 (6인승)</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 2WD</span><b>241대</b></div><ul class="md-trims"><li><span>H-Pick (5인승)</span><b>118대</b></li><li><span>캘리그래피 (5인승)</span><b>39대</b></li><li><span>익스클루시브 (5인승)</span><b>38대</b></li><li><span>H-Pick (7인승)</span><b>19대</b></li><li><span>익스클루시브 (7인승)</span><b>13대</b></li><li><span>블랙 잉크 (5인승)</span><b>7대</b></li><li><span>XRT (5인승)</span><b>3대</b></li><li><span>캘리그래피 (7인승)</span><b>3대</b></li><li><span>XRT (7인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 AWD</span><b>41대</b></div><ul class="md-trims"><li><span>익스클루시브 (5인승)</span><b>11대</b></li><li><span>H-Pick (5인승)</span><b>10대</b></li><li><span>블랙 잉크 (5인승)</span><b>7대</b></li><li><span>H-Pick (7인승)</span><b>5대</b></li><li><span>캘리그래피 (5인승)</span><b>4대</b></li><li><span>익스클루시브 (7인승)</span><b>2대</b></li><li><span>캘리그래피 (6인승)</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 AWD</span><b>14대</b></div><ul class="md-trims"><li><span>캘리그래피 (5인승)</span><b>6대</b></li><li><span>H-Pick (5인승)</span><b>4대</b></li><li><span>익스클루시브 (5인승)</span><b>2대</b></li><li><span>블랙 잉크 (5인승)</span><b>1대</b></li><li><span>캘리그래피 (7인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>14대</b></div></div></div>
+            <p class="md-sum">잔여 <b>583대</b> · 매물 86건 · 차량가 3,657만~7,062만원</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 2.5 2WD</span><b>518대</b></div><ul class="md-trims"><li><span>H-Pick (5인승)</span><b>258대</b></li><li><span>익스클루시브 (5인승)</span><b>103대</b></li><li><span>H-Pick (6인승)</span><b>57대</b></li><li><span>블랙잉크 (5인승)</span><b>26대</b></li><li><span>블랙 익스테리어 (5인승)</span><b>22대</b></li><li><span>블랙잉크 (6인승)</span><b>20대</b></li><li><span>프레스티지 (5인승)</span><b>17대</b></li><li><span>캘리그래피 (5인승)</span><b>12대</b></li><li><span>익스클루시브 (6인승)</span><b>1대</b></li><li><span>캘리그래피 (7인승)</span><b>1대</b></li><li><span>프레스티지 (6인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 2WD</span><b>34대</b></div><ul class="md-trims"><li><span>블랙잉크 (7인승)</span><b>11대</b></li><li><span>H-Pick (7인승)</span><b>5대</b></li><li><span>캘리그래피 (6인승)</span><b>5대</b></li><li><span>캘리그래피 (5인승)</span><b>4대</b></li><li><span>블랙잉크 (5인승)</span><b>2대</b></li><li><span>캘리그래피 (7인승)</span><b>2대</b></li><li><span>프레스티지 (5인승)</span><b>2대</b></li><li><span>H-Pick (5인승)</span><b>1대</b></li><li><span>블랙잉크 (6인승)</span><b>1대</b></li><li><span>익스클루시브 (7인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 2.5 AWD</span><b>21대</b></div><ul class="md-trims"><li><span>캘리그래피 (6인승)</span><b>9대</b></li><li><span>H-Pick (5인승)</span><b>7대</b></li><li><span>캘리그래피 (5인승)</span><b>2대</b></li><li><span>H-Pick (6인승)</span><b>1대</b></li><li><span>익스클루시브 (5인승)</span><b>1대</b></li><li><span>프레스티지 (7인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 AWD</span><b>8대</b></div><ul class="md-trims"><li><span>블랙잉크 (6인승)</span><b>3대</b></li><li><span>익스클루시브 (5인승)</span><b>2대</b></li><li><span>캘리그래피 (7인승)</span><b>2대</b></li><li><span>캘리그래피 (5인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>2대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>ST1</b><span>445대</span></summary>
+<details class="model-chip md-item"><summary><b>ST1</b><span>453대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>445대</b> · 매물 88건 · 차량가 3,595만~6,299만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 카고</span><b>381대</b></div><ul class="md-trims"><li><span>프리미엄</span><b>378대</b></li><li class="is-muted"><span>트림 미표기</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>64대</b></div></div></div>
+            <p class="md-sum">잔여 <b>453대</b> · 매물 86건 · 차량가 3,675만~6,299만원</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 카고</span><b>385대</b></div><ul class="md-trims"><li><span>프리미엄</span><b>382대</b></li><li class="is-muted"><span>트림 미표기</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>68대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>스타리아 일렉트릭</b><span>413대</span></summary>
+<details class="model-chip md-item"><summary><b>포터2</b><span>415대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>413대</b> · 매물 77건 · 차량가 6,029만~7,312만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 라운지(7/11인승)</span><b>346대</b></div><ul class="md-trims"><li><span>11인승 프레스티지 2WD</span><b>346대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 투어러(11인승)</span><b>67대</b></div><ul class="md-trims"><li><span>11인승 모던 2WD</span><b>67대</b></li></ul></div></div>
+            <p class="md-sum">잔여 <b>415대</b> · 매물 76건 · 차량가 4,370만~7,471만원</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>415대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>포터2</b><span>412대</span></summary>
+<details class="model-chip md-item"><summary><b>스타리아 일렉트릭</b><span>411대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>412대</b> · 매물 76건 · 차량가 4,370만~7,471만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>412대</b></div></div></div>
+            <p class="md-sum">잔여 <b>411대</b> · 매물 79건 · 차량가 6,029만~7,312만원</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 라운지(7/11인승)</span><b>334대</b></div><ul class="md-trims"><li><span>11인승 프레스티지 2WD</span><b>334대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 투어러(11인승)</span><b>76대</b></div><ul class="md-trims"><li><span>11인승 모던 2WD</span><b>76대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 카고(3/5인승)</span><b>1대</b></div><ul class="md-trims"><li><span>3인승 모던</span><b>1대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>포터2 일렉트릭</b><span>283대</span></summary>
@@ -2089,22 +2307,22 @@
             <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (일렉트릭)</span><b>279대</b></div><ul class="md-trims"><li class="is-muted"><span>트림 미표기</span><b>279대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (내장탑차/파워게이트/윙바디)(특장차)</span><b>4대</b></div><ul class="md-trims"><li><span>수동식 윙바디</span><b>2대</b></li><li><span>전동식 윙바디</span><b>1대</b></li><li><span>하이내장탑차</span><b>1대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>투싼</b><span>209대</span></summary>
+<details class="model-chip md-item"><summary><b>투싼</b><span>249대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>209대</b> · 매물 47건 · 차량가 2,705만~5,095만원 · 가격 문의 16건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드</span><b>154대</b></div><ul class="md-trims"><li><span>H-Pick 2WD</span><b>13대</b></li><li><span>인스퍼레이션 2WD</span><b>6대</b></li><li><span>인스퍼레이션 4WD</span><b>6대</b></li><li class="is-muted"><span>트림 미표기</span><b>129대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6</span><b>45대</b></div><ul class="md-trims"><li><span>인스퍼레이션 2WD</span><b>10대</b></li><li><span>H-Pick 2WD</span><b>7대</b></li><li><span>프리미엄 2WD</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>26대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>10대</b></div></div></div>
+            <p class="md-sum">잔여 <b>249대</b> · 매물 46건 · 차량가 2,705만~5,095만원 · 가격 문의 16건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드</span><b>149대</b></div><ul class="md-trims"><li><span>H-Pick 2WD</span><b>12대</b></li><li><span>인스퍼레이션 4WD</span><b>5대</b></li><li><span>인스퍼레이션 2WD</span><b>4대</b></li><li class="is-muted"><span>트림 미표기</span><b>128대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6</span><b>38대</b></div><ul class="md-trims"><li><span>인스퍼레이션 2WD</span><b>9대</b></li><li><span>H-Pick 2WD</span><b>5대</b></li><li><span>프리미엄 2WD</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>22대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>62대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>코나 일렉트릭</b><span>121대</span></summary>
+<details class="model-chip md-item"><summary><b>코나 일렉트릭</b><span>120대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>121대</b> · 매물 27건 · 차량가 3,364만~5,073만원 · 가격 문의 5건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2025년형 전기 (롱레인지)</span><b>105대</b></div><ul class="md-trims"><li><span>프리미엄</span><b>104대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>16대</b></div></div></div>
+            <p class="md-sum">잔여 <b>120대</b> · 매물 27건 · 차량가 3,364만~5,073만원 · 가격 문의 5건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2025년형 전기 (롱레인지)</span><b>104대</b></div><ul class="md-trims"><li><span>프리미엄</span><b>104대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2025년형 전기 (스탠다드)</span><b>1대</b></div><ul class="md-trims"><li><span>프리미엄</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>15대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>캐스퍼</b><span>67대</span></summary>
+<details class="model-chip md-item"><summary><b>캐스퍼</b><span>29대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>67대</b> · 매물 17건 · 차량가 1,902만~2,125만원 · 가격 문의 4건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.0</span><b>46대</b></div><ul class="md-trims"><li><span>인스퍼레이션 (캐스퍼액티브Ⅱ)</span><b>46대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.0</span><b>18대</b></div><ul class="md-trims"><li><span>인스퍼레이션 (캐스퍼액티브Ⅱ)</span><b>17대</b></li><li><span>디 에센셜 (캐스퍼액티브Ⅰ)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.0</span><b>3대</b></div><ul class="md-trims"><li><span>디 에센셜</span><b>2대</b></li><li><span>스마트</span><b>1대</b></li></ul></div></div>
+            <p class="md-sum">잔여 <b>29대</b> · 매물 14건 · 차량가 1,902만~2,125만원 · 가격 문의 4건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.0</span><b>18대</b></div><ul class="md-trims"><li><span>인스퍼레이션 (캐스퍼액티브Ⅱ)</span><b>17대</b></li><li><span>디 에센셜 (캐스퍼액티브Ⅰ)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.0</span><b>8대</b></div><ul class="md-trims"><li><span>인스퍼레이션 (캐스퍼액티브Ⅱ)</span><b>8대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.0</span><b>3대</b></div><ul class="md-trims"><li><span>디 에센셜</span><b>2대</b></li><li><span>스마트</span><b>1대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>베뉴</b><span>16대</span></summary>
@@ -2113,22 +2331,16 @@
             <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.6</span><b>16대</b></div><ul class="md-trims"><li><span>프리미엄</span><b>16대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>마이티</b><span>10대</span></summary>
+<details class="model-chip md-item"><summary><b>마이티</b><span>8대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>10대</b> · 매물 10건 · 차량가 3,057만~3,440만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>10대</b></div></div></div>
+            <p class="md-sum">잔여 <b>8대</b> · 매물 7건 · 차량가 2,380만~3,440만원</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>8대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>아이오닉 6 N</b><span>6대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>6대</b> · 매물 4건 · 차량가 8,466만~8,564만원</p>
+            <p class="md-sum">잔여 <b>6대</b> · 매물 4건 · 차량가 8,366만~8,464만원</p>
             <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기</span><b>6대</b></div><ul class="md-trims"><li><span>AWD</span><b>6대</b></li></ul></div></div>
-            <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
-            </div></details>
-<details class="model-chip md-item"><summary><b>캐스퍼 일렉트릭</b><span>3대</span></summary>
-            <div class="md-body">
-            <p class="md-sum">잔여 <b>3대</b> · 매물 1건 · 차량가 2,125만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>3대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>아반떼 N</b><span>2대</span></summary>
@@ -2150,15 +2362,15 @@
         <summary>
           <span class="acc-rank">2</span>
           <span class="acc-name">기아 <small>20개 차종</small></span>
-          <span class="acc-qty">21,750<small>대</small></span>
+          <span class="acc-qty">21,676<small>대</small></span>
           <span class="acc-sign" aria-hidden="true"></span>
         </summary>
         <div class="acc-body">
           <div class="model-chips">
-<details class="model-chip md-item"><summary><b>카니발</b><span>6,806대</span></summary>
+<details class="model-chip md-item"><summary><b>카니발</b><span>6,851대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>6,806대</b> · 매물 894건 · 차량가 3,686만~8,161만원 · 가격 문의 104건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 (9인승)</span><b>3,355대</b></div><ul class="md-trims"><li><span>노블레스</span><b>1,489대</b></li><li><span>X-Line</span><b>842대</b></li><li><span>프레스티지</span><b>796대</b></li><li><span>시그니처</span><b>122대</b></li><li><span>블랙 에디션</span><b>106대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 3.5 (9인승)</span><b>956대</b></div><ul class="md-trims"><li><span>노블레스</span><b>422대</b></li><li><span>프레스티지</span><b>258대</b></li><li><span>X-Line</span><b>187대</b></li><li><span>블랙 에디션</span><b>47대</b></li><li><span>시그니처</span><b>41대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 하이리무진</span><b>882대</b></div><ul class="md-trims"><li><span>7인승 시그니처</span><b>461대</b></li><li><span>9인승 노블레스</span><b>151대</b></li><li><span>9인승 시그니처</span><b>94대</b></li><li class="is-muted"><span>트림 미표기</span><b>176대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 (7인승)</span><b>421대</b></div><ul class="md-trims"><li><span>노블레스</span><b>196대</b></li><li><span>X-Line</span><b>120대</b></li><li><span>블랙 에디션</span><b>70대</b></li><li><span>시그니처</span><b>24대</b></li><li><span>아웃도어</span><b>10대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 3.5 (7인승)</span><b>196대</b></div><ul class="md-trims"><li><span>노블레스</span><b>32대</b></li><li><span>시그니처</span><b>21대</b></li><li><span>블랙 에디션</span><b>17대</b></li><li><span>X-Line</span><b>14대</b></li><li><span>아웃도어</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>110대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 하이리무진</span><b>70대</b></div><ul class="md-trims"><li><span>9인승 시그니처</span><b>55대</b></li><li><span>7인승 시그니처</span><b>15대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 하이루프</span><b>13대</b></div><ul class="md-trims"><li><span>7인승 시그니처</span><b>13대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 3.5 하이리무진</span><b>11대</b></div><ul class="md-trims"><li><span>9인승 시그니처</span><b>11대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>902대</b></div></div></div>
+            <p class="md-sum">잔여 <b>6,851대</b> · 매물 909건 · 차량가 3,686만~8,161만원 · 가격 문의 106건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 (9인승)</span><b>3,368대</b></div><ul class="md-trims"><li><span>노블레스</span><b>1,498대</b></li><li><span>X-Line</span><b>842대</b></li><li><span>프레스티지</span><b>807대</b></li><li><span>시그니처</span><b>115대</b></li><li><span>블랙 에디션</span><b>106대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 3.5 (9인승)</span><b>955대</b></div><ul class="md-trims"><li><span>노블레스</span><b>421대</b></li><li><span>프레스티지</span><b>258대</b></li><li><span>X-Line</span><b>187대</b></li><li><span>블랙 에디션</span><b>47대</b></li><li><span>시그니처</span><b>41대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6 하이브리드 하이리무진</span><b>868대</b></div><ul class="md-trims"><li><span>7인승 시그니처</span><b>461대</b></li><li><span>9인승 노블레스</span><b>145대</b></li><li><span>9인승 시그니처</span><b>94대</b></li><li class="is-muted"><span>트림 미표기</span><b>168대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 (7인승)</span><b>420대</b></div><ul class="md-trims"><li><span>노블레스</span><b>196대</b></li><li><span>X-Line</span><b>120대</b></li><li><span>블랙 에디션</span><b>70대</b></li><li><span>시그니처</span><b>23대</b></li><li><span>아웃도어</span><b>10대</b></li><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 3.5 (7인승)</span><b>195대</b></div><ul class="md-trims"><li><span>노블레스</span><b>32대</b></li><li><span>시그니처</span><b>20대</b></li><li><span>블랙 에디션</span><b>17대</b></li><li><span>X-Line</span><b>14대</b></li><li><span>아웃도어</span><b>2대</b></li><li class="is-muted"><span>트림 미표기</span><b>110대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 하이리무진</span><b>70대</b></div><ul class="md-trims"><li><span>9인승 시그니처</span><b>55대</b></li><li><span>7인승 시그니처</span><b>15대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 하이루프</span><b>13대</b></div><ul class="md-trims"><li><span>7인승 시그니처</span><b>13대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 3.5 하이리무진</span><b>11대</b></div><ul class="md-trims"><li><span>9인승 시그니처</span><b>11대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>951대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>봉고 3</b><span>2,810대</span></summary>
@@ -2173,16 +2385,16 @@
             <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 LPG 2.0 (렌터카/장애인용)</span><b>830대</b></div><ul class="md-trims"><li><span>렌터카 트렌디</span><b>563대</b></li><li><span>렌터카 프레스티지</span><b>267대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 2.0</span><b>750대</b></div><ul class="md-trims"><li><span>베스트 셀렉션</span><b>419대</b></li><li><span>프레스티지</span><b>189대</b></li><li><span>노블레스</span><b>117대</b></li><li><span>시그니처</span><b>22대</b></li><li><span>스마트 셀렉션</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6</span><b>658대</b></div><ul class="md-trims"><li><span>베스트 셀렉션</span><b>629대</b></li><li><span>프레스티지</span><b>22대</b></li><li><span>노블레스</span><b>5대</b></li><li><span>시그니처</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 2.0 하이브리드</span><b>175대</b></div><ul class="md-trims"><li><span>베스트 셀렉션</span><b>102대</b></li><li><span>노블레스</span><b>32대</b></li><li><span>프레스티지</span><b>27대</b></li><li><span>시그니처</span><b>14대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 LPG 2.0 (일반판매용)</span><b>2대</b></div><ul class="md-trims"><li><span>노블레스</span><b>1대</b></li><li><span>시그니처</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>3대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
+<details class="model-chip md-item"><summary><b>쏘렌토</b><span>1,781대</span></summary>
+            <div class="md-body">
+            <p class="md-sum">잔여 <b>1,781대</b> · 매물 300건 · 차량가 3,014만~5,867만원 · 가격 문의 55건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 2WD</span><b>1,483대</b></div><ul class="md-trims"><li><span>노블레스 (5인승)</span><b>639대</b></li><li><span>시그니처 (5인승)</span><b>287대</b></li><li><span>X-Line (5인승)</span><b>272대</b></li><li><span>노블레스 (6인승)</span><b>108대</b></li><li><span>X-Line (6인승)</span><b>72대</b></li><li><span>프레스티지 (5인승)</span><b>53대</b></li><li><span>X-Line (7인승)</span><b>13대</b></li><li><span>시그니처 (7인승)</span><b>7대</b></li><li><span>프레스티지 (7인승)</span><b>7대</b></li><li><span>블랙 에디션 (5인승)</span><b>5대</b></li><li><span>블랙 에디션 (7인승)</span><b>2대</b></li><li><span>노블레스 (7인승)</span><b>1대</b></li><li><span>프레스티지 (6인승)</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>16대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 2WD</span><b>7대</b></div><ul class="md-trims"><li><span>시그니처 (5인승)</span><b>3대</b></li><li><span>X-Line (5인승)</span><b>2대</b></li><li><span>노블레스 (5인승)</span><b>1대</b></li><li><span>프레스티지 (5인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 4WD</span><b>6대</b></div><ul class="md-trims"><li><span>X-Line (7인승)</span><b>3대</b></li><li><span>블랙 에디션 (5인승)</span><b>1대</b></li><li><span>시그니처 (5인승)</span><b>1대</b></li><li><span>시그니처 (6인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>285대</b></div></div></div>
+            <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
+            </div></details>
 <details class="model-chip md-item"><summary><b>니로</b><span>1,654대</span></summary>
             <div class="md-body">
             <p class="md-sum">잔여 <b>1,654대</b> · 매물 105건 · 차량가 3,092만~5,542만원 · 가격 문의 15건</p>
             <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 1.6 하이브리드</span><b>1,554대</b></div><ul class="md-trims"><li><span>프레스티지</span><b>890대</b></li><li><span>트렌디</span><b>531대</b></li><li><span>시그니처</span><b>99대</b></li><li class="is-muted"><span>트림 미표기</span><b>34대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>100대</b></div></div></div>
-            <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
-            </div></details>
-<details class="model-chip md-item"><summary><b>쏘렌토</b><span>1,653대</span></summary>
-            <div class="md-body">
-            <p class="md-sum">잔여 <b>1,653대</b> · 매물 286건 · 차량가 3,014만~5,867만원 · 가격 문의 53건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 2WD</span><b>1,365대</b></div><ul class="md-trims"><li><span>노블레스 (5인승)</span><b>589대</b></li><li><span>X-Line (5인승)</span><b>270대</b></li><li><span>시그니처 (5인승)</span><b>252대</b></li><li><span>노블레스 (6인승)</span><b>108대</b></li><li><span>X-Line (6인승)</span><b>72대</b></li><li><span>프레스티지 (5인승)</span><b>32대</b></li><li><span>X-Line (7인승)</span><b>13대</b></li><li><span>시그니처 (7인승)</span><b>7대</b></li><li><span>프레스티지 (7인승)</span><b>7대</b></li><li><span>블랙 에디션 (5인승)</span><b>5대</b></li><li><span>블랙 에디션 (7인승)</span><b>2대</b></li><li><span>노블레스 (7인승)</span><b>1대</b></li><li><span>프레스티지 (6인승)</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>6대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 2WD</span><b>7대</b></div><ul class="md-trims"><li><span>시그니처 (5인승)</span><b>3대</b></li><li><span>X-Line (5인승)</span><b>2대</b></li><li><span>노블레스 (5인승)</span><b>1대</b></li><li><span>프레스티지 (5인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드 4WD</span><b>6대</b></div><ul class="md-trims"><li><span>X-Line (7인승)</span><b>3대</b></li><li><span>블랙 에디션 (5인승)</span><b>1대</b></li><li><span>시그니처 (5인승)</span><b>1대</b></li><li><span>시그니처 (6인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>275대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>K8</b><span>1,427대</span></summary>
@@ -2191,10 +2403,10 @@
             <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드</span><b>1,029대</b></div><ul class="md-trims"><li><span>시그니처</span><b>463대</b></li><li><span>노블레스</span><b>370대</b></li><li><span>베스트 셀렉션</span><b>185대</b></li><li><span>시그니처 블랙</span><b>7대</b></li><li><span>노블레스 라이트</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 2.5</span><b>375대</b></div><ul class="md-trims"><li><span>베스트 셀렉션</span><b>202대</b></li><li><span>노블레스</span><b>119대</b></li><li><span>시그니처 블랙</span><b>13대</b></li><li><span>시그니처</span><b>12대</b></li><li><span>노블레스 라이트</span><b>3대</b></li><li class="is-muted"><span>트림 미표기</span><b>26대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 LPG 3.5 (일반판매용)</span><b>9대</b></div><ul class="md-trims"><li><span>노블레스</span><b>8대</b></li><li><span>프레스티지</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 3.5</span><b>8대</b></div><ul class="md-trims"><li><span>시그니처 AWD</span><b>3대</b></li><li><span>노블레스 2WD</span><b>2대</b></li><li><span>베스트 셀렉션 2WD</span><b>2대</b></li><li><span>시그니처 2WD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 LPG 3.5 (렌터카/장애인용/택시)</span><b>6대</b></div><ul class="md-trims"><li><span>렌터카 프레스티지</span><b>4대</b></li><li><span>택시 노블레스</span><b>2대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>EV3</b><span>1,095대</span></summary>
+<details class="model-chip md-item"><summary><b>EV3</b><span>874대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>1,095대</b> · 매물 300건 · 차량가 4,361만~5,971만원 · 가격 문의 50건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (롱레인지)</span><b>1,026대</b></div><ul class="md-trims"><li><span>어스 2WD</span><b>651대</b></li><li><span>GT-Line 2WD</span><b>172대</b></li><li><span>에어 2WD</span><b>169대</b></li><li><span>어스 4WD</span><b>24대</b></li><li><span>GT-Line 4WD</span><b>8대</b></li><li><span>에어 4WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (스탠다드)</span><b>43대</b></div><ul class="md-trims"><li><span>어스</span><b>29대</b></li><li><span>에어</span><b>8대</b></li><li><span>GT-Line</span><b>6대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (GT)</span><b>2대</b></div><ul class="md-trims"><li><span>GT</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>24대</b></div></div></div>
+            <p class="md-sum">잔여 <b>874대</b> · 매물 313건 · 차량가 4,361만~5,971만원 · 가격 문의 51건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (롱레인지)</span><b>805대</b></div><ul class="md-trims"><li><span>어스 2WD</span><b>367대</b></li><li><span>에어 2WD</span><b>215대</b></li><li><span>GT-Line 2WD</span><b>188대</b></li><li><span>어스 4WD</span><b>25대</b></li><li><span>GT-Line 4WD</span><b>8대</b></li><li><span>에어 4WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (스탠다드)</span><b>43대</b></div><ul class="md-trims"><li><span>어스</span><b>29대</b></li><li><span>에어</span><b>8대</b></li><li><span>GT-Line</span><b>6대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (GT)</span><b>2대</b></div><ul class="md-trims"><li><span>GT</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>24대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>타스만</b><span>721대</span></summary>
@@ -2205,8 +2417,8 @@
             </div></details>
 <details class="model-chip md-item"><summary><b>스포티지</b><span>712대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>712대</b> · 매물 294건 · 차량가 2,952만~4,916만원 · 가격 문의 80건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드</span><b>380대</b></div><ul class="md-trims"><li><span>노블레스 2WD</span><b>194대</b></li><li><span>시그니처 2WD</span><b>98대</b></li><li><span>프레스티지 2WD</span><b>43대</b></li><li><span>X-Line 2WD</span><b>34대</b></li><li><span>X-Line 4WD</span><b>4대</b></li><li><span>블랙 에디션 2WD</span><b>4대</b></li><li><span>프레스티지 4WD</span><b>2대</b></li><li><span>노블레스 4WD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6</span><b>290대</b></div><ul class="md-trims"><li><span>노블레스 2WD</span><b>99대</b></li><li><span>X-Line 2WD</span><b>63대</b></li><li><span>시그니처 2WD</span><b>48대</b></li><li><span>프레스티지 2WD</span><b>30대</b></li><li><span>시그니처 4WD</span><b>25대</b></li><li><span>블랙 에디션 2WD</span><b>16대</b></li><li><span>X-Line 4WD</span><b>6대</b></li><li><span>노블레스 4WD</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>42대</b></div></div></div>
+            <p class="md-sum">잔여 <b>712대</b> · 매물 292건 · 차량가 2,952만~4,916만원 · 가격 문의 81건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6 하이브리드</span><b>382대</b></div><ul class="md-trims"><li><span>노블레스 2WD</span><b>196대</b></li><li><span>시그니처 2WD</span><b>98대</b></li><li><span>프레스티지 2WD</span><b>43대</b></li><li><span>X-Line 2WD</span><b>34대</b></li><li><span>X-Line 4WD</span><b>4대</b></li><li><span>블랙 에디션 2WD</span><b>4대</b></li><li><span>프레스티지 4WD</span><b>2대</b></li><li><span>노블레스 4WD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6</span><b>288대</b></div><ul class="md-trims"><li><span>노블레스 2WD</span><b>99대</b></li><li><span>X-Line 2WD</span><b>63대</b></li><li><span>시그니처 2WD</span><b>48대</b></li><li><span>프레스티지 2WD</span><b>29대</b></li><li><span>시그니처 4WD</span><b>24대</b></li><li><span>블랙 에디션 2WD</span><b>16대</b></li><li><span>X-Line 4WD</span><b>6대</b></li><li><span>노블레스 4WD</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>42대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>봉고 3 EV</b><span>451대</span></summary>
@@ -2221,22 +2433,22 @@
             <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (롱레인지)</span><b>360대</b></div><ul class="md-trims"><li><span>어스 4WD</span><b>139대</b></li><li><span>어스 2WD</span><b>111대</b></li><li><span>에어 2WD</span><b>42대</b></li><li><span>GT-Line 2WD</span><b>35대</b></li><li><span>라이트 2WD</span><b>12대</b></li><li><span>에어 4WD</span><b>11대</b></li><li><span>GT-Line 4WD</span><b>7대</b></li><li><span>라이트 4WD</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (스탠다드)</span><b>7대</b></div><ul class="md-trims"><li><span>라이트 2WD</span><b>3대</b></li><li><span>어스 2WD</span><b>3대</b></li><li><span>에어 2WD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>79대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>셀토스</b><span>354대</span></summary>
+<details class="model-chip md-item"><summary><b>셀토스</b><span>343대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>354대</b> · 매물 136건 · 차량가 2,761만~3,981만원 · 가격 문의 63건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6</span><b>121대</b></div><ul class="md-trims"><li><span>시그니처 2WD</span><b>57대</b></li><li><span>프레스티지 2WD</span><b>32대</b></li><li><span>트렌디 2WD</span><b>30대</b></li><li><span>프레스티지 4WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 1.6 하이브리드</span><b>102대</b></div><ul class="md-trims"><li><span>프레스티지</span><b>56대</b></li><li><span>트렌디</span><b>37대</b></li><li><span>시그니처</span><b>6대</b></li><li class="is-muted"><span>트림 미표기</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.6 하이브리드</span><b>64대</b></div><ul class="md-trims"><li><span>트렌디</span><b>36대</b></li><li><span>프레스티지</span><b>26대</b></li><li><span>X-Line</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6</span><b>53대</b></div><ul class="md-trims"><li><span>시그니처 2WD</span><b>30대</b></li><li><span>프레스티지 2WD</span><b>19대</b></li><li><span>트렌디 2WD</span><b>4대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>14대</b></div></div></div>
+            <p class="md-sum">잔여 <b>343대</b> · 매물 127건 · 차량가 2,625만~3,981만원 · 가격 문의 57건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.6</span><b>110대</b></div><ul class="md-trims"><li><span>시그니처 2WD</span><b>48대</b></li><li><span>트렌디 2WD</span><b>32대</b></li><li><span>프레스티지 2WD</span><b>28대</b></li><li><span>프레스티지 4WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 1.6 하이브리드</span><b>96대</b></div><ul class="md-trims"><li><span>프레스티지</span><b>45대</b></li><li><span>트렌디</span><b>33대</b></li><li><span>시그니처</span><b>5대</b></li><li class="is-muted"><span>트림 미표기</span><b>13대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.6 하이브리드</span><b>63대</b></div><ul class="md-trims"><li><span>트렌디</span><b>35대</b></li><li><span>프레스티지</span><b>26대</b></li><li><span>X-Line</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 1.6</span><b>53대</b></div><ul class="md-trims"><li><span>시그니처 2WD</span><b>30대</b></li><li><span>프레스티지 2WD</span><b>19대</b></li><li><span>트렌디 2WD</span><b>4대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>21대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>레이</b><span>277대</span></summary>
+<details class="model-chip md-item"><summary><b>레이</b><span>264대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>277대</b> · 매물 67건 · 차량가 1,610만~2,055만원 · 가격 문의 24건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.0</span><b>270대</b></div><ul class="md-trims"><li><span>프레스티지</span><b>133대</b></li><li><span>시그니처</span><b>96대</b></li><li><span>트렌디</span><b>41대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.0 (2인승 밴)</span><b>7대</b></div><ul class="md-trims"><li><span>프레스티지 스페셜</span><b>5대</b></li><li><span>트렌디</span><b>2대</b></li></ul></div></div>
+            <p class="md-sum">잔여 <b>264대</b> · 매물 64건 · 차량가 1,615만~2,055만원 · 가격 문의 23건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.0</span><b>261대</b></div><ul class="md-trims"><li><span>프레스티지</span><b>120대</b></li><li><span>시그니처</span><b>95대</b></li><li><span>트렌디</span><b>46대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.0 (2인승 밴)</span><b>3대</b></div><ul class="md-trims"><li><span>프레스티지 스페셜</span><b>3대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>모닝</b><span>247대</span></summary>
+<details class="model-chip md-item"><summary><b>모닝</b><span>249대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>247대</b> · 매물 18건 · 차량가 1,551만~1,801만원 · 가격 문의 11건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.0</span><b>244대</b></div><ul class="md-trims"><li><span>프레스티지</span><b>238대</b></li><li><span>트렌디</span><b>5대</b></li><li><span>시그니처</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>3대</b></div></div></div>
+            <p class="md-sum">잔여 <b>249대</b> · 매물 19건 · 차량가 1,551만~1,801만원 · 가격 문의 11건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 1.0</span><b>243대</b></div><ul class="md-trims"><li><span>프레스티지</span><b>236대</b></li><li><span>트렌디</span><b>6대</b></li><li><span>시그니처</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>6대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>EV4</b><span>239대</span></summary>
@@ -2257,10 +2469,10 @@
             <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 오픈베드</span><b>91대</b></div><ul class="md-trims"><li><span>베이직 롱레인지</span><b>60대</b></li><li><span>베이직 스탠다드</span><b>26대</b></li><li><span>플러스 스탠다드</span><b>3대</b></li><li><span>플러스 롱레인지</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 카고</span><b>61대</b></div><ul class="md-trims"><li><span>롱 베이직 롱레인지</span><b>52대</b></li><li><span>롱 베이직 스탠다드</span><b>6대</b></li><li><span>컴팩트 베이직 스탠다드</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 프라임</span><b>4대</b></div><ul class="md-trims"><li><span>베이직</span><b>2대</b></li><li><span>플러스</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 패신저 5인승 (1-2-2)</span><b>1대</b></div><ul class="md-trims"><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 패신저 5인승 (2-3-0)</span><b>1대</b></div><ul class="md-trims"><li class="is-muted"><span>트림 미표기</span><b>1대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>EV5</b><span>48대</span></summary>
+<details class="model-chip md-item"><summary><b>EV5</b><span>47대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>48대</b> · 매물 38건 · 차량가 4,371만~5,956만원 · 가격 문의 2건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (스탠다드)</span><b>32대</b></div><ul class="md-trims"><li><span>GT-Line</span><b>12대</b></li><li><span>어스</span><b>10대</b></li><li><span>에어</span><b>10대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (롱레인지)(가격변경)</span><b>13대</b></div><ul class="md-trims"><li><span>에어 2WD</span><b>6대</b></li><li><span>어스 2WD</span><b>5대</b></li><li><span>GT-Line 2WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (롱레인지)</span><b>2대</b></div><ul class="md-trims"><li><span>어스 2WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (스탠다드)</span><b>1대</b></div><ul class="md-trims"><li><span>에어</span><b>1대</b></li></ul></div></div>
+            <p class="md-sum">잔여 <b>47대</b> · 매물 37건 · 차량가 4,371만~5,956만원 · 가격 문의 1건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (스탠다드)</span><b>32대</b></div><ul class="md-trims"><li><span>GT-Line</span><b>12대</b></li><li><span>어스</span><b>10대</b></li><li><span>에어</span><b>10대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기 (롱레인지)(가격변경)</span><b>13대</b></div><ul class="md-trims"><li><span>에어 2WD</span><b>6대</b></li><li><span>어스 2WD</span><b>5대</b></li><li><span>GT-Line 2WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (롱레인지)</span><b>1대</b></div><ul class="md-trims"><li><span>어스 2WD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기 (스탠다드)</span><b>1대</b></div><ul class="md-trims"><li><span>에어</span><b>1대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>K9</b><span>27대</span></summary>
@@ -2269,10 +2481,10 @@
             <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 3.8</span><b>23대</b></div><ul class="md-trims"><li><span>베스트 셀렉션 I AWD</span><b>21대</b></li><li><span>플래티넘 AWD</span><b>1대</b></li><li><span>플래티넘 RWD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 3.3</span><b>4대</b></div><ul class="md-trims"><li><span>베스트 셀렉션 II AWD</span><b>2대</b></li><li><span>마스터즈 AWD</span><b>1대</b></li><li><span>베스트 셀렉션 I AWD</span><b>1대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>레이 EV</b><span>15대</span></summary>
+<details class="model-chip md-item"><summary><b>레이 EV</b><span>12대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>15대</b> · 매물 7건 · 차량가 3,062만원 · 가격 문의 6건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기</span><b>8대</b></div><ul class="md-trims"><li><span>에어</span><b>8대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>7대</b></div></div></div>
+            <p class="md-sum">잔여 <b>12대</b> · 매물 6건 · 차량가는 상담 시 안내</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기</span><b>5대</b></div><ul class="md-trims"><li><span>에어</span><b>5대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>7대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
           </div>
@@ -2282,39 +2494,39 @@
         <summary>
           <span class="acc-rank">3</span>
           <span class="acc-name">제네시스 <small>9개 차종</small></span>
-          <span class="acc-qty">8,063<small>대</small></span>
+          <span class="acc-qty">7,904<small>대</small></span>
           <span class="acc-sign" aria-hidden="true"></span>
         </summary>
         <div class="acc-body">
           <div class="model-chips">
-<details class="model-chip md-item"><summary><b>G80</b><span>3,807대</span></summary>
+<details class="model-chip md-item"><summary><b>G80</b><span>3,601대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>3,807대</b> · 매물 530건 · 차량가 4,217만~14,494만원 · 가격 문의 2건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 2.5</span><b>1,868대</b></div><ul class="md-trims"><li><span>2WD</span><b>1,054대</b></li><li><span>AWD</span><b>805대</b></li><li class="is-muted"><span>트림 미표기</span><b>9대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2028년형 가솔린 터보 2.5</span><b>174대</b></div><ul class="md-trims"><li><span>AWD</span><b>135대</b></li><li><span>2WD</span><b>39대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 3.5</span><b>162대</b></div><ul class="md-trims"><li><span>AWD</span><b>124대</b></li><li><span>2WD</span><b>37대</b></li><li><span>스포츠 패키지 AWD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>1,603대</b></div></div></div>
+            <p class="md-sum">잔여 <b>3,601대</b> · 매물 510건 · 차량가 4,217만~14,494만원 · 가격 문의 2건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 2.5</span><b>1,702대</b></div><ul class="md-trims"><li><span>2WD</span><b>986대</b></li><li><span>AWD</span><b>710대</b></li><li class="is-muted"><span>트림 미표기</span><b>6대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2028년형 가솔린 터보 2.5</span><b>185대</b></div><ul class="md-trims"><li><span>AWD</span><b>144대</b></li><li><span>2WD</span><b>41대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 3.5</span><b>160대</b></div><ul class="md-trims"><li><span>AWD</span><b>125대</b></li><li><span>2WD</span><b>34대</b></li><li><span>스포츠 패키지 AWD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>1,554대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>GV70</b><span>2,318대</span></summary>
+<details class="model-chip md-item"><summary><b>GV70</b><span>2,324대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>2,318대</b> · 매물 387건 · 차량가 5,558만~8,078만원 · 가격 문의 37건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형  가솔린 터보 2.5</span><b>1,670대</b></div><ul class="md-trims"><li><span>AWD</span><b>1,382대</b></li><li><span>2WD</span><b>285대</b></li><li><span>스포츠 2WD</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형  가솔린 터보 2.5</span><b>478대</b></div><ul class="md-trims"><li><span>2WD</span><b>235대</b></li><li><span>AWD</span><b>233대</b></li><li><span>스포츠 2WD</span><b>1대</b></li><li><span>스포츠 AWD</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>8대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형  가솔린 터보 2.5(개별소비세 인하)</span><b>163대</b></div><ul class="md-trims"><li><span>AWD</span><b>131대</b></li><li><span>스포츠 AWD</span><b>2대</b></li><li><span>스포츠 2WD</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>29대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형  가솔린 터보 3.5(개별소비세 인하)</span><b>4대</b></div><ul class="md-trims"><li><span>스포츠 AWD</span><b>2대</b></li><li><span>2WD</span><b>1대</b></li><li><span>AWD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형  가솔린 터보 3.5</span><b>2대</b></div><ul class="md-trims"><li><span>AWD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>1대</b></div></div></div>
+            <p class="md-sum">잔여 <b>2,324대</b> · 매물 401건 · 차량가 5,558만~8,078만원 · 가격 문의 40건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형  가솔린 터보 2.5</span><b>1,669대</b></div><ul class="md-trims"><li><span>AWD</span><b>1,361대</b></li><li><span>2WD</span><b>276대</b></li><li><span>스포츠 2WD</span><b>3대</b></li><li class="is-muted"><span>트림 미표기</span><b>29대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형  가솔린 터보 2.5</span><b>467대</b></div><ul class="md-trims"><li><span>AWD</span><b>244대</b></li><li><span>2WD</span><b>221대</b></li><li><span>스포츠 2WD</span><b>1대</b></li><li><span>스포츠 AWD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형  가솔린 터보 2.5(개별소비세 인하)</span><b>181대</b></div><ul class="md-trims"><li><span>AWD</span><b>173대</b></li><li><span>2WD</span><b>3대</b></li><li><span>스포츠 AWD</span><b>3대</b></li><li><span>스포츠 2WD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형  가솔린 터보 3.5(개별소비세 인하)</span><b>4대</b></div><ul class="md-trims"><li><span>스포츠 AWD</span><b>2대</b></li><li><span>2WD</span><b>1대</b></li><li><span>AWD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형  가솔린 터보 3.5</span><b>2대</b></div><ul class="md-trims"><li><span>AWD</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>1대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>GV80</b><span>1,154대</span></summary>
+<details class="model-chip md-item"><summary><b>GV80</b><span>1,222대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>1,154대</b> · 매물 681건 · 차량가 6,133만~11,428만원 · 가격 문의 17건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 하이브리드</span><b>586대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>243대</b></li><li><span>2WD (5인승)</span><b>144대</b></li><li><span>AWD (7인승)</span><b>65대</b></li><li><span>AWD (6인승)</span><b>45대</b></li><li><span>2WD (7인승)</span><b>20대</b></li><li><span>2WD (6인승)</span><b>12대</b></li><li><span>BLACK (6인승)</span><b>1대</b></li><li class="is-muted"><span>트림 미표기</span><b>56대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5</span><b>149대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>108대</b></li><li><span>2WD (5인승)</span><b>27대</b></li><li><span>AWD (6인승)</span><b>5대</b></li><li><span>AWD (7인승)</span><b>5대</b></li><li><span>2WD (7인승)</span><b>3대</b></li><li><span>2WD (6인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 2.5</span><b>68대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>44대</b></li><li><span>2WD (5인승)</span><b>10대</b></li><li><span>AWD (7인승)</span><b>8대</b></li><li><span>2WD (7인승)</span><b>5대</b></li><li><span>2WD (6인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 3.5</span><b>39대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>29대</b></li><li><span>AWD (6인승)</span><b>4대</b></li><li><span>AWD (7인승)</span><b>3대</b></li><li><span>2WD (5인승)</span><b>1대</b></li><li><span>2WD (6인승)</span><b>1대</b></li><li><span>BLACK AWD (6인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 3.5</span><b>15대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>7대</b></li><li><span>AWD (6인승)</span><b>3대</b></li><li><span>BLACK AWD (6인승)</span><b>3대</b></li><li><span>AWD (7인승)</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 쿠페 가솔린 터보 2.5</span><b>2대</b></div><ul class="md-trims"><li><span>AWD (5인승) Coupe</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 쿠페 가솔린 터보 3.5-48V 일렉트릭 슈퍼차저</span><b>1대</b></div><ul class="md-trims"><li><span>BLACK AWD (5인승) Coupe</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>294대</b></div></div></div>
+            <p class="md-sum">잔여 <b>1,222대</b> · 매물 705건 · 차량가 6,353만~11,428만원 · 가격 문의 16건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5 하이브리드</span><b>615대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>281대</b></li><li><span>2WD (5인승)</span><b>143대</b></li><li><span>AWD (7인승)</span><b>66대</b></li><li><span>AWD (6인승)</span><b>36대</b></li><li><span>2WD (7인승)</span><b>27대</b></li><li><span>2WD (6인승)</span><b>16대</b></li><li><span>BLACK (6인승)</span><b>3대</b></li><li class="is-muted"><span>트림 미표기</span><b>43대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 2.5</span><b>177대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>128대</b></li><li><span>2WD (5인승)</span><b>26대</b></li><li><span>AWD (7인승)</span><b>8대</b></li><li><span>BLACK AWD (5인승)</span><b>6대</b></li><li><span>AWD (6인승)</span><b>5대</b></li><li><span>2WD (7인승)</span><b>3대</b></li><li><span>2WD (6인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 2.5</span><b>70대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>46대</b></li><li><span>2WD (5인승)</span><b>10대</b></li><li><span>AWD (7인승)</span><b>8대</b></li><li><span>2WD (7인승)</span><b>5대</b></li><li><span>2WD (6인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 3.5</span><b>40대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>30대</b></li><li><span>AWD (6인승)</span><b>4대</b></li><li><span>AWD (7인승)</span><b>3대</b></li><li><span>2WD (5인승)</span><b>1대</b></li><li><span>2WD (6인승)</span><b>1대</b></li><li><span>BLACK AWD (6인승)</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 가솔린 터보 3.5</span><b>19대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>11대</b></li><li><span>AWD (6인승)</span><b>3대</b></li><li><span>BLACK AWD (6인승)</span><b>3대</b></li><li><span>AWD (7인승)</span><b>2대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 쿠페 가솔린 터보 2.5</span><b>4대</b></div><ul class="md-trims"><li><span>AWD (5인승) Coupe</span><b>4대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2027년형 쿠페 가솔린 터보 3.5-48V 일렉트릭 슈퍼차저</span><b>1대</b></div><ul class="md-trims"><li><span>BLACK AWD (5인승) Coupe</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>296대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>G90</b><span>279대</span></summary>
+<details class="model-chip md-item"><summary><b>G90</b><span>278대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>279대</b> · 매물 29건 · 차량가 9,748만~18,299만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2025년형 가솔린 터보 3.5</span><b>278대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>255대</b></li><li><span>2WD (5인승)</span><b>19대</b></li><li><span>AWD (4인승) + 뒷좌석 컴포트 패키지Ⅰ</span><b>4대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2025년형 가솔린 터보 3.5-48V 일렉트릭 슈퍼차저</span><b>1대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>1대</b></li></ul></div></div>
+            <p class="md-sum">잔여 <b>278대</b> · 매물 31건 · 차량가 9,748만~18,299만원</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2025년형 가솔린 터보 3.5</span><b>276대</b></div><ul class="md-trims"><li><span>AWD (5인승)</span><b>255대</b></li><li><span>2WD (5인승)</span><b>17대</b></li><li><span>AWD (4인승) + 뒷좌석 컴포트 패키지Ⅰ</span><b>4대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2025년형 가솔린 터보 3.5-48V 일렉트릭 슈퍼차저</span><b>2대</b></div><ul class="md-trims"><li><span>AWD (4인승) + 뒷좌석 컴포트 패키지Ⅰ</span><b>1대</b></li><li><span>AWD (5인승)</span><b>1대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>GV90</b><span>239대</span></summary>
+<details class="model-chip md-item"><summary><b>GV90</b><span>212대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>239대</b> · 매물 161건 · 차량가 7,320만~18,364만원 · 가격 문의 2건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기</span><b>41대</b></div><ul class="md-trims"><li><span>스탠다드 (7인승)</span><b>29대</b></li><li><span>인디비쥬얼 라운지 시트 (6인승)</span><b>8대</b></li><li class="is-muted"><span>트림 미표기</span><b>4대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>198대</b></div></div></div>
+            <p class="md-sum">잔여 <b>212대</b> · 매물 136건 · 차량가 7,320만~17,929만원 · 가격 문의 2건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기</span><b>21대</b></div><ul class="md-trims"><li><span>스탠다드 (7인승)</span><b>15대</b></li><li><span>인디비쥬얼 라운지 시트 (6인승)</span><b>3대</b></li><li class="is-muted"><span>트림 미표기</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>191대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>GV60</b><span>139대</span></summary>
@@ -2326,19 +2538,19 @@
 <details class="model-chip md-item"><summary><b>Electrified G80</b><span>60대</span></summary>
             <div class="md-body">
             <p class="md-sum">잔여 <b>60대</b> · 매물 50건 · 차량가 7,063만~10,808만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기</span><b>60대</b></div><ul class="md-trims"><li><span>e-AWD</span><b>13대</b></li><li class="is-muted"><span>트림 미표기</span><b>47대</b></li></ul></div></div>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기</span><b>60대</b></div><ul class="md-trims"><li><span>e-AWD</span><b>12대</b></li><li class="is-muted"><span>트림 미표기</span><b>48대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>Electrified GV70</b><span>60대</span></summary>
             <div class="md-body">
             <p class="md-sum">잔여 <b>60대</b> · 매물 53건 · 차량가 8,059만~9,214만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기</span><b>60대</b></div><ul class="md-trims"><li><span>e-AWD</span><b>55대</b></li><li class="is-muted"><span>트림 미표기</span><b>5대</b></li></ul></div></div>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기</span><b>60대</b></div><ul class="md-trims"><li><span>e-AWD</span><b>54대</b></li><li class="is-muted"><span>트림 미표기</span><b>6대</b></li></ul></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
-<details class="model-chip md-item"><summary><b>G70</b><span>7대</span></summary>
+<details class="model-chip md-item"><summary><b>G70</b><span>8대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>7대</b> · 매물 7건 · 차량가 5,158만~7,893만원</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 2.5</span><b>3대</b></div><ul class="md-trims"><li><span>2WD</span><b>2대</b></li><li><span>AWD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>4대</b></div></div></div>
+            <p class="md-sum">잔여 <b>8대</b> · 매물 5건 · 차량가 6,465만~7,893만원</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 2.5</span><b>1대</b></div><ul class="md-trims"><li><span>2WD</span><b>1대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>7대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
           </div>
@@ -2348,15 +2560,15 @@
         <summary>
           <span class="acc-rank">4</span>
           <span class="acc-name">테슬라 <small>2개 차종</small></span>
-          <span class="acc-qty">372<small>대</small></span>
+          <span class="acc-qty">373<small>대</small></span>
           <span class="acc-sign" aria-hidden="true"></span>
         </summary>
         <div class="acc-body">
           <div class="model-chips">
-<details class="model-chip md-item"><summary><b>Model Y</b><span>343대</span></summary>
+<details class="model-chip md-item"><summary><b>Model Y</b><span>344대</span></summary>
             <div class="md-body">
-            <p class="md-sum">잔여 <b>343대</b> · 매물 54건 · 차량가 4,999만~7,685만원 · 가격 문의 19건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기</span><b>252대</b></div><ul class="md-trims"><li><span>Premium RWD</span><b>195대</b></li><li><span>Premium L AWD</span><b>32대</b></li><li><span>Premium Long Range AWD</span><b>20대</b></li><li class="is-muted"><span>트림 미표기</span><b>5대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기</span><b>67대</b></div><ul class="md-trims"><li><span>Premium RWD</span><b>60대</b></li><li><span>L AWD</span><b>7대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>24대</b></div></div></div>
+            <p class="md-sum">잔여 <b>344대</b> · 매물 54건 · 차량가 4,999만~7,685만원 · 가격 문의 20건</p>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2027년형 전기</span><b>252대</b></div><ul class="md-trims"><li><span>Premium RWD</span><b>195대</b></li><li><span>Premium L AWD</span><b>32대</b></li><li><span>Premium Long Range AWD</span><b>20대</b></li><li class="is-muted"><span>트림 미표기</span><b>5대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>2026년형 전기</span><b>68대</b></div><ul class="md-trims"><li><span>Premium RWD</span><b>61대</b></li><li><span>L AWD</span><b>7대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>24대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>Model 3</b><span>29대</span></summary>
@@ -2560,7 +2772,7 @@
 <details class="model-chip md-item"><summary><b>트랙스 크로스오버</b><span>12대</span></summary>
             <div class="md-body">
             <p class="md-sum">잔여 <b>12대</b> · 매물 7건 · 차량가 2,913만~2,928만원 · 가격 문의 5건</p>
-            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.2</span><b>12대</b></div><ul class="md-trims"><li><span>레드라인</span><b>7대</b></li><li><span>액티브</span><b>5대</b></li></ul></div></div>
+            <div class="md-lus"><div class="md-lu"><div class="md-lu-head"><span>2026년형 가솔린 터보 1.2</span><b>10대</b></div><ul class="md-trims"><li><span>레드라인</span><b>7대</b></li><li><span>액티브</span><b>3대</b></li></ul></div><div class="md-lu"><div class="md-lu-head"><span>라인업 미표기</span><b>2대</b></div></div></div>
             <p class="md-note">라인업·트림별 잔여 대수와 매물에 표시된 차량가 기준입니다. 실제 계약 가능 여부·색상은 상담으로 확인해 주세요.</p>
             </div></details>
 <details class="model-chip md-item"><summary><b>트레일블레이저</b><span>2대</span></summary>
