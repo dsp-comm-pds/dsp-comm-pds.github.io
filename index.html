@@ -2121,11 +2121,11 @@
               <div class="quote-model" id="quoteModel">장기렌트 · 그랜저 하이브리드</div>
               <div class="quote-figure" aria-live="polite" aria-atomic="true">
                 <span class="q-pre">월 약</span>
-                <span class="q-num" id="quoteFigure">75만 ~ 84만원대</span>
+                <span class="q-num" id="quoteFigure">68만 ~ 77만원대</span>
               </div>
               <div class="q-bar" aria-hidden="true">
-                <div class="q-bar-track"><div class="q-bar-fill" id="qBarFill" style="left:60%;width:8%"></div></div>
-                <div class="q-bar-scale"><span>0</span><span id="qBarMid">60만</span><span id="qBarMax">120만</span></div>
+                <div class="q-bar-track"><div class="q-bar-fill" id="qBarFill" style="left:61.8%;width:8.2%"></div></div>
+                <div class="q-bar-scale"><span>0</span><span id="qBarMid">55만</span><span id="qBarMax">110만</span></div>
               </div>
             </div>
             <div class="quote-body">
@@ -2145,8 +2145,8 @@
                 <div class="spec-row" id="specAppliedRow" hidden><span class="spec-k">실적용 차량가</span><span class="spec-v mono" id="specApplied">약 7,250만원</span></div>
                 <div class="spec-row" id="specShipRow"><span class="spec-k">출고 기준</span><span class="spec-v" id="specShip">특판 출고 (자동 할인 적용 · 상담 확인)</span></div>
                 <div class="spec-row" id="specDropRow" hidden><span class="spec-k">탁송지</span><span class="spec-v" id="specDrop">-</span></div>
-                <div class="spec-row"><span class="spec-k">예상 잔존가치</span><span class="spec-v mono" id="specResidual">약 2,561만원 (53%)</span></div>
-                <div class="spec-row"><span class="spec-k">총 납입 예상</span><span class="spec-v mono" id="specTotal">약 3,815만원</span></div>
+                <div class="spec-row"><span class="spec-k">예상 잔존가치</span><span class="spec-v mono" id="specResidual">약 2,948만원 (61%)</span></div>
+                <div class="spec-row"><span class="spec-k">총 납입 예상</span><span class="spec-v mono" id="specTotal">약 3,473만원</span></div>
               </div>
 
               <!-- ⓵ 반납 vs 인수 총비용 4칸 (모두 계산식 기준 예상값) -->
@@ -2163,17 +2163,17 @@
                   </div>
                   <div class="q-cost-cell">
                     <span class="q-cost-k">만기 인수가</span>
-                    <span class="q-cost-v" id="qCostResidual">약 2,561만원</span>
-                    <span class="q-cost-sub" id="qCostResidualSub">잔존가치 53% 기준 · 취득세·등록비 별도</span>
+                    <span class="q-cost-v" id="qCostResidual">약 2,948만원</span>
+                    <span class="q-cost-sub" id="qCostResidualSub">잔존가치 61% 기준 · 취득세·등록비 별도</span>
                   </div>
                   <div class="q-cost-cell">
                     <span class="q-cost-k">반납 총비용</span>
-                    <span class="q-cost-v" id="qCostReturn">3,600만 ~ 4,032만원</span>
+                    <span class="q-cost-v" id="qCostReturn">3,264만 ~ 3,696만원</span>
                     <span class="q-cost-sub" id="qCostReturnSub">월 납입 × 48개월</span>
                   </div>
                   <div class="q-cost-cell">
                     <span class="q-cost-k">인수 총비용</span>
-                    <span class="q-cost-v" id="qCostBuy">6,161만 ~ 6,593만원</span>
+                    <span class="q-cost-v" id="qCostBuy">6,212만 ~ 6,644만원</span>
                     <span class="q-cost-sub" id="qCostBuySub">반납 총비용 + 만기 인수가</span>
                   </div>
                 </div>
@@ -2785,8 +2785,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ═══════════ 차종 데이터 (국내 전 차종 · 주요 수입차) ═══════════ -->
-<script src="domestic-cars-data.js?v=20261229b"></script>
-<script src="imported-cars-data.js?v=20261229b"></script>
+<script src="domestic-cars-data.js?v=20261229c"></script>
+<script src="imported-cars-data.js?v=20261229c"></script>
 
 <!-- ═══════════ 견적 모델 (순수 계산 · DOM 접근 없음) ═══════════ -->
 <script>
@@ -2795,20 +2795,20 @@ var DSP = (function () {
 
   // price: 참고 차량가(만원), tax: 자동차세 연간(만원), ins: 보험료 연간 비율, res: [36,48,60]개월 잔존가치율
   var CARS = {
-    avante:   { name: '아반떼',            cls: '준중형 세단',   origin: 'domestic', brand: 'hyundai', price: 2398, tax: 29, ins: 0.022, res: [0.60, 0.50, 0.41] },
-    sonata:   { name: '쏘나타',            cls: '중형 세단',     origin: 'domestic', brand: 'hyundai', price: 3321, tax: 52, ins: 0.022, res: [0.61, 0.51, 0.42] },
-    grandeur: { name: '그랜저',            cls: '준대형 세단',   origin: 'domestic', brand: 'hyundai', price: 4833, tax: 65, ins: 0.022, res: [0.63, 0.53, 0.44] },
-    sportage: { name: '스포티지',          cls: '준중형 SUV',    origin: 'domestic', brand: 'kia', price: 3557, tax: 30, ins: 0.022, res: [0.64, 0.54, 0.45] },
-    sorento:  { name: '쏘렌토',            cls: '중형 SUV',      origin: 'domestic', brand: 'kia', price: 4576, tax: 30, ins: 0.022, res: [0.66, 0.56, 0.47] },
-    carnival: { name: '카니발',            cls: '대형 MPV',      origin: 'domestic', brand: 'kia', price: 4987, tax: 30, ins: 0.022, res: [0.65, 0.55, 0.46] },
-    g80:      { name: '제네시스 G80',      cls: '프리미엄 세단', origin: 'domestic', brand: 'genesis', price: 7160, tax: 75, ins: 0.022, res: [0.58, 0.48, 0.39] },
-    gv80:     { name: '제네시스 GV80',     cls: '프리미엄 SUV',  origin: 'domestic', brand: 'genesis', price: 8050, tax: 90, ins: 0.022, res: [0.61, 0.51, 0.42] },
-    eclass:   { name: '벤츠 E클래스',      cls: 'E200 / E300',   origin: 'imported', brand: 'benz', price: 7750, tax: 52, ins: 0.029, res: [0.60, 0.50, 0.41] },
-    bmw5:     { name: 'BMW 5시리즈',       cls: '520i',          origin: 'imported', brand: 'bmw', price: 7200, tax: 52, ins: 0.029, res: [0.57, 0.47, 0.38] },
-    glc:      { name: '벤츠 GLC',          cls: 'GLC 200 / 300', origin: 'imported', brand: 'benz', price: 8250, tax: 52, ins: 0.029, res: [0.61, 0.51, 0.42] },
-    xc60:     { name: '볼보 XC60',         cls: 'B5',            origin: 'imported', brand: 'volvo', price: 6570, tax: 51, ins: 0.028, res: [0.55, 0.45, 0.36] },
-    modely:   { name: '테슬라 모델 Y',     cls: '전기 SUV',      origin: 'imported', brand: 'tesla', price: 4999, tax: 13, ins: 0.030, res: [0.50, 0.40, 0.31] },
-    other:    { name: '기타 차종',         cls: '직접 입력',     origin: 'other',    brand: 'other', price: 4000, tax: 45, ins: 0.022, res: [0.60, 0.50, 0.41] }
+    avante:   { name: '아반떼',            cls: '준중형 세단',   origin: 'domestic', brand: 'hyundai', price: 2398, tax: 29, ins: 0.022, res: [0.65, 0.56, 0.47] },
+    sonata:   { name: '쏘나타',            cls: '중형 세단',     origin: 'domestic', brand: 'hyundai', price: 3321, tax: 52, ins: 0.022, res: [0.66, 0.57, 0.48] },
+    grandeur: { name: '그랜저',            cls: '준대형 세단',   origin: 'domestic', brand: 'hyundai', price: 4833, tax: 65, ins: 0.022, res: [0.70, 0.61, 0.52] },
+    sportage: { name: '스포티지',          cls: '준중형 SUV',    origin: 'domestic', brand: 'kia', price: 3557, tax: 30, ins: 0.022, res: [0.71, 0.62, 0.53] },
+    sorento:  { name: '쏘렌토',            cls: '중형 SUV',      origin: 'domestic', brand: 'kia', price: 4576, tax: 30, ins: 0.022, res: [0.73, 0.64, 0.55] },
+    carnival: { name: '카니발',            cls: '대형 MPV',      origin: 'domestic', brand: 'kia', price: 4987, tax: 30, ins: 0.022, res: [0.71, 0.62, 0.53] },
+    g80:      { name: '제네시스 G80',      cls: '프리미엄 세단', origin: 'domestic', brand: 'genesis', price: 7160, tax: 75, ins: 0.022, res: [0.70, 0.61, 0.52] },
+    gv80:     { name: '제네시스 GV80',     cls: '프리미엄 SUV',  origin: 'domestic', brand: 'genesis', price: 8050, tax: 90, ins: 0.022, res: [0.69, 0.60, 0.51] },
+    eclass:   { name: '벤츠 E클래스',      cls: 'E200 / E300',   origin: 'imported', brand: 'benz', price: 7750, tax: 52, ins: 0.029, res: [0.59, 0.50, 0.41] },
+    bmw5:     { name: 'BMW 5시리즈',       cls: '520i',          origin: 'imported', brand: 'bmw', price: 7200, tax: 52, ins: 0.029, res: [0.58, 0.49, 0.40] },
+    glc:      { name: '벤츠 GLC',          cls: 'GLC 200 / 300', origin: 'imported', brand: 'benz', price: 8250, tax: 52, ins: 0.029, res: [0.60, 0.51, 0.42] },
+    xc60:     { name: '볼보 XC60',         cls: 'B5',            origin: 'imported', brand: 'volvo', price: 6570, tax: 51, ins: 0.028, res: [0.58, 0.49, 0.40] },
+    modely:   { name: '테슬라 모델 Y',     cls: '전기 SUV',      origin: 'imported', brand: 'tesla', price: 4999, tax: 13, ins: 0.030, res: [0.54, 0.45, 0.36] },
+    other:    { name: '기타 차종',         cls: '직접 입력',     origin: 'other',    brand: 'other', price: 4000, tax: 45, ins: 0.022, res: [0.68, 0.59, 0.50] }
   };
 
   // ── 차종별 트림·옵션 (2027년형 · 2026년 12월 확인 제조사 공식 가격표 기준, 단위 만원) ──
