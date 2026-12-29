@@ -115,7 +115,8 @@
   .section{ padding:56px 0 }
   @media (min-width:900px){ .section{ padding:92px 0 } }
   .section-soft{ background:var(--surface) }
-  .section[id], #consult{ scroll-margin-top:calc(var(--header-h) + 10px) }
+  .section[id], #consult, #apply{ scroll-margin-top:calc(var(--header-h) + 10px) }
+  .anchor-jump{ display:block; height:0; scroll-margin-top:calc(var(--header-h) + 10px) }
 
   /* 섹션 머리말 — 좌측 정렬 · 골드 헤어라인 에디토리얼 */
   .s-head{ max-width:660px; margin:0 auto; text-align:center }
@@ -1351,6 +1352,57 @@
   .tp-sum .tp-sum-eq{ flex:1 1 auto; min-width:0; font-size:10.5px; font-weight:600; line-height:1.45; color:rgba(226,232,244,.78) }
   .tp-sum b{ flex:none; margin-left:auto; font-family:var(--mono); font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--gold-bright); white-space:nowrap }
   .tp-note{ margin:8px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted-2) }
+  .spec-row[hidden]{ display:none }
+
+  /* ───────── 엔진·유종 선택 칩 (라인업 2개 이상 차종) ───────── */
+  .tp-lineups{
+    margin:0 0 10px; padding:10px 11px 11px; border-radius:13px; min-width:0;
+    background:var(--card); border:1px solid var(--gold-line);
+  }
+  .tp-lineups-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; min-width:0 }
+  .lu-row{ display:flex; flex-wrap:wrap; gap:6px }
+  .lu-chip{ position:relative; display:block; cursor:pointer; min-width:0 }
+  .lu-chip input{ position:absolute; width:1px; height:1px; margin:0; opacity:0; pointer-events:none }
+  .lu-box{
+    display:flex; flex-direction:column; align-items:flex-start; gap:1px; min-height:44px; padding:7px 11px 7px;
+    border-radius:11px; border:1.5px solid var(--line-2); background:var(--card); color:var(--ink);
+    transition:background .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease), transform .1s var(--ease);
+  }
+  .lu-chip:hover .lu-box{ border-color:var(--muted-2) }
+  .lu-chip input:active + .lu-box{ transform:scale(.985) }
+  .lu-chip input:checked + .lu-box{
+    background:var(--navy-950); border-color:var(--navy-950); color:var(--btn-ink);
+    box-shadow:0 10px 18px -14px rgba(11,20,38,.6);
+  }
+  .lu-chip input:focus-visible + .lu-box{ outline:2px solid var(--gold); outline-offset:2px }
+  .lu-name{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; white-space:nowrap }
+  .lu-price{ font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:-.02em; line-height:1.3; color:var(--muted); white-space:nowrap }
+  .lu-chip input:checked + .lu-box .lu-price{ color:var(--gold-bright) }
+
+  /* 유종 요약(차종 카드 보조) · 상담 남기기 링크 */
+  .car-fuels{ font-size:10px; font-weight:700; letter-spacing:-.01em; color:var(--gold-deep); line-height:1.35 }
+  .car-sub{ font-size:10.5px; color:var(--muted-2); line-height:1.4 }
+  .car-more{ margin:11px 0 0; font-size:11.5px; line-height:1.5; color:var(--muted); text-align:right }
+  .car-more a{ color:var(--gold-deep); font-weight:800; text-decoration:underline; text-underline-offset:2px; white-space:nowrap }
+  .tp-more{
+    margin:10px 0 0; padding-top:9px; border-top:1px dashed var(--line);
+    font-size:11.5px; line-height:1.5; color:var(--muted); text-align:center;
+  }
+  .tp-more a{ color:var(--gold-deep); font-weight:800; text-decoration:underline; text-underline-offset:2px; white-space:nowrap }
+
+  /* 검색 결과 없음 — 상담 안내 카드 */
+  .ce-title{ margin:0 0 3px; font-size:14px; font-weight:800; letter-spacing:-.02em; line-height:1.4; color:var(--ink) }
+  .ce-sub{ margin:0 0 11px; font-size:12px; line-height:1.6; color:var(--muted) }
+  .ce-sub b{ color:var(--ink-2); font-weight:800 }
+  .ce-btns{ display:flex; gap:7px; flex-wrap:wrap; margin:0 0 10px }
+  .ce-btn{
+    flex:1 1 132px; display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:9px 12px;
+    border-radius:11px; font-size:13px; font-weight:800; letter-spacing:-.02em; text-align:center;
+  }
+  .ce-primary{ background:var(--navy-950); border:1.5px solid var(--navy-950); color:var(--btn-ink) }
+  .ce-kakao{ background:#FEE500; border:1.5px solid #E6CF00; color:#191919 }
+  .ce-hint{ margin:0; font-size:11.5px; line-height:1.55; color:var(--muted-2) }
+  .ce-hint b{ color:var(--ink-2); font-weight:800 }
 
   /* ───────── 차종 검색 · 브랜드 하위 필터 ───────── */
   .car-search{ position:relative; display:flex; align-items:center; margin:0 0 10px; min-width:0; }
@@ -1674,6 +1726,7 @@
             <div class="car-subfilter" id="importFilter" role="group" aria-label="수입차 브랜드 선택" hidden></div>
             <p class="filter-hint" id="filterHint" hidden></p>
             <div id="carGrid" aria-labelledby="t-car"></div>
+            <p class="car-more" id="carMore">원하시는 차종·유종이 없나요? <a href="#apply">상담 남기기 →</a></p>
             <div class="trim-panel" id="trimPanel" hidden></div>
             <div class="car-note" id="importNote" hidden>
               <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1855,6 +1908,7 @@
                 <div class="spec-row"><span class="spec-k">연간 주행거리</span><span class="spec-v" id="specMileage">연 2만 km</span></div>
                 <div class="spec-row"><span class="spec-k">고객 유형</span><span class="spec-v" id="specCustomer">개인사업자</span></div>
                 <div class="spec-row"><span class="spec-k">차종 구분</span><span class="spec-v" id="specOrigin">국산차</span></div>
+                <div class="spec-row" id="specLineupRow" hidden><span class="spec-k">선택 유종</span><span class="spec-v" id="specLineup">-</span></div>
                 <div class="spec-row"><span class="spec-k">선택 트림</span><span class="spec-v" id="specTrim">프리미엄</span></div>
                 <div class="spec-row"><span class="spec-k">기본 차량가</span><span class="spec-v mono" id="specBasePrice">4,833만 원</span></div>
                 <div class="spec-row"><span class="spec-k">선택 옵션</span><span class="spec-v" id="specOpts">없음</span></div>
@@ -1973,6 +2027,7 @@
       </div>
 
       <!-- ── 간편 상담 문의 폼 ── -->
+      <span id="apply" class="anchor-jump" aria-hidden="true"></span>
       <div class="consult" id="consult">
         <form class="consult-card" id="consultForm" action="https://formsubmit.co/pds9310@gmail.com" method="POST" novalidate>
           <input type="hidden" name="_subject" value="[DSP커뮤니케이션] 새 상담 문의가 도착했습니다">
@@ -2409,8 +2464,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ═══════════ 차종 데이터 (국내 전 차종 · 주요 수입차) ═══════════ -->
-<script src="domestic-cars-data.js?v=20261229"></script>
-<script src="imported-cars-data.js?v=20261229"></script>
+<script src="domestic-cars-data.js?v=20261229b"></script>
+<script src="imported-cars-data.js?v=20261229b"></script>
 
 <!-- ═══════════ 견적 모델 (순수 계산 · DOM 접근 없음) ═══════════ -->
 <script>
@@ -2421,10 +2476,10 @@ var DSP = (function () {
   var CARS = {
     avante:   { name: '아반떼',            cls: '준중형 세단',   origin: 'domestic', brand: 'hyundai', price: 2398, tax: 29, ins: 0.022, res: [0.60, 0.50, 0.41] },
     sonata:   { name: '쏘나타',            cls: '중형 세단',     origin: 'domestic', brand: 'hyundai', price: 3321, tax: 52, ins: 0.022, res: [0.61, 0.51, 0.42] },
-    grandeur: { name: '그랜저 하이브리드', cls: '준대형 세단',   origin: 'domestic', brand: 'hyundai', price: 4833, tax: 65, ins: 0.022, res: [0.63, 0.53, 0.44] },
+    grandeur: { name: '그랜저',            cls: '준대형 세단',   origin: 'domestic', brand: 'hyundai', price: 4833, tax: 65, ins: 0.022, res: [0.63, 0.53, 0.44] },
     sportage: { name: '스포티지',          cls: '준중형 SUV',    origin: 'domestic', brand: 'kia', price: 3557, tax: 30, ins: 0.022, res: [0.64, 0.54, 0.45] },
-    sorento:  { name: '쏘렌토 하이브리드', cls: '중형 SUV',      origin: 'domestic', brand: 'kia', price: 4576, tax: 30, ins: 0.022, res: [0.66, 0.56, 0.47] },
-    carnival: { name: '카니발 하이브리드', cls: '대형 MPV',      origin: 'domestic', brand: 'kia', price: 4987, tax: 30, ins: 0.022, res: [0.65, 0.55, 0.46] },
+    sorento:  { name: '쏘렌토',            cls: '중형 SUV',      origin: 'domestic', brand: 'kia', price: 4576, tax: 30, ins: 0.022, res: [0.66, 0.56, 0.47] },
+    carnival: { name: '카니발',            cls: '대형 MPV',      origin: 'domestic', brand: 'kia', price: 4987, tax: 30, ins: 0.022, res: [0.65, 0.55, 0.46] },
     g80:      { name: '제네시스 G80',      cls: '프리미엄 세단', origin: 'domestic', brand: 'genesis', price: 7160, tax: 75, ins: 0.022, res: [0.58, 0.48, 0.39] },
     gv80:     { name: '제네시스 GV80',     cls: '프리미엄 SUV',  origin: 'domestic', brand: 'genesis', price: 8050, tax: 90, ins: 0.022, res: [0.61, 0.51, 0.42] },
     eclass:   { name: '벤츠 E클래스',      cls: 'E200 / E300',   origin: 'imported', brand: 'benz', price: 7750, tax: 52, ins: 0.029, res: [0.60, 0.50, 0.41] },
@@ -2554,15 +2609,8 @@ var DSP = (function () {
       ]
     },
     g80: {
-      label: '2027년형 · 2.5 터보 / 3.5 터보 / 하이브리드', asOf: '2026-12-01', src: '제네시스 공식 가격표', def: 8,
+      label: '2.5 하이브리드', asOf: '2026-12-01', src: '제네시스 공식 가격표', def: 1,
       trims: [
-        { name: '2.5 터보 기본형 2WD', price: 6185 },
-        { name: '2.5 터보 기본형 AWD', price: 6465 },
-        { name: '2.5 터보 스포츠 패키지 2WD', price: 6720 },
-        { name: '2.5 터보 스포츠 패키지 AWD', price: 7000 },
-        { name: '2.5 터보 블랙 AWD', price: 8605 },
-        { name: '3.5 터보 기본형 AWD', price: 7125 },
-        { name: '3.5 터보 블랙 AWD', price: 9035 },
         { name: '하이브리드 2.5 터보 기본형 2WD', price: 6880 },
         { name: '하이브리드 2.5 터보 기본형 AWD', price: 7160 },
         { name: '하이브리드 2.5 터보 블랙 AWD', price: 9625 }
@@ -2579,15 +2627,10 @@ var DSP = (function () {
       ]
     },
     gv80: {
-      label: '2027년형 · 2.5 터보 / 3.5 터보 / 하이브리드', asOf: '2026-10-06', src: '제네시스 공식 가격표', def: 4,
+      label: '2.5 하이브리드', asOf: '2026-10-06', src: '제네시스 공식 가격표', def: 1,
       trims: [
-        { name: '2.5 터보 2WD', price: 6985 },
-        { name: '2.5 터보 AWD', price: 7355 },
         { name: '하이브리드 2WD', price: 7680 },
-        { name: '3.5 터보 AWD', price: 7905 },
         { name: '하이브리드 AWD', price: 8050 },
-        { name: 'Black 2.5 터보 AWD', price: 9590 },
-        { name: 'Black 3.5 터보 AWD', price: 10010 },
         { name: 'Hybrid Black AWD', price: 10325 }
       ],
       opts: [
@@ -2699,6 +2742,79 @@ var DSP = (function () {
     }
   })();
 
+
+  // ── 제네시스 G80·GV80: 기존 한 목록에 섞여 있던 엔진별 트림을 유종·엔진 라인업으로 분리 ──
+  (function () {
+    var g80 = DETAIL.g80, gv80 = DETAIL.gv80;
+    if (g80) {
+      g80.lineups = [
+        { id: 'gas25t', label: '2.5 가솔린 터보', fuel: '가솔린', asOf: g80.asOf, src: g80.src, tax: 65, def: 0,
+          trims: [
+            { name: '2.5 터보 기본형 2WD', price: 6185 },
+            { name: '2.5 터보 기본형 AWD', price: 6465 },
+            { name: '2.5 터보 스포츠 패키지 2WD', price: 6720 },
+            { name: '2.5 터보 스포츠 패키지 AWD', price: 7000 },
+            { name: '2.5 터보 블랙 AWD', price: 8605 }
+          ], opts: g80.opts },
+        { id: 'gas35t', label: '3.5 가솔린 터보', fuel: '가솔린', asOf: g80.asOf, src: g80.src, tax: 90, def: 0,
+          trims: [
+            { name: '3.5 터보 기본형 AWD', price: 7125 },
+            { name: '3.5 터보 블랙 AWD', price: 9035 }
+          ], opts: g80.opts },
+        { id: 'hev', label: '2.5 하이브리드', fuel: '하이브리드', asOf: g80.asOf, src: g80.src, tax: 75, def: 1,
+          trims: g80.trims, opts: g80.opts, taxNote: g80.taxNote || '' }
+      ];
+      g80.defLineup = 2;
+      g80.fuels = ['가솔린', '하이브리드'];
+    }
+    if (gv80) {
+      gv80.lineups = [
+        { id: 'gas25t', label: '2.5 가솔린 터보', fuel: '가솔린', asOf: gv80.asOf, src: gv80.src, tax: 65, def: 0,
+          trims: [
+            { name: '2.5 터보 2WD', price: 6985 },
+            { name: '2.5 터보 AWD', price: 7355 },
+            { name: 'Black 2.5 터보 AWD', price: 9590 }
+          ], opts: gv80.opts },
+        { id: 'gas35t', label: '3.5 가솔린 터보', fuel: '가솔린', asOf: gv80.asOf, src: gv80.src, tax: 90, def: 0,
+          trims: [
+            { name: '3.5 터보 AWD', price: 7905 },
+            { name: 'Black 3.5 터보 AWD', price: 10010 }
+          ], opts: gv80.opts },
+        { id: 'hev', label: '2.5 하이브리드', fuel: '하이브리드', asOf: gv80.asOf, src: gv80.src, tax: 90, def: 1,
+          trims: gv80.trims, opts: gv80.opts, taxNote: gv80.taxNote || '' }
+      ];
+      gv80.defLineup = 2;
+      gv80.fuels = ['가솔린', '하이브리드'];
+    }
+  })();
+
+  // ── 인기 차종(국내 6종) 추가 유종 라인업 — domestic-cars-data.js 의 DSP_DOMESTIC.lineups ──
+  (function () {
+    var ext = window.DSP_DOMESTIC && window.DSP_DOMESTIC.lineups;
+    if (!ext) return;
+    for (var id in ext) {
+      if (!Object.prototype.hasOwnProperty.call(ext, id)) continue;
+      var spec = ext[id], d = DETAIL[id], c = CARS[id];
+      if (!spec || !d || !spec.items) continue;
+      var list = [];
+      for (var i = 0; i < spec.items.length; i++) {
+        var it = spec.items[i];
+        if (it['self']) {
+          list.push({
+            id: it.id, label: it.label, fuel: it.fuel,
+            asOf: d.asOf, src: d.src, tax: (c && c.tax != null) ? c.tax : 0,
+            def: d.def, trims: d.trims, opts: d.opts, taxNote: (it.taxNote || d.taxNote || ''), optNote: d.optNote || ''
+          });
+        } else {
+          list.push(it);
+        }
+      }
+      d.lineups = list;
+      d.defLineup = spec.defLineup || 0;
+      d.fuels = spec.fuels || [];
+    }
+  })();
+
   var CAR_ORDER = ['avante', 'sonata', 'grandeur', 'sportage', 'sorento', 'carnival', 'g80', 'gv80',
                    'eclass', 'bmw5', 'glc', 'xc60', 'modely'].concat(EXT_ORDER, ['other']);
   var TERM_IDX = { '36': 0, '48': 1, '60': 2 };
@@ -2771,6 +2887,45 @@ var DSP = (function () {
     return out;
   }
 
+  // ── 유종·엔진 라인업 도우미 ──
+  function lineupsOf(id) {
+    var d = DETAIL[id];
+    return (d && d.lineups && d.lineups.length > 1) ? d.lineups : null;
+  }
+  function defLineupOf(id) {
+    var d = DETAIL[id];
+    if (!d || !d.lineups || !d.lineups.length) return 0;
+    var i = parseInt(d.defLineup, 10);
+    return (i >= 0 && i < d.lineups.length) ? i : 0;
+  }
+  function lineupIdxOf(id, raw) {
+    var lus = lineupsOf(id);
+    if (!lus) return -1;
+    var i = parseInt(raw, 10);
+    if (i >= 0 && i < lus.length) return i;
+    return defLineupOf(id);
+  }
+  function activeDetail(id, rawLineup) {
+    var d = DETAIL[id];
+    if (!d) return null;
+    var i = lineupIdxOf(id, rawLineup);
+    return i < 0 ? d : d.lineups[i];
+  }
+  function minPriceOf(id) {
+    var d = DETAIL[id];
+    if (!d) return 0;
+    var mn = null;
+    if (d.lineups && d.lineups.length) {
+      for (var i = 0; i < d.lineups.length; i++) {
+        var ts = d.lineups[i].trims;
+        for (var j = 0; j < ts.length; j++) if (mn === null || ts[j].price < mn) mn = ts[j].price;
+      }
+    } else {
+      for (var k = 0; k < d.trims.length; k++) if (mn === null || d.trims[k].price < mn) mn = d.trims[k].price;
+    }
+    return mn === null ? 0 : mn;
+  }
+
   function carOf(state) {
     var base = CARS[state.carModel] || CARS.grandeur;
     if (state.carModel === 'other') {
@@ -2781,9 +2936,11 @@ var DSP = (function () {
         trim: '', optNames: [], optTotal: 0
       };
     }
-    var det = DETAIL[state.carModel] || null;
-    var price = base.price, trim = '', optNames = [], optTotal = 0;
+    var lus = lineupsOf(state.carModel);
+    var det = activeDetail(state.carModel, state.carLineup);
+    var price = base.price, trim = '', optNames = [], optTotal = 0, lineupName = '';
     if (det) {
+      if (lus) lineupName = det.label || '';
       var ti = parseInt(state.carTrim, 10);
       if (!(ti >= 0 && ti < det.trims.length)) ti = det.def || 0;
       trim = det.trims[ti].name;
@@ -2798,8 +2955,8 @@ var DSP = (function () {
     }
     return {
       id: state.carModel, name: base.name, cls: base.cls, origin: base.origin,
-      price: price, tax: base.tax, ins: base.ins, res: base.res,
-      trim: trim, optNames: optNames, optTotal: optTotal
+      price: price, tax: (det && det.tax != null) ? det.tax : base.tax, ins: base.ins, res: base.res,
+      trim: trim, optNames: optNames, optTotal: optTotal, lineup: lineupName
     };
   }
 
@@ -2847,6 +3004,7 @@ var DSP = (function () {
       '· 상품 유형: ' + PRODUCT_LABEL[state.productType],
       '· 차종: ' + m.car.name
     ];
+    if (m.car.lineup) lines.push('· 유종: ' + m.car.lineup);
     if (m.car.trim) {
       lines.push('· 트림: ' + m.car.trim);
       lines.push('· 기본 차량가: ' + fmt(m.P - m.car.optTotal) + '만원');
@@ -2884,7 +3042,12 @@ var DSP = (function () {
     otherPrice: otherPrice,
     carOf: carOf,
     compute: compute,
-    copyText: copyText
+    copyText: copyText,
+    lineupsOf: lineupsOf,
+    defLineupOf: defLineupOf,
+    lineupIdxOf: lineupIdxOf,
+    activeDetail: activeDetail,
+    minPriceOf: minPriceOf
   };
 })();
 </script>
@@ -3011,6 +3174,8 @@ var DSP = (function () {
   var filterHint = byId('filterHint');
   var importNote = byId('importNote');
   var specOrigin = byId('specOrigin');
+  var specLineup = byId('specLineup');
+  var specLineupRow = byId('specLineupRow');
   var specTrim = byId('specTrim');
   var specBasePrice = byId('specBasePrice');
   var specOpts = byId('specOpts');
@@ -3044,15 +3209,15 @@ var DSP = (function () {
   var importFilter = 'all';
   var searchQuery = '';
   var otherPriceCardLabel = null;
-  var trimPanelCar = null;
+  var trimPanelKey = null;
 
   // ── 지금 인기 차종 카드 (48개월 · 무보증 · 오토리스/렌트 최저 참고가, 2026년 11월 판매 순위 반영) ──
   var POPULAR = [
     { id: 'modely',   name: '테슬라 모델 Y',     cls: '전기 SUV',          img: 'pop-modely.png',   badge: 'BEST' },
-    { id: 'sorento',  name: '쏘렌토 하이브리드', cls: '중형 SUV',          img: 'pop-sorento.png',  badge: 'BEST' },
-    { id: 'carnival', name: '카니발 하이브리드', cls: '대형 MPV',          img: 'pop-carnival.png', badge: '인기' },
-    { id: 'santafe',  name: '싼타페 하이브리드', cls: '중형 SUV',          img: 'pop-santafe.png',  badge: '인기', other: true, price: 4500 },
-    { id: 'grandeur', name: '그랜저 하이브리드', cls: '준대형 세단',        img: 'pop-grandeur.png', badge: 'BEST' },
+    { id: 'sorento',  name: '쏘렌토',          cls: '중형 SUV',          img: 'pop-sorento.png',  badge: 'BEST' },
+    { id: 'carnival', name: '카니발',          cls: '대형 MPV',          img: 'pop-carnival.png', badge: '인기' },
+    { id: 'santafe',  name: '싼타페',          cls: '중형 SUV',          img: 'pop-santafe.png',  badge: '인기' },
+    { id: 'grandeur', name: '그랜저',          cls: '준대형 세단',        img: 'pop-grandeur.png', badge: 'BEST' },
     { id: 'bmw5',     name: 'BMW 5시리즈',       cls: '수입 준대형 세단',   img: 'pop-bmw5.png',     badge: 'BEST' },
     { id: 'eclass',   name: '벤츠 E클래스',      cls: '수입 프리미엄 세단', img: 'pop-eclass.png',   badge: '인기' },
     { id: 'g80',      name: '제네시스 G80',      cls: '프리미엄 세단',      img: 'pop-g80.png',      badge: '인기' }
@@ -3157,14 +3322,16 @@ var DSP = (function () {
     var c = DSP.CARS[id];
     var cdet = DSP.DETAIL ? DSP.DETAIL[id] : null;
     var priceText = '직접 입력';
+    var subHTML = '';
     if (id !== 'other') {
       if (cdet) {
-        var mn = cdet.trims[0].price;
-        for (var k = 1; k < cdet.trims.length; k++) if (cdet.trims[k].price < mn) mn = cdet.trims[k].price;
-        priceText = fmt(mn) + '만원~';
+        priceText = fmt(DSP.minPriceOf(id)) + '만원~';
+        if (cdet.fuels && cdet.fuels.length > 1) subHTML = '<span class="opt-meta car-fuels">' + cdet.fuels.join('·') + '</span>';
       } else {
         priceText = '약 ' + fmt(c.price) + '만원';
       }
+    } else {
+      subHTML = '<span class="opt-meta car-sub">목록에 없는 차종 · 상담 남기기</span>';
     }
     return '<label class="opt car-opt">' +
       '<input type="radio" name="carModel" data-key="carModel" value="' + id + '">' +
@@ -3172,6 +3339,7 @@ var DSP = (function () {
         '<span class="opt-top"><span class="opt-meta car-cls">' + c.cls + '</span>' +
         '<span class="tick" aria-hidden="true">' + TICK + '</span></span>' +
         '<span class="opt-name car-name">' + c.name + '</span>' +
+        subHTML +
         '<span class="opt-meta car-price"' + (id === 'other' ? ' data-other-price' : '') + '>' + priceText + '</span>' +
       '</span></label>';
   }
@@ -3266,11 +3434,27 @@ var DSP = (function () {
         var id = DSP.CAR_ORDER[i];
         if (id === 'other') continue;
         var c = DSP.CARS[id];
-        var hay = normQuery(c.name + ' ' + (DSP.BRAND_LABEL[c.brand] || '') + ' ' + (c.cls || ''));
+        var cd = DSP.DETAIL ? DSP.DETAIL[id] : null;
+        var extra = '';
+        if (cd) {
+          if (cd.fuels) extra += ' ' + cd.fuels.join(' ');
+          if (cd.lineups) {
+            for (var lq = 0; lq < cd.lineups.length; lq++) extra += ' ' + cd.lineups[lq].label + ' ' + cd.lineups[lq].fuel;
+          }
+        }
+        var hay = normQuery(c.name + ' ' + (DSP.BRAND_LABEL[c.brand] || '') + ' ' + (c.cls || '') + extra);
         if (hay.indexOf(q) !== -1) hits.push(id);
       }
       if (!hits.length) {
-        html += '<p class="car-empty">‘<b>' + escHtml(String(searchQuery).trim()) + '</b>’에 맞는 차종이 없어요. 다른 이름으로 검색하거나 아래 <b>기타 차종</b>에 직접 입력해 주세요.</p>';
+        html += '<div class="car-empty" role="status">' +
+          '<p class="ce-title">찾으시는 차종이 목록에 없어요.</p>' +
+          '<p class="ce-sub">‘<b>' + escHtml(String(searchQuery).trim()) + '</b>’에 맞는 차종이 없습니다. 상담을 남겨 주시면 바로 견적 안내해 드릴게요.</p>' +
+          '<div class="ce-btns">' +
+            '<a class="ce-btn ce-primary" href="#apply">상담신청 남기기</a>' +
+            '<a class="ce-btn ce-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>' +
+          '</div>' +
+          '<p class="ce-hint">아래 <b>기타 차종</b>에 차종명과 예상 차량가를 직접 입력해 간단히 계산해 볼 수도 있어요.</p>' +
+          '</div>';
       } else {
         var order = DOMESTIC_BRANDS.concat(IMPORT_BRANDS);
         for (var bi = 0; bi < order.length; bi++) {
@@ -3361,7 +3545,16 @@ var DSP = (function () {
       if (storage) { try { tv = storage.getItem(tk); } catch (e) { tv = null; } }
       state[tk] = (tv !== null) ? tv : '';
     }
-    var d = trimOf(state.carModel);
+    var rlus = DSP.lineupsOf(state.carModel);
+    var rlv = null;
+    if (storage) { try { rlv = storage.getItem('carLineup'); } catch (e) { rlv = null; } }
+    if (rlus) {
+      var rli = parseInt(rlv, 10);
+      state.carLineup = (rli >= 0 && rli < rlus.length) ? String(rli) : '';
+    } else {
+      state.carLineup = '';
+    }
+    var d = curDetail();
     var st = null, so = null;
     if (storage) { try { st = storage.getItem('carTrim'); so = storage.getItem('carOpts'); } catch (e) { st = null; so = null; } }
     if (d) {
@@ -3377,9 +3570,13 @@ var DSP = (function () {
 
   // ── 트림·옵션 선택 패널 ──
   function trimOf(id) { return (DSP.DETAIL && DSP.DETAIL[id]) || null; }
+  function curDetail() { return DSP.activeDetail ? DSP.activeDetail(state.carModel, state.carLineup) : trimOf(state.carModel); }
+  function panelKey() { return state.carModel + ':' + (state.carLineup || ''); }
 
   function resetTrimForCar() {
-    var d = trimOf(state.carModel);
+    state.carLineup = '';
+    save('carLineup', '');
+    var d = curDetail();
     state.carTrim = d ? String(d.def || 0) : '';
     state.carOpts = '';
     save('carTrim', state.carTrim);
@@ -3388,10 +3585,27 @@ var DSP = (function () {
 
   function buildTrimPanel() {
     if (!trimPanel) return;
-    var d = trimOf(state.carModel);
-    trimPanelCar = state.carModel;
+    var d = curDetail();
+    var lus = DSP.lineupsOf(state.carModel);
+    trimPanelKey = panelKey();
     if (!d) { trimPanel.hidden = true; trimPanel.innerHTML = ''; return; }
-    var h = '<div class="tp-live" id="trimLiveBar" aria-live="polite" aria-atomic="true">' +
+    var h = '';
+    if (lus) {
+      h += '<div class="tp-lineups" id="trimLineups">' +
+        '<div class="tp-lineups-head"><span class="tp-title">엔진 · 유종</span><span class="tp-sub">' + lus.length + '개 유종 · 선택 시 차량가 자동 변경</span></div>' +
+        '<div class="lu-row" role="radiogroup" aria-label="엔진·유종 선택">';
+      for (var li = 0; li < lus.length; li++) {
+        var lu = lus[li];
+        var luMin = lu.trims[0].price;
+        for (var lk = 1; lk < lu.trims.length; lk++) if (lu.trims[lk].price < luMin) luMin = lu.trims[lk].price;
+        h += '<label class="lu-chip">' +
+          '<input type="radio" name="carLineup" value="' + li + '">' +
+          '<span class="lu-box"><span class="lu-name">' + lu.label + '</span>' +
+          '<span class="lu-price">' + fmt(luMin) + '만~</span></span></label>';
+      }
+      h += '</div></div>';
+    }
+    h += '<div class="tp-live" id="trimLiveBar" aria-live="polite" aria-atomic="true">' +
       '<div class="tp-live-cell"><span class="tp-live-k">차량가</span><span class="tp-live-v" id="trimLiveBase">-</span></div>' +
       '<div class="tp-live-cell"><span class="tp-live-k">옵션가</span><span class="tp-live-v" id="trimLiveOpt">0원</span></div>' +
       '<div class="tp-live-cell tp-live-total"><span class="tp-live-k">합계</span><span class="tp-live-v" id="trimLiveTotal">-</span></div>' +
@@ -3429,16 +3643,23 @@ var DSP = (function () {
     h += '<div class="tp-sum" id="trimSum" aria-live="polite"></div>' +
       '<p class="tp-note">트림·옵션 가격은 ' + d.asOf + ' 기준 ' + d.src + ' 값입니다.' +
       (d.taxNote ? ' ' + d.taxNote : '') +
-      ' 실제 견적은 색상·프로모션·재고에 따라 달라질 수 있습니다.</p>';
+      ' 실제 견적은 색상·프로모션·재고에 따라 달라질 수 있습니다.</p>' +
+      '<p class="tp-more">원하시는 차종·유종이 없나요? <a href="#apply">상담 남기기 →</a></p>';
     trimPanel.innerHTML = h;
     trimPanel.hidden = false;
   }
 
   function syncTrimPanel() {
     if (!trimPanel) return;
-    if (trimPanelCar !== state.carModel) buildTrimPanel();
-    var d = trimOf(state.carModel);
+    if (trimPanelKey !== panelKey()) buildTrimPanel();
+    var d = curDetail();
     if (!d) return;
+    var lus2 = DSP.lineupsOf(state.carModel);
+    if (lus2) {
+      var lj = DSP.lineupIdxOf(state.carModel, state.carLineup);
+      var lradios = trimPanel.querySelectorAll('input[name="carLineup"]');
+      for (var lr = 0; lr < lradios.length; lr++) lradios[lr].checked = (parseInt(lradios[lr].value, 10) === lj);
+    }
     var ti = parseInt(state.carTrim, 10);
     if (!(ti >= 0 && ti < d.trims.length)) ti = d.def || 0;
     var radios = trimPanel.querySelectorAll('input[name="carTrim"]');
@@ -3485,7 +3706,7 @@ var DSP = (function () {
     var m = DSP.compute(state);
     var up = m.up;
 
-    quoteModel.textContent = DSP.PRODUCT_LABEL[state.productType] + ' · ' + m.car.name;
+    quoteModel.textContent = DSP.PRODUCT_LABEL[state.productType] + ' · ' + m.car.name + (m.car.lineup ? ' ' + m.car.lineup : '');
     var rangeText = m.low + '만 ~ ' + m.high + '만원대';
     quoteFigure.textContent = rangeText;
 
@@ -3511,6 +3732,10 @@ var DSP = (function () {
     specMileage.textContent = DSP.MILEAGE_LABEL[state.mileage];
     specCustomer.textContent = DSP.CUSTOMER_LABEL[state.customerType];
     if (specOrigin) specOrigin.textContent = DSP.ORIGIN_LABEL[m.car.origin] || '국산차';
+    if (specLineup) {
+      if (m.car.lineup) { specLineup.textContent = m.car.lineup; if (specLineupRow) specLineupRow.hidden = false; }
+      else { if (specLineupRow) specLineupRow.hidden = true; }
+    }
     if (importNote) importNote.hidden = (m.car.origin !== 'imported');
 
     // 현재 탭·검색 결과 밖의 차종을 골라 두었을 때 안내
@@ -3635,8 +3860,23 @@ var DSP = (function () {
   document.addEventListener('change', function (e) {
     var t = e.target;
     if (!t) return;
+    if (t.type === 'radio' && t.name === 'carLineup') {
+      var llus = DSP.lineupsOf(state.carModel);
+      if (!llus) return;
+      var lli = parseInt(t.value, 10);
+      if (!(lli >= 0 && lli < llus.length)) return;
+      state.carLineup = String(lli);
+      save('carLineup', state.carLineup);
+      var lud = curDetail();
+      state.carTrim = String(lud ? (lud.def || 0) : 0);
+      state.carOpts = '';
+      save('carTrim', state.carTrim);
+      save('carOpts', state.carOpts);
+      render();
+      return;
+    }
     if (t.type === 'radio' && t.name === 'carTrim') {
-      var d = trimOf(state.carModel);
+      var d = curDetail();
       if (!d) return;
       var ti = parseInt(t.value, 10);
       if (!(ti >= 0 && ti < d.trims.length)) return;
@@ -3646,7 +3886,7 @@ var DSP = (function () {
       return;
     }
     if (t.type === 'checkbox' && t.getAttribute('data-opt') !== null) {
-      var d2 = trimOf(state.carModel);
+      var d2 = curDetail();
       if (!d2) return;
       var cur = DSP.parseOpts(state.carOpts, d2.opts.length);
       var idx = parseInt(t.getAttribute('data-opt'), 10);
@@ -3695,8 +3935,15 @@ var DSP = (function () {
       state[k] = e.newValue || '';
       if (k === 'carOtherName' && otherNameInput) otherNameInput.value = state[k];
       if (k === 'carOtherPrice' && otherPriceInput) otherPriceInput.value = state[k];
+    } else if (k === 'carLineup') {
+      var slus = DSP.lineupsOf(state.carModel);
+      var sli = parseInt(e.newValue, 10);
+      state.carLineup = (slus && sli >= 0 && sli < slus.length) ? String(sli) : '';
+      var sld = curDetail();
+      state.carTrim = sld ? String(sld.def || 0) : '';
+      state.carOpts = '';
     } else if (k === 'carTrim' || k === 'carOpts') {
-      var sd = trimOf(state.carModel);
+      var sd = curDetail();
       if (!sd) return;
       if (k === 'carTrim') {
         var sti = parseInt(e.newValue, 10);
@@ -3763,7 +4010,7 @@ var DSP = (function () {
   window.DSPQuote = {
     summary: function () {
       var m = DSP.compute(state);
-      return DSP.PRODUCT_LABEL[state.productType] + ' ' + m.car.name + (m.car.trim ? ' ' + m.car.trim : '') + ' · ' +
+      return DSP.PRODUCT_LABEL[state.productType] + ' ' + m.car.name + (m.car.lineup ? ' ' + m.car.lineup : '') + (m.car.trim ? ' ' + m.car.trim : '') + ' · ' +
         m.term + '개월 · ' + DSP.UPFRONT_LABEL[state.upfront] + ' · ' +
         DSP.MILEAGE_LABEL[state.mileage] + ' · ' + DSP.CUSTOMER_LABEL[state.customerType] +
         ' (참고 월 ' + m.low + '만~' + m.high + '만원)';
