@@ -177,11 +177,11 @@ window.DSP_IMPORTED = {
       opts: [],
       optNote:'수입차 공식 가격표는 트림별 기본 사양 중심으로 제공되어 개별 선택 옵션 가격은 상담 시 확인해 주세요.'
     } },
-    'bmw-x4': { brand:'bmw', name:'BMW X4', cls:'수입 중형 SUV', origin:'imported', price:7430, tax:52, ins:0.029, res:[0.75,0.65,0.56], detail: {
-      label:'2025년형 · 가솔린', asOf:'2026-07', src:'BMW 코리아 공식 가격표', def:0,
-      trims: [{ name:'xDrive20i xLine', price:7430 }, { name:'xDrive20i M Sport Pro SE', price:8040 }],
+    'bmw-x4': { brand:'bmw', name:'BMW X4', cls:'수입 중형 SUV', origin:'imported', price:8040, tax:52, ins:0.029, res:[0.75,0.65,0.56], detail: {
+      label:'2026년형 · 가솔린 20i / 디젤 20d', asOf:'2026-12-14', src:'BMW 코리아 공식 가격표', def:0,
+      trims: [{ name:'xDrive20i M 스포츠 프로', price:8040 }, { name:'xDrive20d M 스포츠', price:8340 }],
       opts: [],
-      optNote:'수입차 공식 가격표는 트림별 기본 사양 중심으로 제공되어 개별 선택 옵션 가격은 상담 시 확인해 주세요.'
+      optNote:'수입차 공식 가격표는 트림별 기본 사양 중심으로 제공되어 개별 선택 옵션 가격은 상담 시 확인해 주세요. (2026년 12월 BMW 가격표 기준 2개 트림)'
     } },
     'bmw-x5': { brand:'bmw', name:'BMW X5', cls:'수입 대형 SUV', origin:'imported', price:12520, tax:78, ins:0.029, res:[0.72,0.62,0.53], detail: {
       label:'2026년형 · 가솔린', asOf:'2026-07', src:'BMW 코리아 공식 가격표', def:0,
