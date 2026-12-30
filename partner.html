@@ -1741,11 +1741,12 @@
 
       <!-- ── 에이전시·파트너 상담 신청서 ── -->
       <div class="consult" id="apply">
-        <form class="consult-card" id="consultForm" action="https://formsubmit.co/pds9310@gmail.com" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="[DSP커뮤니케이션] 새 에이전시·파트너 상담 문의가 도착했습니다">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://dsp-comm-pds.github.io/partner.html#apply">
-          <input class="ci-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <form class="consult-card" id="consultForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="27e0abeb-c1f9-4860-b588-1fa1bafcd654">
+          <input type="hidden" name="subject" value="[DSP커뮤니케이션] 새 에이전시·파트너 상담 문의가 도착했습니다">
+          <input type="hidden" name="from_name" value="DSP커뮤니케이션 홈페이지">
+          <input type="hidden" name="redirect" value="https://dsp-comm-pds.github.io/partner.html#apply">
+          <input class="ci-honey" type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <div class="consult-head">
             <p class="ci-kicker">Consult Application</p>
@@ -1811,7 +1812,7 @@
             <span class="ci-submit-txt">상담신청 남기기</span>
           </button>
 
-          <p class="ci-submit-hint">전송 완료까지 최대 1분 정도 걸릴 수 있습니다. 잠시만 기다려 주세요.</p>
+          <p class="ci-submit-hint">전송에는 보통 몇 초 정도 걸립니다. 잠시만 기다려 주세요.</p>
 
           <p class="ci-status" id="ciStatus" role="status" aria-live="polite"></p>
 
@@ -1941,8 +1942,10 @@
   var form = document.getElementById('consultForm');
   if (!form) return;
 
-  var ENDPOINT = 'https://formsubmit.co/ajax/pds9310@gmail.com';
+  var ENDPOINT = 'https://api.web3forms.com/submit';
+  var ACCESS_KEY = '27e0abeb-c1f9-4860-b588-1fa1bafcd654';
   var SUBJECT = '[DSP커뮤니케이션] 새 에이전시·파트너 상담 문의가 도착했습니다';
+  var FROM_NAME = 'DSP커뮤니케이션 홈페이지';
   var SUBMIT_LABEL = '상담신청 남기기';
 
   var nameEl = document.getElementById('ciName');
@@ -2047,9 +2050,9 @@
 
   function payload() {
     return {
-      _subject: SUBJECT,
-      _template: 'table',
-      _captcha: 'false',
+      access_key: ACCESS_KEY,
+      subject: SUBJECT,
+      from_name: FROM_NAME,
       '성함': nameEl ? trim(nameEl.value.replace(/\s+/g, ' ')) : '',
       '연락처': phoneEl ? trim(phoneEl.value) : '',
       '현재 영업 형태': (roleEl && roleEl.value) || '미입력',
@@ -2091,14 +2094,8 @@
     }
   }
 
-  function handleSuccess(data) {
+  function handleSuccess() {
     setSending(false);
-    // FormSubmit 첫 사용 시에는 전송 전에 수신 확인(활성화)이 필요해 "확인 필요" 응답이 올 수 있습니다.
-    var msg = String((data && data.message) || '');
-    if (data && (data.success === false || data.success === 'false') && /activat|confirm/i.test(msg)) {
-      showFailure('activation pending: ' + msg);
-      return;
-    }
     showDone();
   }
 
@@ -2106,14 +2103,12 @@
     var text = r.text, statusCode = r.status, ok = r.ok;
     var data = null;
     try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+    // Web3Forms는 성공 시 HTTP 200 + {"success": true, "message": "..."} JSON을 반환한다.
     var isOk = !!ok && !!data && (data.success === true || data.success === 'true');
-    if (isOk) { handleSuccess(data); return; }
-    if (data && (data.success === false || data.success === 'false')) {
-      var m = String(data.message || '');
-      if (/activat|confirm/i.test(m)) { setSending(false); showFailure('activation pending: ' + m); return; }
-    }
+    if (isOk) { handleSuccess(); return; }
     setSending(false);
-    showFailure('HTTP ' + statusCode + ' / ' + String(text || '').slice(0, 160));
+    var failMsg = data && data.message ? String(data.message) : String(text || '').slice(0, 160);
+    showFailure('HTTP ' + statusCode + ' / ' + failMsg);
   }
 
   function send(body) {
@@ -2134,10 +2129,10 @@
       if (typeof window.AbortController === 'function') {
         var ctrl = new AbortController();
         opts.signal = ctrl.signal;
-        // FormSubmit AJAX 응답이 60초 안팎까지 걸릴 수 있어 넉넉히 기다린다.
+        // Web3Forms는 보통 몇 초 안에 응답한다. 지연 시 30초 뒤 중립 안내로 넘긴다.
         timer = setTimeout(function () {
           try { ctrl.abort(); } catch (e) {}
-        }, 120000);
+        }, 30000);
       }
       window.fetch(ENDPOINT, opts).then(function (res) {
         return res.text().then(function (text) {
@@ -2153,7 +2148,7 @@
               statusEl.textContent = '접수가 지연되고 있습니다. 잠시 후에도 연락이 없으시면 카카오톡·전화로 문의해 주세요.';
               statusEl.classList.remove('is-error');
             }
-            if (window.console && console.warn) console.warn('[DSP 에이전시 상담폼] 응답 지연: 120초 안에 서버 응답을 받지 못했습니다.');
+            if (window.console && console.warn) console.warn('[DSP 에이전시 상담폼] 응답 지연: 30초 안에 서버 응답을 받지 못했습니다.');
             return;
           }
           showFailure('network error: ' + (e && e.message ? e.message : e));

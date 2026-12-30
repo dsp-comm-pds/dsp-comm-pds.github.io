@@ -5,11 +5,11 @@
      오프라인일 때만 캐시 폴백)
    - 아이콘·이미지 등 정적 리소스 : stale-while-revalidate
      (요청 URL의 ?v= 캐시 버스트 쿼리를 캐시 키로 그대로 존중)
-   - 외부 도메인 요청(formsubmit, open.kakao 등)은 가로채지 않음
+   - 외부 도메인 요청(web3forms, open.kakao 등)은 가로채지 않음
    ============================================================ */
 'use strict';
 
-var VERSION = 'v20261229b';
+var VERSION = 'v20261230a';
 var CACHE = 'dsp-pwa-' + VERSION;
 
 /* 설치 시 미리 받아 두는 핵심 쉘 (오프라인 최소 동작 보장) */
@@ -135,7 +135,7 @@ self.addEventListener('fetch', function (event) {
 
   var url;
   try { url = new URL(request.url); } catch (e) { return; }
-  /* 외부 도메인(formsubmit, open.kakao 등)은 SW가 가로채지 않음 */
+  /* 외부 도메인(web3forms, open.kakao 등)은 SW가 가로채지 않음 */
   if (!sameOrigin(url)) return;
   /* 서비스 워커 스크립트 자체는 브라우저가 직접 관리 */
   if (url.pathname === '/sw.js' || /\/sw\.js$/.test(url.pathname)) return;
