@@ -9,7 +9,7 @@
    ============================================================ */
 'use strict';
 
-var VERSION = 'v20261230a';
+var VERSION = 'v20261230b';
 var CACHE = 'dsp-pwa-' + VERSION;
 
 /* 설치 시 미리 받아 두는 핵심 쉘 (오프라인 최소 동작 보장) */
@@ -18,6 +18,7 @@ var CORE = [
   './index.html',
   './stock.html',
   './partner.html',
+  './blog.html',
   './manifest.webmanifest',
   './assets/icon-192.png',
   './assets/icon-512.png',

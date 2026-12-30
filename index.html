@@ -1671,6 +1671,83 @@
     .quote-sec .block-head{ margin-bottom:10px; }
   }
 
+  /* ───────── 매거진 (최신 글 미리보기 · blog.html 연결) ───────── */
+  .mag-sec{
+    position:relative; overflow:hidden;
+    padding:44px 0 46px;
+    background:
+      radial-gradient(760px 320px at 90% -10%, rgba(201,164,92,.20) 0%, rgba(201,164,92,0) 62%),
+      linear-gradient(160deg, #0B1426 0%, #101D35 58%, #16274A 100%);
+    color:#fff;
+  }
+  @media (min-width:900px){ .mag-sec{ padding:76px 0 78px } }
+  .mag-sec::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,0));
+            mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,0));
+  }
+  .mag-sec .wrap{ position:relative; z-index:1 }
+  .mag-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap }
+  .mag-kicker{
+    display:inline-flex; align-items:center; gap:9px; margin:0;
+    color:var(--gold-bright); font-size:11.5px; font-weight:800; letter-spacing:.16em; line-height:1.4;
+  }
+  .mag-kicker::before{ content:""; width:22px; height:1.5px; border-radius:2px; background:var(--gold); flex:none }
+  .mag-h{ margin:10px 0 0; font-size:clamp(22px, 3.6vw, 32px); line-height:1.28; font-weight:900; letter-spacing:-.035em; color:#fff }
+  .mag-all{
+    display:inline-flex; align-items:center; gap:6px; flex:none;
+    height:40px; padding:0 16px; border-radius:999px;
+    border:1px solid rgba(201,164,92,.55); color:var(--gold-bright);
+    background:linear-gradient(180deg, rgba(201,164,92,.18) 0%, rgba(201,164,92,.06) 100%);
+    font-size:12.5px; font-weight:800; letter-spacing:-.01em; line-height:1;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 6px 14px -8px rgba(0,0,0,.55);
+    transition:border-color .15s var(--ease), background .15s var(--ease), transform .1s var(--ease);
+  }
+  .mag-all:hover{ border-color:rgba(201,164,92,.95); background:linear-gradient(180deg, rgba(201,164,92,.28) 0%, rgba(201,164,92,.12) 100%) }
+  .mag-all:active{ transform:translateY(1px) }
+  .mag-all svg{ flex:none }
+  .mag-card{
+    display:flex; flex-direction:column; margin-top:20px; overflow:hidden;
+    border-radius:22px;
+    background:linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.045) 100%);
+    border:1px solid rgba(201,164,92,.32);
+    box-shadow:0 26px 50px -34px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12);
+    transition:transform .18s var(--ease), border-color .18s var(--ease);
+  }
+  @media (min-width:760px){
+    .mag-card{ flex-direction:row; align-items:stretch; margin-top:26px; border-radius:26px }
+  }
+  @media (hover:hover) and (pointer:fine){ .mag-card:hover{ transform:translateY(-2px); border-color:rgba(201,164,92,.65) } }
+  .mag-thumb{
+    display:block; flex:none; aspect-ratio:1/1; background:#FAF7F2; overflow:hidden;
+    border-bottom:1px solid rgba(201,164,92,.22);
+  }
+  .mag-thumb img{ display:block; width:100%; height:100%; object-fit:cover }
+  @media (min-width:760px){
+    .mag-thumb{ width:280px; border-bottom:0; border-right:1px solid rgba(201,164,92,.22) }
+  }
+  .mag-body{ display:flex; flex-direction:column; flex:1; min-width:0; padding:16px 18px 18px }
+  @media (min-width:760px){ .mag-body{ padding:24px 28px 24px } }
+  .mag-meta{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px; font-weight:700; color:rgba(226,232,244,.62) }
+  .mag-badge{
+    display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px;
+    background:linear-gradient(180deg,#F0D9AA 0%, #D5B06C 100%); color:#0b1426;
+    font-size:11px; font-weight:800; line-height:1;
+  }
+  .mag-meta time{ font-variant-numeric:tabular-nums }
+  .mag-title{ display:block; margin-top:10px; font-size:17px; line-height:1.45; font-weight:900; letter-spacing:-.025em; color:#fff; text-wrap:balance }
+  @media (min-width:760px){ .mag-title{ font-size:20px; line-height:1.42 } }
+  .mag-excerpt{
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    margin-top:8px; font-size:13.5px; line-height:1.7; color:rgba(226,232,244,.72);
+  }
+  @media (min-width:760px){ .mag-excerpt{ font-size:14.5px } }
+  .mag-more{ display:inline-flex; align-items:center; gap:5px; margin-top:14px; font-size:12.5px; font-weight:800; color:var(--gold-bright) }
+  .mag-more svg{ transition:transform .15s var(--ease) }
+  .mag-card:hover .mag-more svg{ transform:translateX(3px) }
+
 </style>
 </head>
 <body>
@@ -1711,6 +1788,7 @@
       <a class="nav-opt" href="#about">소개</a>
       <a href="#popular">지금 인기</a>
       <a href="stock.html">오늘의 선구매 즉시출고</a>
+      <a href="blog.html">매거진</a>
       <a href="#quote">간편견적</a>
       <a href="#contact">상담신청</a>
       <a class="nav-opt" href="#compare">렌트vs리스</a>
@@ -2697,6 +2775,32 @@
     </div>
   </section>
 
+  <!-- ══════════ 07 매거진 (최신 글 미리보기 — .tmp/build_blog.py가 마커 사이를 갱신) ══════════ -->
+  <section class="mag-sec" id="magazine" aria-labelledby="magazine-title">
+    <div class="wrap">
+      <div class="mag-head">
+        <div>
+          <p class="mag-kicker">MAGAZINE · 신차 정보</p>
+          <h2 class="mag-h" id="magazine-title">최신 매거진</h2>
+        </div>
+        <a class="mag-all" href="blog.html">전체 보기
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5"/></svg>
+        </a>
+      </div>
+      <!-- MAGAZINE-PREVIEW:START -->
+      <a class="mag-card" href="posts/carnival-grandeur-hev-2026-12-30.html">
+        <span class="mag-thumb"><img src="assets/blog/carnival-grandeur-20261230/thumb.png" alt="카니발·그랜저 하이브리드 선구매 가이드 — 사업자·패밀리카 장기렌트 체크포인트" width="1080" height="1080" loading="lazy" decoding="async"></span>
+        <span class="mag-body">
+          <span class="mag-meta"><span class="mag-badge">모델 가이드</span><time datetime="2026-12-30">2026. 12. 30. (수)</time></span>
+          <strong class="mag-title">카니발·그랜저 하이브리드 선구매 즉시출고, 사업자·패밀리카 장기렌트 체크포인트</strong>
+          <span class="mag-excerpt">카니발·그랜저 하이브리드 선구매 재고 8,821대. 트림·색상·옵션·세제 포인트를 정리했습니다.</span>
+          <span class="mag-more">읽어보기 <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5"/></svg></span>
+        </span>
+      </a>
+<!-- MAGAZINE-PREVIEW:END -->
+    </div>
+  </section>
+
 
 </main>
 
@@ -2716,6 +2820,7 @@
         <a href="tel:01094919310">전화 010-9491-9310</a>
         <a href="#consult">상담신청</a>
         <a href="stock.html">오늘의 선구매 즉시출고</a>
+        <a href="blog.html">매거진</a>
         <a href="partner.html">에이전시·파트너 모집</a>
         <button type="button" class="foot-install" id="pwaInstallFoot" hidden>
           <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg>

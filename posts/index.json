@@ -1,0 +1,29 @@
+{
+  "generated": "2026-12-30",
+  "site": "https://dsp-comm-pds.github.io/",
+  "categories": {
+    "stock": "출고·재고",
+    "tax": "세금·비용",
+    "model": "모델 가이드"
+  },
+  "posts": [
+    {
+      "slug": "carnival-grandeur-hev-2026-12-30",
+      "url": "posts/carnival-grandeur-hev-2026-12-30.html",
+      "title": "카니발·그랜저 하이브리드 선구매 즉시출고, 사업자·패밀리카 장기렌트 체크포인트",
+      "excerpt": "카니발·그랜저 하이브리드 선구매 재고 8,821대. 트림·색상·옵션·세제 포인트를 정리했습니다.",
+      "description": "12월 30일 기준 카니발·그랜저 선구매 즉시출고 재고 11,645대 중 하이브리드가 8,821대입니다. 사업자·패밀리카 장기렌트 전에 확인할 트림·색상·옵션·세제 포인트를 정리했습니다.",
+      "categories": [
+        "model",
+        "stock",
+        "tax"
+      ],
+      "category": "model",
+      "category_label": "모델 가이드",
+      "date": "2026-12-30",
+      "reading": "5분",
+      "thumb": "assets/blog/carnival-grandeur-20261230/thumb.png",
+      "thumb_alt": "카니발·그랜저 하이브리드 선구매 가이드 — 사업자·패밀리카 장기렌트 체크포인트"
+    }
+  ]
+}
