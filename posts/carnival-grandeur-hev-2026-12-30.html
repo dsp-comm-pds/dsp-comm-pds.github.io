@@ -897,6 +897,63 @@
   });
 })();
 </script>
+<!-- ═══════════ 유입경로 추적 (UTM → sessionStorage → 상담폼 '유입경로' 필드) ═══════════ -->
+<script id="inflowTrack">
+(function () {
+  'use strict';
+  var KEY = 'dsp_inflow';
+  function clean(v) {
+    return String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 120);
+  }
+  function read() {
+    var v = '';
+    try { v = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+    return v;
+  }
+  function save(v) {
+    try { sessionStorage.setItem(KEY, v); } catch (e) {}
+  }
+  var s = '', m = '', c = '';
+  try {
+    var q = new URLSearchParams(location.search);
+    s = clean(q.get('utm_source'));
+    m = clean(q.get('utm_medium'));
+    c = clean(q.get('utm_campaign'));
+  } catch (e) {}
+  var val = '';
+  if (s || m || c) {
+    var parts = [s, m, c];
+    while (parts.length && !parts[parts.length - 1]) parts.pop();
+    for (var i = 0; i < parts.length; i++) if (!parts[i]) parts[i] = '-';
+    val = parts.join(' / ');
+  }
+  if (!val) {
+    val = read();
+    if (!val) {
+      var ref = '';
+      try {
+        var host = location.hostname.replace(/^www\./, '');
+        var r = document.referrer ? new URL(document.referrer) : null;
+        var rh = r && r.hostname ? r.hostname.replace(/^www\./, '') : '';
+        if (rh && rh !== host) ref = rh;
+      } catch (e) {}
+      val = ref || 'direct';
+    }
+  }
+  save(val);
+  window.DSPInflow = {
+    key: KEY,
+    get: function () { return read() || val; }
+  };
+  function fill() {
+    var els = document.querySelectorAll('input[name="유입경로"]');
+    for (var i = 0; i < els.length; i++) if (els[i].value !== val) els[i].value = val;
+  }
+  fill();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill);
+})();
+</script>
+
 <!-- PWA 서비스 워커 등록 -->
 <script>
 (function () {

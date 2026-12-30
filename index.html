@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DSP커뮤니케이션">
 <meta name="description" content="DSP커뮤니케이션 - 신차 장기렌트·오토리스 전문 중개. 전 금융사·렌트사 조건 비교, 초기비용 0원 맞춤 설계, 법인·개인사업자 비용처리 상담, 전국 출고. 간편 견적으로 예상 월 납입액을 확인하세요.">
+<link rel="canonical" href="https://dsp-comm-pds.github.io/">
 <!-- Open Graph (카카오톡·문자 공유 미리보기) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DSP커뮤니케이션">
@@ -30,6 +31,12 @@
 <meta name="twitter:description" content="DSP커뮤니케이션 - 신차 장기렌트·오토리스 전문 중개. 전 금융사·렌트사 조건 비교, 초기비용 0원 맞춤 설계, 법인·개인사업자 비용처리 상담, 전국 출고.">
 <meta name="twitter:image" content="https://dsp-comm-pds.github.io/assets/hero-suv.png">
 <title>DSP커뮤니케이션 | 신차 장기렌트·오토리스 간편 견적</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"DSP커뮤니케이션","alternateName":"DSP COMMUNICATION","url":"https://dsp-comm-pds.github.io/","logo":"https://dsp-comm-pds.github.io/assets/icon-512.png","telephone":"+82-10-9491-9310","founder":{"@type":"Person","name":"박동수"},"address":{"@type":"PostalAddress","streetAddress":"경기도 안양시 만안구 문예로 50 한림시티빌 2층 비즈스페이스 203-12호","addressCountry":"KR"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"DSP커뮤니케이션","url":"https://dsp-comm-pds.github.io/","inLanguage":"ko-KR","description":"DSP커뮤니케이션 - 신차 장기렌트·오토리스 전문 중개. 전 금융사·렌트사 조건 비교, 초기비용 0원 맞춤 설계, 법인·개인사업자 비용처리 상담, 전국 출고. 간편 견적으로 예상 월 납입액을 확인하세요."}
+</script>
 <style>
   /* ============================================================
      DSP커뮤니케이션 — 공식 홈페이지 (단일 HTML · 외부 리소스 0)
@@ -2412,6 +2419,7 @@
           <input type="hidden" name="subject" value="[DSP커뮤니케이션] 새 상담 문의가 도착했습니다">
           <input type="hidden" name="from_name" value="DSP커뮤니케이션 홈페이지">
           <input type="hidden" name="redirect" value="https://dsp-comm-pds.github.io/#consult">
+          <input type="hidden" name="유입경로" id="ciInflow" value="">
           <input class="ci-honey" type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <div class="consult-head">
@@ -5244,6 +5252,63 @@ var DSP = (function () {
 })();
 </script>
 
+<!-- ═══════════ 유입경로 추적 (UTM → sessionStorage → 상담폼 '유입경로' 필드) ═══════════ -->
+<script id="inflowTrack">
+(function () {
+  'use strict';
+  var KEY = 'dsp_inflow';
+  function clean(v) {
+    return String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 120);
+  }
+  function read() {
+    var v = '';
+    try { v = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+    return v;
+  }
+  function save(v) {
+    try { sessionStorage.setItem(KEY, v); } catch (e) {}
+  }
+  var s = '', m = '', c = '';
+  try {
+    var q = new URLSearchParams(location.search);
+    s = clean(q.get('utm_source'));
+    m = clean(q.get('utm_medium'));
+    c = clean(q.get('utm_campaign'));
+  } catch (e) {}
+  var val = '';
+  if (s || m || c) {
+    var parts = [s, m, c];
+    while (parts.length && !parts[parts.length - 1]) parts.pop();
+    for (var i = 0; i < parts.length; i++) if (!parts[i]) parts[i] = '-';
+    val = parts.join(' / ');
+  }
+  if (!val) {
+    val = read();
+    if (!val) {
+      var ref = '';
+      try {
+        var host = location.hostname.replace(/^www\./, '');
+        var r = document.referrer ? new URL(document.referrer) : null;
+        var rh = r && r.hostname ? r.hostname.replace(/^www\./, '') : '';
+        if (rh && rh !== host) ref = rh;
+      } catch (e) {}
+      val = ref || 'direct';
+    }
+  }
+  save(val);
+  window.DSPInflow = {
+    key: KEY,
+    get: function () { return read() || val; }
+  };
+  function fill() {
+    var els = document.querySelectorAll('input[name="유입경로"]');
+    for (var i = 0; i < els.length; i++) if (els[i].value !== val) els[i].value = val;
+  }
+  fill();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill);
+})();
+</script>
+
 <!-- ═══════════ 간편 상담 문의 폼 동작 ═══════════ -->
 <script>
 (function () {
@@ -5364,6 +5429,13 @@ var DSP = (function () {
     }
   }
 
+  function inflow() {
+    var el = document.getElementById('ciInflow');
+    var v = el ? el.value : '';
+    if (!v && window.DSPInflow) v = window.DSPInflow.get();
+    return v || 'direct';
+  }
+
   function payload() {
     return {
       access_key: ACCESS_KEY,
@@ -5374,6 +5446,7 @@ var DSP = (function () {
       '관심 차종·조건': (condEl && condEl.value.replace(/^\s+|\s+$/g, '')) || '미입력',
       '문의 내용': (memoEl && memoEl.value.replace(/^\s+|\s+$/g, '')) || '미입력',
       '개인정보 수집·이용 동의': '동의함',
+      '유입경로': inflow(),
       '접수 시각': stamp(),
       '접수 페이지': location.href.split('#')[0]
     };

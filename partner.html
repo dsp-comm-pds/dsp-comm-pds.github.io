@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DSP커뮤니케이션">
 <meta name="description" content="DSP커뮤니케이션 에이전시·파트너 모집 — 기존 자동차 영업사원·장기렌트·리스 영업 경력자 대상. 총판에서 에이전시로 수수료·프로모션 공제 없이 100% 지급, 에이전시는 소속 영업사원 수수료 구조를 자체 설정·운영.">
+<link rel="canonical" href="https://dsp-comm-pds.github.io/partner.html">
 <!-- Open Graph (카카오톡·문자 공유 미리보기) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DSP커뮤니케이션">
@@ -30,6 +31,9 @@
 <meta name="twitter:description" content="DSP커뮤니케이션 에이전시·파트너 모집 — 기존 자동차 영업 경력자 대상. 수수료·프로모션 공제 없이 100% 지급.">
 <meta name="twitter:image" content="https://dsp-comm-pds.github.io/assets/hero-suv.png">
 <title>DSP커뮤니케이션 | 에이전시·파트너 모집</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"DSP커뮤니케이션 | 에이전시·파트너 모집","url":"https://dsp-comm-pds.github.io/partner.html","description":"DSP커뮤니케이션 에이전시·파트너 모집 — 기존 자동차 영업사원·장기렌트·리스 영업 경력자 대상. 총판에서 에이전시로 수수료·프로모션 공제 없이 100% 지급, 에이전시는 소속 영업사원 수수료 구조를 자체 설정·운영.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"DSP커뮤니케이션","url":"https://dsp-comm-pds.github.io/"}}
+</script>
 <style>
   /* ============================================================
      DSP커뮤니케이션 — 공식 홈페이지 (단일 HTML · 외부 리소스 0)
@@ -1747,6 +1751,7 @@
           <input type="hidden" name="subject" value="[DSP커뮤니케이션] 새 에이전시·파트너 상담 문의가 도착했습니다">
           <input type="hidden" name="from_name" value="DSP커뮤니케이션 홈페이지">
           <input type="hidden" name="redirect" value="https://dsp-comm-pds.github.io/partner.html#apply">
+          <input type="hidden" name="유입경로" id="ciInflow" value="">
           <input class="ci-honey" type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <div class="consult-head">
@@ -1936,6 +1941,63 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ═══════════ 유입경로 추적 (UTM → sessionStorage → 상담폼 '유입경로' 필드) ═══════════ -->
+<script id="inflowTrack">
+(function () {
+  'use strict';
+  var KEY = 'dsp_inflow';
+  function clean(v) {
+    return String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 120);
+  }
+  function read() {
+    var v = '';
+    try { v = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+    return v;
+  }
+  function save(v) {
+    try { sessionStorage.setItem(KEY, v); } catch (e) {}
+  }
+  var s = '', m = '', c = '';
+  try {
+    var q = new URLSearchParams(location.search);
+    s = clean(q.get('utm_source'));
+    m = clean(q.get('utm_medium'));
+    c = clean(q.get('utm_campaign'));
+  } catch (e) {}
+  var val = '';
+  if (s || m || c) {
+    var parts = [s, m, c];
+    while (parts.length && !parts[parts.length - 1]) parts.pop();
+    for (var i = 0; i < parts.length; i++) if (!parts[i]) parts[i] = '-';
+    val = parts.join(' / ');
+  }
+  if (!val) {
+    val = read();
+    if (!val) {
+      var ref = '';
+      try {
+        var host = location.hostname.replace(/^www\./, '');
+        var r = document.referrer ? new URL(document.referrer) : null;
+        var rh = r && r.hostname ? r.hostname.replace(/^www\./, '') : '';
+        if (rh && rh !== host) ref = rh;
+      } catch (e) {}
+      val = ref || 'direct';
+    }
+  }
+  save(val);
+  window.DSPInflow = {
+    key: KEY,
+    get: function () { return read() || val; }
+  };
+  function fill() {
+    var els = document.querySelectorAll('input[name="유입경로"]');
+    for (var i = 0; i < els.length; i++) if (els[i].value !== val) els[i].value = val;
+  }
+  fill();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill);
+})();
+</script>
+
 <!-- ═══════════ 에이전시·파트너 상담 신청 폼 동작 ═══════════ -->
 <script>
 (function () {
@@ -2050,6 +2112,13 @@
     }
   }
 
+  function inflow() {
+    var el = document.getElementById('ciInflow');
+    var v = el ? el.value : '';
+    if (!v && window.DSPInflow) v = window.DSPInflow.get();
+    return v || 'direct';
+  }
+
   function payload() {
     return {
       access_key: ACCESS_KEY,
@@ -2061,6 +2130,7 @@
       '활동 지역': (areaEl && trim(areaEl.value)) || '미입력',
       '문의 내용': (memoEl && trim(memoEl.value)) || '미입력',
       '개인정보 수집·이용 동의': '동의함',
+      '유입경로': inflow(),
       '접수 시각': stamp(),
       '접수 페이지': location.href.split('#')[0] + '#apply'
     };
