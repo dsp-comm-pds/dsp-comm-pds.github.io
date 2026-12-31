@@ -169,7 +169,7 @@
     height:56px;
   }
   @media (min-width:900px){ .header-in{ height:66px } }
-  .brand{ display:flex; align-items:center; gap:11px; min-width:0 }
+  .brand{ display:flex; align-items:center; gap:11px; flex:0 1 auto; min-width:0 }
   .brand-mark{
     flex:none; display:grid; place-items:center; width:38px; height:38px;
     border-radius:11px;
@@ -179,9 +179,9 @@
     font-size:12.5px; font-weight:900; letter-spacing:.04em; line-height:1;
     box-shadow:0 10px 20px -12px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.10);
   }
-  .brand-txt{ display:flex; flex-direction:column; min-width:0 }
-  .brand-name{ font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.25; white-space:nowrap; color:#fff }
-  .brand-sub{ font-size:10.5px; font-weight:600; color:rgba(226,232,244,.58); letter-spacing:.05em; line-height:1.4; white-space:nowrap }
+  .brand-txt{ display:flex; flex-direction:column; min-width:0; overflow:hidden }
+  .brand-name{ display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.25; white-space:nowrap; color:#fff }
+  .brand-sub{ overflow:hidden; text-overflow:ellipsis; font-size:10.5px; font-weight:600; color:rgba(226,232,244,.58); letter-spacing:.05em; line-height:1.4; white-space:nowrap }
   @media (max-width:400px){ .brand-sub{ display:none } }
 
   .header-actions{ display:flex; align-items:center; gap:8px; flex:none }
@@ -213,9 +213,30 @@
   .h-share:active{ transform:translateY(1px) scale(.985); box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.24), 0 1px 3px -1px rgba(0,0,0,.50) }
   .h-share svg{ color:var(--gold-bright) }
   .h-label{ display:none }
-  @media (min-width:620px){ .h-label{ display:inline } }
-  @media (max-width:619px){
-    .h-btn{ width:40px; padding:0; border-radius:50% }
+  @media (min-width:720px){ .h-label{ display:inline } }
+  @media (max-width:719px){
+    .h-btn{ width:38px; height:38px; padding:0; border-radius:50% }
+    .header-actions{ gap:7px }
+    .brand{ gap:9px }
+    .brand-name{ font-size:15.5px }
+  }
+  /* 좁은 폰(360px 안팎) + 큰 글씨 설정에서도 로고와 우측 버튼 3개가 겹치지 않게 */
+  @media (max-width:430px){
+    .header{ --wrap-pad:14px }
+    .header-in{ gap:8px }
+    .brand{ gap:8px }
+    .brand-mark{ width:34px; height:34px; border-radius:10px; font-size:11.5px }
+    .brand-name{ font-size:14px; letter-spacing:-.03em }
+    .header-actions{ gap:6px }
+    .h-btn{ width:36px; height:36px }
+  }
+  @media (max-width:340px){
+    .brand{ gap:6px }
+    .brand-mark{ width:30px; height:30px; border-radius:9px; font-size:10.5px }
+    .brand-name{ font-size:12.5px }
+    .header-actions{ gap:5px }
+    .h-btn{ width:32px; height:32px }
+    .h-btn svg{ width:15px; height:15px }
   }
 
   .nav-strip{ border-top:1px solid rgba(255,255,255,.07); background:transparent }
