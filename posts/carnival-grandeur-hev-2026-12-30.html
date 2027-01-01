@@ -424,10 +424,16 @@
   .cat-badge{
     display:inline-flex; align-items:center; height:26px; padding:0 11px; border-radius:999px;
     font-size:11.5px; font-weight:800; letter-spacing:-.01em; line-height:1;
+    text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
     background:linear-gradient(180deg,#F0D9AA 0%, #D5B06C 100%); color:#0b1426;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 4px 10px -6px rgba(0,0,0,.5);
+    transition:transform .12s var(--ease), filter .15s var(--ease), box-shadow .15s var(--ease), background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
   }
   .cat-badge.ghost{ background:rgba(255,255,255,.06); border:1px solid rgba(201,164,92,.55); color:var(--gold-bright); box-shadow:none }
+  .cat-badge:hover{ filter:brightness(1.06); transform:translateY(-1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 8px 16px -8px rgba(201,164,92,.6) }
+  .cat-badge.ghost:hover{ background:rgba(201,164,92,.18); border-color:var(--gold-bright); color:#fff }
+  .cat-badge:active{ transform:translateY(0) scale(.96); filter:brightness(.96) }
+  .cat-badge:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:2px }
   .art-title{
     margin-top:12px; font-size:clamp(22px, 5.2vw, 35px); line-height:1.38; font-weight:900;
     letter-spacing:-.035em; color:#fff; text-wrap:balance;
@@ -653,7 +659,7 @@
         <span class="sep" aria-hidden="true">/</span>
         <span>모델 가이드</span>
       </nav>
-      <p class="art-badges"><span class="cat-badge">모델 가이드</span><span class="cat-badge ghost">출고·재고</span><span class="cat-badge ghost">세금·비용</span></p>
+      <p class="art-badges"><a class="cat-badge" href="../blog.html?cat=model" title="매거진에서 ‘모델 가이드’ 카테고리 글 보기">모델 가이드</a><a class="cat-badge ghost" href="../blog.html?cat=stock" title="매거진에서 ‘출고·재고’ 카테고리 글 보기">출고·재고</a><a class="cat-badge ghost" href="../blog.html?cat=tax" title="매거진에서 ‘세금·비용’ 카테고리 글 보기">세금·비용</a></p>
       <h1 class="art-title">카니발·그랜저 하이브리드 선구매 즉시출고, 사업자·패밀리카 장기렌트 체크포인트</h1>
       <p class="art-meta">
         <time datetime="2026-12-30">2026. 12. 30. (수)</time>

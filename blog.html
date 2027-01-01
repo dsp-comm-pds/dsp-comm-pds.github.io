@@ -677,13 +677,34 @@
     });
   }
 
+  /* 주소의 ?cat=<키> 를 필터 상태와 맞춰 둔다 (글 페이지 상단 카테고리 칩 → ?cat=tax 등) */
+  function syncUrl(f) {
+    if (!window.history || !history.replaceState) return;
+    try {
+      var q = new URLSearchParams(location.search);
+      if (f === 'all') q.delete('cat'); else q.set('cat', f);
+      var qs = q.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    } catch (e) {}
+  }
+
+  var filters = chips.map(function (b) { return b.getAttribute('data-filter'); });
+
   chips.forEach(function (b) {
     var f = b.getAttribute('data-filter');
     var n = cards.filter(function (c) { return match(c, f); }).length;
     var num = b.querySelector('.fchip-n');
     if (num) num.textContent = String(n);
-    b.addEventListener('click', function () { apply(f); });
+    b.addEventListener('click', function () { apply(f); syncUrl(f); });
   });
+
+  /* 처음 열릴 때: ?cat=stock|tax|model 이면 그 카테고리 필터를 바로 켠다 */
+  var initial = 'all';
+  try {
+    var want = (new URLSearchParams(location.search).get('cat') || '').replace(/^\s+|\s+$/g, '').toLowerCase();
+    if (want && want !== 'all' && filters.indexOf(want) !== -1) initial = want;
+  } catch (e) {}
+  apply(initial);
 })();
 </script>
 
