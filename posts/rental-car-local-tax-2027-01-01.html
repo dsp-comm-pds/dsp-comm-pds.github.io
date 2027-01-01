@@ -567,6 +567,96 @@
     background:#fff; border:1.5px solid var(--line-2); color:var(--ink); font-size:13.5px; font-weight:800;
     box-shadow:0 10px 20px -16px rgba(11,20,38,.4);
   }
+
+  /* ───────── 이 글에 질문 남기기 (로그인 없는 간편 질문 폼) ───────── */
+  .art-qna{
+    position:relative; margin-top:26px; padding:20px 16px 18px; border-radius:22px;
+    background:linear-gradient(180deg, #FFFFFF 0%, #FBF9F3 100%);
+    border:1px solid var(--gold-line);
+    box-shadow:0 26px 54px -40px rgba(11,20,38,.42), 0 1px 2px rgba(11,20,38,.04);
+  }
+  @media (min-width:560px){ .art-qna{ padding:28px 26px 24px } }
+  .art-content .art-qna p{ margin:0; font-size:13.5px; line-height:1.65; color:var(--muted); letter-spacing:-.01em }
+  .art-content .art-qna .qna-k{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11px; font-weight:800; letter-spacing:.16em; line-height:1.4; color:var(--gold-deep); text-transform:uppercase;
+  }
+  .art-content .art-qna .qna-k::before{ content:""; flex:none; width:18px; height:1.5px; border-radius:2px; background:var(--gold) }
+  .art-content .art-qna h2.qna-title{
+    display:block; margin:8px 0 0; padding:0; border:0;
+    font-size:20px; line-height:1.35; font-weight:900; letter-spacing:-.03em; color:var(--ink);
+  }
+  .art-content .art-qna .qna-desc{ margin-top:6px; font-size:13px; line-height:1.65; color:var(--muted) }
+  .qna-form{ margin-top:16px; min-width:0 }
+  .qna-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; min-width:0 }
+  .qna-span{ grid-column:1 / -1 }
+  .qna-field,.qna-consent{ display:flex; flex-direction:column; gap:6px; min-width:0 }
+  .qna-label{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:12.5px; font-weight:800; line-height:1.4; color:var(--ink) }
+  .qna-tag{ font-style:normal; font-size:10px; font-weight:800; padding:2px 6px; border-radius:6px; line-height:1.3 }
+  .qna-tag.req{ background:var(--navy-950); color:var(--gold-bright) }
+  .qna-tag.opt{ background:var(--surface); color:var(--muted) }
+  .qna-input{
+    display:block; width:100%; min-width:0; height:50px; padding:0 14px; border-radius:13px;
+    border:1.5px solid var(--line-2); background:#fff; color:var(--ink);
+    font-family:var(--ui); font-size:16px; font-weight:600; line-height:1.4; outline:none;
+    -webkit-appearance:none; appearance:none;
+    transition:border-color .15s var(--ease), box-shadow .15s var(--ease);
+  }
+  .qna-input::placeholder{ color:var(--muted-2); font-weight:400 }
+  .qna-input:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,164,92,.20) }
+  textarea.qna-input{ height:auto; min-height:120px; padding:13px 14px; line-height:1.6; resize:vertical }
+  .qna-hint{ font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.5 }
+  .qna-err{ font-size:11.5px; font-weight:700; color:#c8453d; line-height:1.5 }
+  .qna-err:empty{ display:none }
+  .qna-field.has-error .qna-input{ border-color:#d0524a; box-shadow:0 0 0 3px rgba(208,82,74,.14) }
+  .qna-consent{ gap:8px }
+  .qna-chk{
+    display:flex; align-items:flex-start; gap:9px; cursor:pointer;
+    font-size:12.5px; font-weight:600; color:var(--ink-2); line-height:1.55;
+  }
+  .qna-chk input[type="checkbox"]{ flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:var(--navy-950) }
+  .qna-chk-txt b{ color:var(--ink); font-weight:800 }
+  .qna-privacy{ font-size:12px; color:var(--muted); background:var(--surface); border-radius:12px; padding:10px 12px; line-height:1.6 }
+  .qna-privacy summary{ cursor:pointer; font-weight:700; color:var(--ink-2); line-height:1.5 }
+  .art-content .qna-privacy ul{ margin:8px 0 0; padding-left:15px; list-style:disc; display:grid; gap:4px }
+  .art-content .qna-privacy li{ position:static; padding-left:0; font-size:12px; line-height:1.6; color:var(--muted) }
+  .art-content .qna-privacy li::before{ display:none; content:none }
+  .qna-honey{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0 }
+  .qna-submit{
+    position:relative; display:flex; align-items:center; justify-content:center; gap:9px;
+    width:100%; min-height:54px; margin-top:18px; padding:0 18px; border:0; border-radius:14px;
+    background:linear-gradient(180deg, #16274A 0%, #0B1426 100%); color:var(--gold-bright);
+    font-size:16px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 16px 30px -18px rgba(11,20,38,.6);
+    transition:filter .15s var(--ease), transform .1s var(--ease), opacity .15s var(--ease);
+  }
+  .qna-submit:hover{ filter:brightness(1.18) }
+  .qna-submit:active{ transform:scale(.99) }
+  .qna-submit:disabled{ opacity:.62; cursor:default }
+  .qna-sp{
+    display:none; width:18px; height:18px; border-radius:50%;
+    border:2.5px solid currentColor; border-right-color:transparent;
+    animation:qnaSpin .7s linear infinite;
+  }
+  .qna-submit.is-loading .qna-sp{ display:block }
+  @keyframes qnaSpin{ to{ transform:rotate(360deg) } }
+  .art-content .art-qna .qna-status{ margin-top:10px; text-align:center; font-size:13px; font-weight:800; line-height:1.55; color:var(--ink-2) }
+  .art-content .art-qna .qna-status:empty{ display:none }
+  .art-content .art-qna .qna-status.is-error{ color:#c8453d }
+  .art-content .art-qna .qna-status.is-ok{ color:#1f6b4a }
+  .art-content .art-qna .qna-fallback{
+    margin-top:12px; padding:14px; border-radius:14px; text-align:left;
+    background:var(--gold-tint); border:1px solid var(--gold-line);
+  }
+  .art-content .art-qna .qna-fallback p{ margin:0; font-size:12.5px; line-height:1.65; color:var(--ink-2) }
+  .art-content .art-qna .qna-fallback b{ color:var(--ink); font-weight:800 }
+  .qna-fb-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+  .qna-fb-kakao,.qna-fb-tel{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-height:44px; padding:0 15px; border-radius:11px; font-size:13px; font-weight:800;
+  }
+  .qna-fb-kakao{ background:#fee500; color:#191919 }
+  .qna-fb-tel{ background:#fff; border:1.5px solid var(--line-2); color:var(--ink) }
 </style>
 <script type="application/ld+json">
 {
@@ -805,6 +895,74 @@
         </div>
       </div>
 
+      <!-- 이 글에 질문 남기기 (로그인 없는 간편 질문 폼 · Web3Forms) -->
+      <section class="art-qna" id="qna" aria-labelledby="qnaTitle">
+        <p class="qna-k">Ask a Question</p>
+        <h2 class="qna-title" id="qnaTitle">이 글에 질문 남기기</h2>
+        <p class="qna-desc">로그인 없이 간단히 남기실 수 있고, 공개 화면에는 노출되지 않습니다.</p>
+
+        <form class="qna-form" id="qnaForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="27e0abeb-c1f9-4860-b588-1fa1bafcd654">
+          <input type="hidden" name="subject" value="[DSP 매거진 질문] 2027년 장기렌터카 취득세·자동차세 개정 정리 — 언제부터 얼마나 바뀌고 기존 계약은 어떻게 될까">
+          <input type="hidden" name="from_name" value="DSP 매거진 질문">
+          <input type="hidden" name="source" value="매거진: rental-car-local-tax-2027-01-01">
+          <input class="qna-honey" type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="qna-grid">
+            <div class="qna-field">
+              <label class="qna-label" for="qnaName">닉네임 / 성함 <i class="qna-tag req">필수</i></label>
+              <input class="qna-input" id="qnaName" name="닉네임·성함" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동" required aria-required="true">
+              <span class="qna-err" data-qerr-for="qnaName" aria-live="polite"></span>
+            </div>
+
+            <div class="qna-field">
+              <label class="qna-label" for="qnaContact">연락처 또는 이메일 <i class="qna-tag opt">선택</i></label>
+              <input class="qna-input" id="qnaContact" name="연락처 또는 이메일" type="text" maxlength="60" autocomplete="email" inputmode="email" placeholder="010-0000-0000 또는 이메일" aria-describedby="qnaContactHint">
+              <span class="qna-hint" id="qnaContactHint">답변 받으실 분만 입력해 주세요.</span>
+              <span class="qna-err" data-qerr-for="qnaContact" aria-live="polite"></span>
+            </div>
+
+            <div class="qna-field qna-span">
+              <label class="qna-label" for="qnaBody">질문 내용 <i class="qna-tag req">필수</i></label>
+              <textarea class="qna-input" id="qnaBody" name="질문 내용" rows="4" maxlength="1000" placeholder="이 글에서 궁금한 점을 적어주세요." required aria-required="true"></textarea>
+              <span class="qna-err" data-qerr-for="qnaBody" aria-live="polite"></span>
+            </div>
+
+            <div class="qna-consent qna-span">
+              <label class="qna-chk" for="qnaAgree">
+                <input id="qnaAgree" name="개인정보 동의" type="checkbox" required aria-required="true">
+                <span class="qna-chk-txt"><b>[필수]</b> 질문 답변 목적의 개인정보 수집·이용에 동의합니다. 연락처·이메일을 입력하신 경우에만 답변 안내에 사용합니다.</span>
+              </label>
+              <details class="qna-privacy">
+                <summary>수집 항목과 이용 목적 보기</summary>
+                <ul>
+                  <li>수집 항목: 닉네임·성함, 질문 내용, (선택) 연락처 또는 이메일</li>
+                  <li>이용 목적: 질문 답변 및 관련 조건 안내</li>
+                  <li>보유 기간: 답변 완료 후 1년 이내 파기</li>
+                  <li>동의를 거부하실 수 있으며, 이 경우 온라인 질문 접수만 제한됩니다. 카카오톡·전화 상담은 동의 없이도 이용하실 수 있습니다.</li>
+                </ul>
+              </details>
+              <span class="qna-err" data-qerr-for="qnaAgree" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <button class="qna-submit" type="submit" id="qnaSubmit">
+            <span class="qna-sp" aria-hidden="true"></span>
+            <span class="qna-submit-txt">질문 남기기</span>
+          </button>
+
+          <p class="qna-status" id="qnaStatus" role="status" aria-live="polite"></p>
+
+          <div class="qna-fallback" id="qnaFallback" hidden>
+            <p><b>질문 접수가 완료되지 않았습니다.</b> 잠시 후 다시 시도하시거나, 아래 카카오톡·전화로 바로 문의해 주시면 도와드리겠습니다.</p>
+            <div class="qna-fb-btns">
+              <a class="qna-fb-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a>
+              <a class="qna-fb-tel" href="tel:01094919310">전화 010-9491-9310</a>
+            </div>
+          </div>
+        </form>
+      </section>
+
       <div class="art-legal">
         <p class="law">DSP커뮤니케이션 | 여신금융협회 모집인등록번호 10-00014395 | 금융회사와 위탁계약으로 금융상품 판매를 중개하는 모집인이며, 금융상품 계약을 체결할 권한은 없습니다.</p>
         <p>이 글은 2026년 12월 31일 공포된 지방세법 일부개정법률(법률 제22177호)과 국회 의안 2224180 의안원문을 바탕으로 정리한 참고 정보입니다. '장기 대여'의 기간 요건, 2027년 7월 1일 전 계약 체결 사실의 확인 방법 등 대통령령에 맡겨진 사항은 2027년 1월 1일 기준으로 확인되지 않았습니다. 실제 세액은 차량·지자체 조례·계약 조건에 따라 달라집니다. 실제 계약 조건은 금융사·렌트사 약정을 따르며, 계약 전 상품설명서와 약관을 확인하시길 권합니다. 세법과 한도는 해마다 바뀔 수 있어 세무대리인 확인을 권합니다.</p>
@@ -1015,6 +1173,262 @@
   }
   fill();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill);
+})();
+</script>
+
+<!-- ═══════════ 이 글에 질문 남기기 폼 동작 (Web3Forms AJAX) ═══════════ -->
+<script id="qnaFormScript">
+(function () {
+  'use strict';
+
+  var form = document.getElementById('qnaForm');
+  if (!form) return;
+
+  var ENDPOINT = 'https://api.web3forms.com/submit';
+  var ACCESS_KEY = '27e0abeb-c1f9-4860-b588-1fa1bafcd654';
+  var SUBJECT = "[DSP 매거진 질문] 2027년 장기렌터카 취득세·자동차세 개정 정리 — 언제부터 얼마나 바뀌고 기존 계약은 어떻게 될까";
+  var SOURCE = "매거진: rental-car-local-tax-2027-01-01";
+  var FROM_NAME = 'DSP 매거진 질문';
+
+  var nameEl = document.getElementById('qnaName');
+  var contactEl = document.getElementById('qnaContact');
+  var bodyEl = document.getElementById('qnaBody');
+  var agreeEl = document.getElementById('qnaAgree');
+  var statusEl = document.getElementById('qnaStatus');
+  var fallbackEl = document.getElementById('qnaFallback');
+  var submitBtn = document.getElementById('qnaSubmit');
+  var submitTxt = submitBtn ? submitBtn.querySelector('.qna-submit-txt') : null;
+  var fieldEls = [nameEl, contactEl, bodyEl, agreeEl];
+
+  var sending = false;
+
+  function trim(v) {
+    return String(v == null ? '' : v).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  }
+  function rawTrim(v) {
+    return String(v == null ? '' : v).replace(/^\s+|\s+$/g, '');
+  }
+
+  function boxOf(el) {
+    if (!el || !el.closest) return null;
+    return el.closest('.qna-field, .qna-consent');
+  }
+  function errOf(el) {
+    return el ? form.querySelector('[data-qerr-for="' + el.id + '"]') : null;
+  }
+  function setError(el, msg) {
+    if (!el) return;
+    var box = boxOf(el);
+    if (box) box.classList.add('has-error');
+    var err = errOf(el);
+    if (err) err.textContent = msg;
+    el.setAttribute('aria-invalid', 'true');
+  }
+  function clearError(el) {
+    if (!el) return;
+    var box = boxOf(el);
+    if (box) box.classList.remove('has-error');
+    var err = errOf(el);
+    if (err) err.textContent = '';
+    el.removeAttribute('aria-invalid');
+  }
+  function clearAll() {
+    for (var i = 0; i < fieldEls.length; i++) clearError(fieldEls[i]);
+    if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('is-error', 'is-ok'); }
+    if (fallbackEl) fallbackEl.hidden = true;
+  }
+
+  function validContact(v) {
+    var s = trim(v);
+    if (!s) return true;
+    if (s.indexOf('@') !== -1) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+    var d = s.replace(/[^\d]/g, '');
+    return d.length >= 9 && d.length <= 11;
+  }
+
+  function validate() {
+    var ok = true;
+    var first = null;
+    if (nameEl && !trim(nameEl.value)) {
+      setError(nameEl, '닉네임 또는 성함을 입력해 주세요.'); ok = false; first = first || nameEl;
+    }
+    if (contactEl && !validContact(contactEl.value)) {
+      setError(contactEl, '연락처는 숫자 9~11자리, 이메일은 name@example.com 형식으로 입력해 주세요.'); ok = false; first = first || contactEl;
+    }
+    if (bodyEl && rawTrim(bodyEl.value).length < 2) {
+      setError(bodyEl, '질문 내용을 입력해 주세요.'); ok = false; first = first || bodyEl;
+    }
+    if (agreeEl && !agreeEl.checked) {
+      setError(agreeEl, '개인정보 수집·이용에 동의해 주세요.'); ok = false; first = first || agreeEl;
+    }
+    return { ok: ok, first: first };
+  }
+
+  function stamp() {
+    var now = new Date();
+    try {
+      return now.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', hour12: false }) + ' (KST)';
+    } catch (e) {
+      return now.toISOString();
+    }
+  }
+
+  function inflow() {
+    var v = '';
+    try { v = window.DSPInflow ? window.DSPInflow.get() : ''; } catch (e) { v = ''; }
+    return v || 'direct';
+  }
+
+  function payload() {
+    return {
+      access_key: ACCESS_KEY,
+      subject: SUBJECT,
+      from_name: FROM_NAME,
+      source: SOURCE,
+      '닉네임·성함': trim(nameEl ? nameEl.value : ''),
+      '연락처 또는 이메일': trim(contactEl ? contactEl.value : '') || '미입력',
+      '질문 내용': rawTrim(bodyEl ? bodyEl.value : ''),
+      '개인정보 수집·이용 동의': '동의함',
+      '유입경로': inflow(),
+      '접수 시각': stamp(),
+      '접수 페이지': location.href.split('#')[0]
+    };
+  }
+
+  function setSending(on) {
+    sending = !!on;
+    if (!submitBtn) return;
+    submitBtn.disabled = !!on;
+    submitBtn.classList.toggle('is-loading', !!on);
+    submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+    if (submitTxt) submitTxt.textContent = on ? '보내는 중…' : '질문 남기기';
+  }
+
+  function showFailure(reason) {
+    if (statusEl) {
+      statusEl.classList.remove('is-ok');
+      statusEl.classList.add('is-error');
+      statusEl.textContent = '질문 접수가 완료되지 않았습니다. 잠시 후 다시 시도하시거나 아래 카카오톡·전화로 문의해 주세요.';
+    }
+    if (fallbackEl) fallbackEl.hidden = false;
+    if (window.console && console.warn) console.warn('[DSP 매거진 질문폼] 전송 실패:', reason);
+  }
+
+  function showSuccess() {
+    setSending(false);
+    if (fallbackEl) fallbackEl.hidden = true;
+    try { form.reset(); } catch (e) {}
+    for (var i = 0; i < fieldEls.length; i++) clearError(fieldEls[i]);
+    if (statusEl) {
+      statusEl.classList.remove('is-error');
+      statusEl.classList.add('is-ok');
+      statusEl.textContent = '질문이 접수됐어요! 확인 후 답변드릴게요.';
+    }
+  }
+
+  function handleResponse(r) {
+    var text = r.text, statusCode = r.status, ok = r.ok;
+    var data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+    // Web3Forms는 성공 시 HTTP 200 + {"success": true, "message": "..."} JSON을 반환한다.
+    var isOk = !!ok && !!data && (data.success === true || data.success === 'true');
+    if (isOk) { showSuccess(); return; }
+    setSending(false);
+    var failMsg = data && data.message ? String(data.message) : String(text || '').slice(0, 160);
+    showFailure('HTTP ' + statusCode + ' / ' + failMsg);
+  }
+
+  function send(body) {
+    if (typeof window.fetch === 'function') {
+      var opts = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: body
+      };
+      var timer = null;
+      var settled = false;
+      var done = function (fn, arg) {
+        if (settled) return;
+        settled = true;
+        if (timer) { clearTimeout(timer); timer = null; }
+        fn(arg);
+      };
+      if (typeof window.AbortController === 'function') {
+        var ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 30000);
+      }
+      window.fetch(ENDPOINT, opts).then(function (res) {
+        return res.text().then(function (text) {
+          done(handleResponse, { text: text, status: res.status, ok: res.ok });
+        });
+      }).catch(function (err) {
+        done(function (e) {
+          var aborted = e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')));
+          setSending(false);
+          if (aborted) {
+            if (statusEl) {
+              statusEl.classList.remove('is-error', 'is-ok');
+              statusEl.textContent = '접수가 지연되고 있습니다. 잠시 후에도 답변이 없으시면 카카오톡·전화로 문의해 주세요.';
+            }
+            if (window.console && console.warn) console.warn('[DSP 매거진 질문폼] 응답 지연: 30초 안에 서버 응답을 받지 못했습니다.');
+            return;
+          }
+          showFailure('network error: ' + (e && e.message ? e.message : e));
+        }, err);
+      });
+      return;
+    }
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', ENDPOINT, true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      xhr.setRequestHeader('Accept', 'application/json');
+      xhr.onload = function () {
+        handleResponse({ text: xhr.responseText, status: xhr.status, ok: xhr.status >= 200 && xhr.status < 300 });
+      };
+      xhr.onerror = function () { setSending(false); showFailure('network error'); };
+      xhr.send(body);
+    } catch (e) {
+      setSending(false);
+      showFailure('xhr error: ' + (e && e.message ? e.message : e));
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    clearAll();
+    var v = validate();
+    if (!v.ok) {
+      if (v.first && v.first.focus) v.first.focus();
+      return;
+    }
+    setSending(true);
+    try {
+      send(JSON.stringify(payload()));
+    } catch (e) {
+      setSending(false);
+      showFailure('build error: ' + (e && e.message ? e.message : e));
+    }
+  });
+
+  function bindClear(el, evt) {
+    if (!el) return;
+    el.addEventListener(evt || 'input', function () {
+      clearError(el);
+      if (statusEl && statusEl.classList.contains('is-ok')) {
+        statusEl.textContent = '';
+        statusEl.classList.remove('is-ok');
+      }
+    });
+  }
+  bindClear(nameEl);
+  bindClear(contactEl);
+  bindClear(bodyEl);
+  if (agreeEl) {
+    agreeEl.addEventListener('change', function () { clearError(agreeEl); });
+  }
 })();
 </script>
 
