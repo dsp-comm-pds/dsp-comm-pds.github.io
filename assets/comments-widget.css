@@ -1,0 +1,149 @@
+/* DSP커뮤니케이션 공용 댓글 위젯 (index · stock · partner) — 게시글 페이지와 같은 디자인/동작 */
+  /* ───────── 댓글 · 답글 (Cloudflare Workers + D1 실시간 댓글) ───────── */
+  .art-cmt{
+    position:relative; margin-top:26px; padding:20px 16px 18px; border-radius:22px;
+    background:linear-gradient(180deg, #FFFFFF 0%, #FBF9F3 100%);
+    border:1px solid var(--gold-line);
+    box-shadow:0 26px 54px -40px rgba(11,20,38,.42), 0 1px 2px rgba(11,20,38,.04);
+  }
+  @media (min-width:560px){ .art-cmt{ padding:28px 26px 24px } }
+  .art-cmt p{ margin:0; font-size:13.5px; line-height:1.65; color:var(--muted); letter-spacing:-.01em }
+  .art-cmt .cmt-k{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11px; font-weight:800; letter-spacing:.16em; line-height:1.4; color:var(--gold-deep); text-transform:uppercase;
+  }
+  .art-cmt .cmt-k::before{ content:""; flex:none; width:18px; height:1.5px; border-radius:2px; background:var(--gold) }
+  .art-cmt h2.cmt-title{
+    display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 8px; margin:8px 0 0; padding:0; border:0;
+    font-size:20px; line-height:1.35; font-weight:900; letter-spacing:-.03em; color:var(--ink);
+  }
+  .art-cmt .cmt-count{ font-size:13px; font-weight:800; color:var(--gold-deep); letter-spacing:-.01em }
+  .art-cmt .cmt-count:empty{ display:none }
+  .art-cmt .cmt-desc{ margin-top:6px; font-size:13px; line-height:1.65; color:var(--muted) }
+  .art-cmt .cmt-desc b{ color:var(--ink-2); font-weight:800 }
+
+  .cmt-form{ margin-top:16px; min-width:0 }
+  .cmt-row{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; min-width:0 }
+  @media (max-width:380px){ .cmt-row{ grid-template-columns:minmax(0,1fr) } }
+  .cmt-field{ display:flex; flex-direction:column; gap:6px; min-width:0; margin-top:0 }
+  .cmt-form .cmt-field + .cmt-field, .cmt-form .cmt-row + .cmt-field{ margin-top:12px }
+  .cmt-label{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:12.5px; font-weight:800; line-height:1.4; color:var(--ink) }
+  .cmt-tag{ font-style:normal; font-size:10px; font-weight:800; padding:2px 6px; border-radius:6px; line-height:1.3 }
+  .cmt-tag.req{ background:var(--navy-950); color:var(--gold-bright) }
+  .cmt-tag.opt{ background:var(--surface); color:var(--muted) }
+  .cmt-input{
+    display:block; width:100%; min-width:0; height:50px; padding:0 14px; border-radius:13px;
+    border:1.5px solid var(--line-2); background:#fff; color:var(--ink);
+    font-family:var(--ui); font-size:16px; font-weight:600; line-height:1.4; outline:none;
+    -webkit-appearance:none; appearance:none;
+    transition:border-color .15s var(--ease), box-shadow .15s var(--ease);
+  }
+  .cmt-input::placeholder{ color:var(--muted-2); font-weight:400 }
+  .cmt-input:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,164,92,.20) }
+  textarea.cmt-input{ height:auto; min-height:104px; padding:13px 14px; line-height:1.6; resize:vertical }
+  .cmt-input.has-error{ border-color:#d0524a; box-shadow:0 0 0 3px rgba(208,82,74,.14) }
+  .cmt-meta{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:2px }
+  .cmt-hint{ font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.5 }
+  .cmt-len{ flex:none; font-size:11.5px; font-weight:700; color:var(--muted-2); font-variant-numeric:tabular-nums }
+  .cmt-chk{
+    display:flex; align-items:flex-start; gap:9px; margin-top:12px; cursor:pointer;
+    font-size:12.5px; font-weight:600; color:var(--ink-2); line-height:1.55;
+  }
+  .cmt-chk input[type="checkbox"]{ flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:var(--navy-950) }
+  .cmt-chk b{ color:var(--ink); font-weight:800 }
+  .cmt-submit{
+    position:relative; display:flex; align-items:center; justify-content:center; gap:9px;
+    width:100%; min-height:52px; margin-top:14px; padding:0 18px; border:0; border-radius:14px;
+    background:linear-gradient(180deg, #16274A 0%, #0B1426 100%); color:var(--gold-bright);
+    font-family:var(--ui); font-size:15.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 16px 30px -18px rgba(11,20,38,.6);
+    transition:filter .15s var(--ease), transform .1s var(--ease), opacity .15s var(--ease);
+  }
+  .cmt-submit:hover{ filter:brightness(1.18) }
+  .cmt-submit:active{ transform:scale(.99) }
+  .cmt-submit:disabled{ opacity:.62; cursor:default }
+  .cmt-sp{
+    display:none; width:18px; height:18px; border-radius:50%;
+    border:2.5px solid currentColor; border-right-color:transparent;
+    animation:cmtSpin .7s linear infinite;
+  }
+  .cmt-submit.is-loading .cmt-sp{ display:block }
+  @keyframes cmtSpin{ to{ transform:rotate(360deg) } }
+  .art-cmt .cmt-status{ margin-top:10px; text-align:center; font-size:13px; font-weight:800; line-height:1.55; color:var(--ink-2) }
+  .art-cmt .cmt-status:empty{ display:none }
+  .art-cmt .cmt-status.is-error{ color:#c8453d }
+  .art-cmt .cmt-status.is-ok{ color:#1f6b4a }
+
+  .cmt-list{ margin-top:20px; padding-top:16px; border-top:1px solid var(--line); display:grid; gap:12px; min-width:0 }
+  .art-cmt .cmt-empty{ padding:18px 6px; text-align:center; font-size:13px; color:var(--muted) }
+  .cmt-item{
+    background:#fff; border:1px solid var(--line); border-radius:16px; padding:13px 14px; min-width:0;
+    box-shadow:0 8px 22px -22px rgba(11,20,38,.4);
+  }
+  .cmt-item.is-new{ animation:cmtIn .35s var(--ease) }
+  @keyframes cmtIn{ from{ opacity:0; transform:translateY(6px) } to{ opacity:1; transform:none } }
+  .cmt-head{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; min-width:0 }
+  .cmt-ava{
+    flex:none; display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%;
+    background:var(--navy-950); color:var(--gold-bright); font-size:12px; font-weight:900; line-height:1;
+  }
+  .cmt-ava.dsp{ background:linear-gradient(180deg,#F0D9AA,#D5B06C); color:#0B1426; font-size:9.5px; letter-spacing:-.02em }
+  .cmt-who{ display:flex; align-items:center; flex-wrap:wrap; gap:5px; min-width:0; flex:1 }
+  .art-cmt .cmt-author{ font-size:13.5px; font-weight:800; color:var(--ink); letter-spacing:-.01em; line-height:1.4; word-break:break-all }
+  .cmt-badge{
+    display:inline-flex; align-items:center; gap:3px; height:20px; padding:0 7px; border-radius:999px;
+    font-size:10.5px; font-weight:900; letter-spacing:-.01em; line-height:1; white-space:nowrap;
+  }
+  .cmt-badge.admin{ background:linear-gradient(180deg,#F0D9AA,#D5B06C); color:#0B1426 }
+  .cmt-badge.secret{ background:#F3ECFA; color:#5A3690 }
+  .art-cmt time.cmt-time{ flex:none; font-size:11px; font-weight:600; color:var(--muted-2); letter-spacing:-.01em; white-space:nowrap }
+  .art-cmt .cmt-body{
+    margin:9px 0 0; font-size:14.5px; line-height:1.72; color:var(--ink-2); letter-spacing:-.01em;
+    white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;
+  }
+  .cmt-acts{ display:flex; align-items:center; gap:6px; margin-top:10px; flex-wrap:wrap }
+  .cmt-act{
+    display:inline-flex; align-items:center; gap:4px; min-height:36px; padding:0 11px; border-radius:999px;
+    border:1px solid var(--line-2); background:#fff; color:var(--ink-2);
+    font-family:var(--ui); font-size:12px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cmt-act:active{ transform:scale(.97) }
+  .cmt-act.reply{ color:var(--navy-800); border-color:#C9D2E4; background:#F6F9FD }
+  .cmt-act.del{ color:#a8413a; border-color:#E7B9B4 }
+  .cmt-act[disabled]{ opacity:.55; cursor:default }
+
+  .cmt-locked{
+    margin-top:10px; padding:12px 13px; border-radius:13px;
+    background:linear-gradient(180deg,#F8F5FC 0%,#F3EEFA 100%); border:1px dashed #D5C3EA;
+  }
+  .art-cmt .cmt-lockmsg{ font-size:13px; font-weight:800; color:#5A3690; line-height:1.55 }
+  .art-cmt .cmt-locksub{ margin-top:3px; font-size:12px; color:#7a6a93; line-height:1.5 }
+  .cmt-unlock{ display:flex; gap:7px; margin-top:9px; min-width:0 }
+  .cmt-unlock .cmt-input{ height:44px; font-size:15px; border-radius:11px; flex:1; min-width:0; padding:0 12px }
+  .cmt-btn{
+    flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 14px;
+    border-radius:11px; border:0; background:var(--navy-950); color:var(--gold-bright);
+    font-family:var(--ui); font-size:13px; font-weight:800; cursor:pointer;
+  }
+  .cmt-btn:disabled{ opacity:.6 }
+  .art-cmt .cmt-msg{ margin-top:7px; font-size:12px; font-weight:700; line-height:1.5; color:#c8453d }
+  .art-cmt .cmt-msg.ok{ color:#1f6b4a }
+  .art-cmt .cmt-msg:empty{ display:none }
+  .cmt-delbox{ display:flex; gap:7px; margin-top:8px; width:100%; min-width:0 }
+  .cmt-delbox .cmt-input{ height:42px; font-size:14.5px; border-radius:11px; flex:1; min-width:0; padding:0 12px }
+
+  .cmt-replies{ margin-top:12px; padding-left:12px; border-left:2px solid var(--gold-line); display:grid; gap:10px; min-width:0 }
+  .cmt-replies .cmt-item{ background:#FAF8F4; box-shadow:none; border-radius:14px; padding:11px 12px }
+  .cmt-reply-form{ margin-top:11px; padding:12px; border-radius:13px; background:#F6F8FB; border:1px solid #DCE4F0; min-width:0 }
+  .cmt-reply-form .cmt-row{ gap:8px }
+  .cmt-reply-form textarea.cmt-input{ min-height:84px }
+  .cmt-reply-form .cmt-acts{ margin-top:10px }
+  .art-cmt .cmt-reply-note{ margin-top:8px; font-size:11.5px; font-weight:700; color:#5A3690; line-height:1.5 }
+  @media (max-width:400px){ .cmt-replies{ padding-left:9px } }
+
+  /* 독립 페이지 컨테이너 */
+  .cmt-section{ padding:46px 0 10px }
+  .cmt-section .wrap > .art-cmt{ max-width:760px; margin:0 auto }
+  .art-cmt .cmt-delarea{ margin-top:8px; min-width:0 }
+  @media (max-width:719px){ .cmt-section{ padding:34px 0 6px } }

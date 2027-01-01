@@ -9,6 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=20261229">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/comments-widget.css?v=20270101">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2862,6 +2863,51 @@
   </section>
 
 
+  <!-- ══════════ 댓글 · 문의 (Cloudflare Workers + D1 실시간 댓글 · 로그인 없이 이름+비밀번호) ══════════ -->
+  <section class="section cmt-section" id="comments" aria-labelledby="commentsTitle">
+    <div class="wrap">
+      <div class="art-cmt" id="cmtRoot" data-slug="page-home" data-api="https://dsp-comments-api.pds9310.workers.dev">
+        <p class="cmt-k">Comments</p>
+        <h2 class="cmt-title" id="commentsTitle">상담·궁금한 점 댓글 <span class="cmt-count" id="cmtCount"></span></h2>
+        <p class="cmt-desc">로그인 없이 <b>이름</b>과 <b>4자리 이상 비밀번호</b>만 입력하면 바로 남길 수 있어요. <b>비밀글</b>로 남기면 작성자와 대표님만 볼 수 있고, 비밀글에 달린 답글도 자동으로 비밀 처리됩니다. 이 페이지에 대한 질문·의견을 자유롭게 남겨 주세요.</p>
+
+        <form class="cmt-form" id="cmtNewForm" novalidate>
+          <div class="cmt-row">
+            <div class="cmt-field">
+              <label class="cmt-label" for="cmtName">이름 <i class="cmt-tag req">필수</i></label>
+              <input class="cmt-input" id="cmtName" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동">
+            </div>
+            <div class="cmt-field">
+              <label class="cmt-label" for="cmtPw">비밀번호 <i class="cmt-tag req">필수</i></label>
+              <input class="cmt-input" id="cmtPw" type="password" maxlength="32" autocomplete="new-password" placeholder="4~32자">
+            </div>
+          </div>
+          <div class="cmt-field">
+            <label class="cmt-label" for="cmtBody">댓글 내용 <i class="cmt-tag req">필수</i></label>
+            <textarea class="cmt-input" id="cmtBody" rows="4" maxlength="1000" placeholder="이 글에 대한 질문이나 의견을 남겨주세요."></textarea>
+            <div class="cmt-meta">
+              <span class="cmt-hint">댓글 삭제와 비밀글 열람에 비밀번호를 사용해요.</span>
+              <span class="cmt-len" id="cmtLen">0 / 1,000</span>
+            </div>
+          </div>
+          <label class="cmt-chk" for="cmtSecret">
+            <input type="checkbox" id="cmtSecret">
+            <span><b>비밀글로 남기기</b> — 작성자와 대표님만 볼 수 있어요</span>
+          </label>
+          <button class="cmt-submit" id="cmtSubmit" type="submit">
+            <span class="cmt-sp" aria-hidden="true"></span>
+            <span class="cmt-submit-txt">댓글 등록</span>
+          </button>
+          <p class="cmt-status" id="cmtStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="cmt-list" id="cmtList" aria-live="polite">
+          <p class="cmt-empty" id="cmtLoading">댓글을 불러오는 중…</p>
+        </div>
+      
+      </div>
+    </div>
+  </section>
 </main>
 
 
@@ -5949,5 +5995,6 @@ var DSP = (function () {
   });
 })();
 </script>
+<script src="assets/comments-widget.js?v=20270101"></script>
 </body>
 </html>
