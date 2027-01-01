@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0B1426">
+<!-- PWA: 홈 화면에 앱처럼 설치 -->
+<link rel="manifest" href="../manifest.webmanifest?v=20261229">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DSP커뮤니케이션">
+<meta name="description" content="2026년 12월 31일 공포된 지방세법 일부개정(법률 제22177호)으로 장기렌터카에 비영업용 취득세·자동차세율이 2029년 7월 1일 이후 취득분부터 단계 적용됩니다. 취득세·자동차세 단계별 세율, 2027년 7월 1일 전 계약 경과조치, 중소기업 2년 유예, 대통령령 위임 사항까지 정리했습니다.">
+<link rel="canonical" href="https://dsp-comm-pds.github.io/posts/rental-car-local-tax-2027-01-01.html">
+<!-- Open Graph (카카오톡·문자 공유 미리보기) -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DSP커뮤니케이션">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027년 장기렌터카 취득세·자동차세 개정 정리 — 언제부터 얼마나 바뀌고 기존 계약은 어떻게 될까 | DSP커뮤니케이션 매거진">
+<meta property="og:description" content="2026년 12월 31일 공포된 지방세법 일부개정(법률 제22177호)으로 장기렌터카에 비영업용 취득세·자동차세율이 2029년 7월 1일 이후 취득분부터 단계 적용됩니다. 취득세·자동차세 단계별 세율, 2027년 7월 1일 전 계약 경과조치, 중소기업 2년 유예, 대통령령 위임 사항까지 정리했습니다.">
+<meta property="og:url" content="https://dsp-comm-pds.github.io/posts/rental-car-local-tax-2027-01-01.html">
+<meta property="og:image" content="https://dsp-comm-pds.github.io/assets/blog/rental-car-local-tax-2027-01-01/thumb.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="2027년 장기렌터카 취득세·자동차세 개정 정리 — 2027. 7. 1 시행, 2029. 7. 1부터 세율 인상">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="article:section" content="세금·비용">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027년 장기렌터카 취득세·자동차세 개정 정리 — 언제부터 얼마나 바뀌고 기존 계약은 어떻게 될까 | DSP커뮤니케이션 매거진">
+<meta name="twitter:description" content="2026년 12월 31일 공포된 지방세법 일부개정(법률 제22177호)으로 장기렌터카에 비영업용 취득세·자동차세율이 2029년 7월 1일 이후 취득분부터 단계 적용됩니다. 취득세·자동차세 단계별 세율, 2027년 7월 1일 전 계약 경과조치, 중소기업 2년 유예, 대통령령 위임 사항까지 정리했습니다.">
+<meta name="twitter:image" content="https://dsp-comm-pds.github.io/assets/blog/rental-car-local-tax-2027-01-01/thumb.png">
+<title>2027년 장기렌터카 취득세·자동차세 개정 정리 — 언제부터 얼마나 바뀌고 기존 계약은 어떻게 될까 | DSP커뮤니케이션 매거진</title>
+<style>
+/* SHARED-CSS:START */
+  /* ══════════ 공용 셸 CSS (홈페이지와 동일한 헤더·푸터·하단바·토스트) — 원본: dsp-homepage/stock.html ══════════ */
+
+  /* ============================================================
+     DSP커뮤니케이션 — 공식 홈페이지 (단일 HTML · 외부 리소스 0)
+     컨셉: 다크 네이비 히어로(#0B1426) + 화이트/오프화이트 본문 · 샴페인 골드(#C9A45C) 단일 포인트
+     ============================================================ */
+  :root{
+    --ui: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* 브랜드 — 딥 네이비 · 샴페인 골드 */
+    --navy-950:#0B1426;
+    --navy-900:#101D35;
+    --navy-800:#16274A;
+    --navy-700:#1E3359;
+    --gold:#C9A45C;
+    --gold-bright:#E2C58A;
+    --gold-pale:#F3E7CF;
+    --gold-deep:#8A6A2F;      /* 화이트 배경 위 텍스트용 딥 골드 */
+    --gold-tint:#FBF7EE;
+    --gold-line:#EADFC6;
+
+    /* 서피스 · 잉크 (화이트 본문) */
+    --paper:#ffffff;
+    --surface:#f6f7f9;
+    --surface-2:#fafbfc;
+    --card:#ffffff;
+    --ink:#0e1726;
+    --ink-2:#33405a;
+    --muted:#5d6878;
+    --muted-2:#8a94a3;
+    --line:#e7e9ee;
+    --line-2:#d5d9e1;
+
+    /* 버튼 · 선택 상태 */
+    --btn-bg:#0b1426;
+    --btn-ink:#ffffff;
+    --btn-gold-ink:#0b1426;
+    --sel-bg:#fbf7ee;
+    --sel-border:#0b1426;
+    --q-bg:#0b1426;
+    --q-fg:#e2c58a;
+    --header-bg:rgba(11,20,38,.93);
+
+    --shadow-sm:0 1px 2px rgba(14,23,38,.05);
+    --shadow:0 18px 40px -28px rgba(11,20,38,.32);
+    --shadow-lg:0 30px 70px -40px rgba(11,20,38,.42);
+
+    --header-h:104px;
+    --wrap-pad:20px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  @media (min-width:720px){
+    :root{ --wrap-pad:28px; }
+  }
+  @media (min-width:900px){
+    :root{ --header-h:120px; }
+  }
+  @media (max-width:719px){
+    :root{ --header-h:132px; }   /* 모바일 알약 메뉴 2줄(헤더 56px + 메뉴 약 76px) */
+  }
+
+  *,*::before,*::after{ box-sizing:border-box }
+  [hidden]{ display:none !important }
+  html{
+    -webkit-text-size-adjust:100%; text-size-adjust:100%;
+    scroll-behavior:smooth;
+  }
+  body{
+    margin:0; min-height:100vh; min-height:100dvh;
+    background:var(--paper); color:var(--ink);
+    font-family:var(--ui); font-size:16px; line-height:1.62;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    padding-bottom:calc(10px + min(env(safe-area-inset-bottom), 12px));
+  }
+  h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0}
+  ul,ol{padding:0; list-style:none}
+  button{font-family:inherit; color:inherit}
+  a{color:inherit; text-decoration:none}
+  img,svg{display:block; max-width:100%}
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+  :focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:6px }
+
+  /* ───────── 레이아웃 ───────── */
+  .wrap{ width:100%; max-width:1180px; margin:0 auto; padding:0 var(--wrap-pad) }
+
+  .section{ padding:56px 0 }
+  @media (min-width:900px){ .section{ padding:92px 0 } }
+  .section-soft{ background:var(--surface) }
+  .section[id], #consult, #apply{ scroll-margin-top:calc(var(--header-h) + 10px) }
+  .anchor-jump{ display:block; height:0; scroll-margin-top:calc(var(--header-h) + 10px) }
+
+  /* 섹션 머리말 — 좌측 정렬 · 골드 헤어라인 에디토리얼 */
+  .s-head{ max-width:660px; margin:0 auto; text-align:center }
+  .s-head.left{ text-align:left; margin-left:0 }
+  .s-kicker{
+    display:inline-flex; align-items:center; gap:9px; margin:0 0 14px;
+    color:var(--gold-deep);
+    font-size:11.5px; font-weight:800; letter-spacing:.16em; line-height:1.4;
+  }
+  .s-kicker::before{
+    content:""; width:22px; height:1.5px; border-radius:2px; background:var(--gold); flex:none;
+  }
+  .s-title{
+    font-size:clamp(24px, 3.6vw, 36px); line-height:1.28; font-weight:900;
+    letter-spacing:-.035em; color:var(--ink);
+  }
+  .s-lead{ margin-top:14px; font-size:15px; line-height:1.72; color:var(--muted) }
+  @media (min-width:720px){ .s-lead{ font-size:16px } }
+  .hl{
+    background:none; padding:0; color:var(--gold-deep);
+  }
+  .gold-em{ color:var(--gold-deep); }
+
+  /* ───────── 헤더 (다크 네이비 + 골드 헤어라인) ───────── */
+  .header{
+    position:sticky; top:0; z-index:60;
+    background:var(--header-bg);
+    -webkit-backdrop-filter:saturate(150%) blur(16px);
+    backdrop-filter:saturate(150%) blur(16px);
+    border-bottom:1px solid rgba(201,164,92,.24);
+    color:#f2f4f8;
+  }
+  .header-in{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    height:56px;
+  }
+  @media (min-width:900px){ .header-in{ height:66px } }
+  .brand{ display:flex; align-items:center; gap:11px; flex:0 1 auto; min-width:0 }
+  .brand-mark{
+    flex:none; display:grid; place-items:center; width:38px; height:38px;
+    border-radius:11px;
+    background:linear-gradient(150deg,#1B3058 0%, #0B1426 100%);
+    border:1px solid rgba(201,164,92,.60);
+    color:var(--gold-bright);
+    font-size:12.5px; font-weight:900; letter-spacing:.04em; line-height:1;
+    box-shadow:0 10px 20px -12px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.10);
+  }
+  .brand-txt{ display:flex; flex-direction:column; min-width:0; overflow:hidden }
+  .brand-name{ display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.25; white-space:nowrap; color:#fff }
+  .brand-sub{ overflow:hidden; text-overflow:ellipsis; font-size:10.5px; font-weight:600; color:rgba(226,232,244,.58); letter-spacing:.05em; line-height:1.4; white-space:nowrap }
+  @media (max-width:400px){ .brand-sub{ display:none } }
+
+  .header-actions{ display:flex; align-items:center; gap:8px; flex:none }
+  .h-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    height:40px; padding:0 15px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.20);
+    background:linear-gradient(180deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.04) 100%); color:#f2f4f8;
+    font-size:12.5px; font-weight:800; letter-spacing:-.01em; line-height:1;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.20), inset 0 -2px 0 rgba(0,0,0,.30), 0 6px 12px -5px rgba(0,0,0,.50), 0 1px 2px rgba(0,0,0,.25);
+    transition:border-color .15s var(--ease), background-color .15s var(--ease), transform .1s var(--ease), box-shadow .1s var(--ease), filter .15s var(--ease);
+  }
+  .h-btn:hover{ border-color:rgba(201,164,92,.65); background:linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.07) 100%) }
+  .h-btn:active{ transform:translateY(1px) scale(.985); box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.24), 0 1px 3px -1px rgba(0,0,0,.50) }
+  .h-btn svg{ flex:none }
+  .h-tel svg{ color:var(--gold-bright) }
+  .h-kakao{
+    background:linear-gradient(180deg,#F0D9AA 0%, #D8B36E 48%, #C39B50 100%); border-color:transparent; color:#0b1426;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.58), inset 0 -2px 0 rgba(122,87,25,.46), 0 7px 14px -6px rgba(201,164,92,.70), 0 1px 2px rgba(0,0,0,.30);
+  }
+  .h-kakao:hover{ filter:brightness(1.05); background:linear-gradient(180deg,#F4DFB3 0%, #DDB975 48%, #C89F54 100%) }
+  .h-kakao:active{ transform:translateY(1px) scale(.985); filter:brightness(.98); box-shadow:inset 0 1px 0 rgba(255,255,255,.36), inset 0 -1px 0 rgba(122,87,25,.40), 0 2px 5px -3px rgba(122,87,25,.60) }
+  .h-share{
+    border-color:rgba(201,164,92,.55); color:var(--gold-bright); cursor:pointer;
+    background:linear-gradient(180deg, rgba(201,164,92,.18) 0%, rgba(201,164,92,.06) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 0 rgba(0,0,0,.30), 0 6px 12px -5px rgba(0,0,0,.50), 0 1px 2px rgba(0,0,0,.25);
+  }
+  .h-share:hover{ border-color:rgba(201,164,92,.9); background:linear-gradient(180deg, rgba(201,164,92,.26) 0%, rgba(201,164,92,.11) 100%) }
+  .h-share:active{ transform:translateY(1px) scale(.985); box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.24), 0 1px 3px -1px rgba(0,0,0,.50) }
+  .h-share svg{ color:var(--gold-bright) }
+  .h-label{ display:none }
+  @media (min-width:720px){ .h-label{ display:inline } }
+  @media (max-width:719px){
+    .h-btn{ width:38px; height:38px; padding:0; border-radius:50% }
+    .header-actions{ gap:7px }
+    .brand{ gap:9px }
+    .brand-name{ font-size:15.5px }
+  }
+  /* 좁은 폰(360px 안팎) + 큰 글씨 설정에서도 로고와 우측 버튼 3개가 겹치지 않게 */
+  @media (max-width:430px){
+    .header{ --wrap-pad:14px }
+    .header-in{ gap:8px }
+    .brand{ gap:8px }
+    .brand-mark{ width:34px; height:34px; border-radius:10px; font-size:11.5px }
+    .brand-name{ font-size:14px; letter-spacing:-.03em }
+    .header-actions{ gap:6px }
+    .h-btn{ width:36px; height:36px }
+  }
+  @media (max-width:340px){
+    .brand{ gap:6px }
+    .brand-mark{ width:30px; height:30px; border-radius:9px; font-size:10.5px }
+    .brand-name{ font-size:12.5px }
+    .header-actions{ gap:5px }
+    .h-btn{ width:32px; height:32px }
+    .h-btn svg{ width:15px; height:15px }
+  }
+
+  .nav-strip{ border-top:1px solid rgba(255,255,255,.07); background:transparent }
+  .nav-strip-in{
+    display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px;
+    padding-top:7px; padding-bottom:8px; white-space:normal;
+  }
+  .nav-strip-in::-webkit-scrollbar{ display:none }
+  .nav-strip a{
+    position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    padding:5px 9px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.13);
+    background:linear-gradient(180deg, rgba(255,255,255,.095) 0%, rgba(255,255,255,.03) 100%);
+    color:rgba(235,240,248,.82);
+    font-size:12px; font-weight:600; letter-spacing:-.01em; line-height:1.25;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.17), inset 0 -1.5px 0 rgba(0,0,0,.26), 0 4px 8px -4px rgba(0,0,0,.45), 0 1px 1px rgba(0,0,0,.20);
+    transition:background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .1s var(--ease), box-shadow .12s var(--ease);
+  }
+  .nav-strip a:hover{ background:linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.06) 100%); border-color:rgba(255,255,255,.22); color:#fff }
+  .nav-strip a:active{ transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.22), 0 1px 2px -1px rgba(0,0,0,.45) }
+  .nav-strip a[aria-current="true"],
+  .nav-strip a.active{
+    background:linear-gradient(180deg,#EED8AB 0%, #D5B06C 52%, #C9A45C 100%);
+    border-color:transparent;
+    color:#0b1426; font-weight:800;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.58), inset 0 -2px 0 rgba(122,87,25,.40), 0 8px 16px -9px rgba(201,164,92,.85), 0 1px 2px rgba(0,0,0,.28);
+  }
+  .nav-strip a[aria-current="true"]::before,
+  .nav-strip a.active::before{
+    content:""; flex:none; width:6px; height:6px; border-radius:50%;
+    background:#0b1426;
+  }
+  .nav-strip a[aria-current="true"]:hover,
+  .nav-strip a.active:hover{ background:linear-gradient(180deg,#F1DDB3 0%, #D9B672 52%, #CDA963 100%); color:#0b1426 }
+  .nav-strip a[aria-current="true"]:active,
+  .nav-strip a.active:active{ transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(122,87,25,.36), 0 3px 6px -4px rgba(201,164,92,.75) }
+  @media (max-width:899px){ .nav-strip a.nav-opt{ display:none } }
+  @media (max-width:340px){
+    .nav-strip-in{ gap:4px 5px }
+    .nav-strip a{ padding:4px 8px; font-size:11px }
+  }
+  @media (min-width:900px){
+    .nav-strip-in{
+      flex-wrap:nowrap; gap:10px; height:54px; padding-top:0; padding-bottom:0; justify-content:center;
+      overflow-x:auto; white-space:nowrap; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    }
+    .nav-strip a{ padding:7px 14px; font-size:14px; gap:6px }
+  }
+
+  .mono{ font-family:var(--mono); letter-spacing:-.01em }
+  .num{ font-variant-numeric:tabular-nums }
+
+  /* ───────── 푸터 (오프화이트 + 딥 네이비 타이포) ───────── */
+  .footer{
+    background:var(--surface); border-top:1px solid var(--line);
+    padding:34px 0 calc(28px + min(env(safe-area-inset-bottom), 12px)); color:var(--ink-2);
+  }
+  @media (min-width:900px){ .footer{ padding:48px 0 40px } }
+  .foot-top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px }
+  .foot-brand{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; min-width:0 }
+  .foot-brand .brand-mark{ width:32px; height:32px; font-size:11px; border-radius:9px }
+  .foot-brand b{ font-size:15.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink) }
+  .foot-brand span:last-child{ font-size:12px; color:var(--muted) }
+  .foot-links{ display:flex; flex-wrap:wrap; gap:8px }
+  .foot-links a{
+    display:inline-flex; align-items:center; min-height:38px; padding:0 14px;
+    border-radius:999px; border:1.5px solid var(--line-2); background:var(--card);
+    font-size:12.5px; font-weight:800; color:var(--ink);
+  }
+  .foot-links a.foot-kakao{ background:var(--navy-950); border-color:var(--navy-950); color:var(--gold-bright) }
+  .foot-info{
+    display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:20px; padding-top:18px;
+    border-top:1px solid var(--line); font-size:12px; color:var(--muted);
+  }
+  .foot-info b{ color:var(--ink-2); font-weight:700 }
+  .foot-note{ margin-top:12px; max-width:820px; font-size:11.5px; line-height:1.65; color:var(--muted-2) }
+  .foot-law{ margin-top:8px; padding-top:10px; border-top:1px dashed var(--line-2); color:var(--muted) }
+  .foot-copy{ margin-top:14px; font-size:11px; letter-spacing:.06em; color:var(--muted-2) }
+
+  /* ───────── 모바일 하단 고정 상담 바 ───────── */
+  .dock{ display:none }
+  @media (max-width:899px){
+    body{ padding-bottom:calc(82px + min(env(safe-area-inset-bottom), 12px)) }
+    .dock{
+      display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,.92fr) minmax(0,1.26fr); gap:7px;
+      position:fixed; left:0; right:0; bottom:0; z-index:70;
+      padding:8px 12px calc(8px + min(env(safe-area-inset-bottom), 12px));
+      background:rgba(255,255,255,.94);
+      -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+      border-top:1px solid var(--line);
+    }
+    .dock-btn{
+      display:flex; align-items:center; justify-content:center; gap:6px;
+      min-height:48px; border-radius:13px;
+      font-size:13px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+      transition:transform .1s var(--ease), box-shadow .1s var(--ease), filter .15s var(--ease);
+    }
+    .dock-btn svg{ flex:none }
+    .dock-btn:active{ transform:translateY(1.5px) scale(.985) }
+    .dock-tel{
+      background:linear-gradient(180deg,#FFFFFF 0%, #F1F3F7 100%); border:1.5px solid var(--line-2); color:var(--ink);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -2px 0 rgba(11,20,38,.09), 0 4px 9px -5px rgba(11,20,38,.35), 0 1px 2px rgba(11,20,38,.08);
+    }
+    .dock-tel svg{ color:var(--gold-deep) }
+    .dock-tel:active{ box-shadow:inset 0 1px 0 rgba(255,255,255,.70), inset 0 -1px 0 rgba(11,20,38,.06), 0 1px 3px -2px rgba(11,20,38,.30) }
+    .dock-apply{
+      background:linear-gradient(180deg,#20365E 0%, #16274A 46%, #0B1426 100%); border:1.5px solid var(--navy-950); color:var(--gold-bright);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 0 rgba(0,0,0,.48), 0 6px 12px -6px rgba(11,20,38,.70), 0 1px 2px rgba(0,0,0,.25);
+    }
+    .dock-apply svg{ color:var(--gold-bright) }
+    .dock-apply:active{ box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.40), 0 2px 4px -3px rgba(11,20,38,.60) }
+    .dock-kakao{
+      background:linear-gradient(180deg,#FFEE6B 0%, #FEE500 55%, #F0D800 100%); border:1.5px solid #E3CC00; color:#191919;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(158,128,0,.42), 0 6px 12px -6px rgba(158,128,0,.55), 0 1px 2px rgba(0,0,0,.15);
+    }
+    .dock-kakao:active{ box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(158,128,0,.36), 0 2px 4px -3px rgba(158,128,0,.50) }
+  }
+
+  /* ───────── 토스트 ───────── */
+  .toast{
+    position:fixed; left:50%; bottom:calc(92px + min(env(safe-area-inset-bottom), 12px)); z-index:90;
+    transform:translate(-50%, 14px); max-width:calc(100vw - 32px);
+    padding:11px 16px; border-radius:14px; background:var(--navy-950); color:var(--gold-bright);
+    border:1px solid rgba(201,164,92,.35);
+    font-size:13px; font-weight:700; line-height:1.5; text-align:center;
+    box-shadow:0 16px 34px -18px rgba(0,0,0,.6);
+    opacity:0; pointer-events:none;
+    transition:opacity .2s var(--ease), transform .2s var(--ease);
+  }
+  .toast.show{ opacity:1; transform:translate(-50%, 0) }
+  @media (min-width:900px){ .toast{ bottom:26px } }
+
+  /* 승인된 라이트(화이트 본문 · 딥 네이비 히어로) 톤 고정 — OS 다크 모드에서도 자동 반전하지 않음 */
+  @media (prefers-color-scheme: dark){
+    :root{ color-scheme: light }
+  }
+
+  /* ───────── 버튼 입체감 — 데스크톱(마우스) 호버 리프트 ───────── */
+  @media (hover:hover) and (pointer:fine){
+    .cta:not(:active):hover,
+    .h-btn:not(:active):hover,
+    .btn:not(:active):hover,
+    .nav-strip a:not(:active):hover{ transform:translateY(-1px) }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto }
+    *,*::before,*::after{
+      animation-duration:.001ms !important; animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+  }
+  /* ── 이전 페이지(고객 홈페이지)로 돌아가는 알약 강조 (stock.html 추가분과 동일) ── */
+  .nav-strip a.nav-home{
+    background:linear-gradient(180deg, rgba(201,164,92,.24) 0%, rgba(201,164,92,.09) 100%); border-color:rgba(201,164,92,.50);
+    color:var(--gold-bright); font-weight:800;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1.5px 0 rgba(0,0,0,.28), 0 4px 8px -4px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.25);
+  }
+  .nav-strip a.nav-home svg{ color:var(--gold-bright) }
+  .nav-strip a.nav-home:hover{ background:linear-gradient(180deg, rgba(201,164,92,.32) 0%, rgba(201,164,92,.14) 100%); border-color:var(--gold); color:#fff }
+  .nav-strip a.nav-home:active{ box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.24), 0 1px 2px -1px rgba(0,0,0,.45) }
+  .nav-strip a:not(.nav-home):not(.active):not([aria-current="true"]):hover{ color:#fff }
+/* SHARED-CSS:END */
+
+  /* ───────── 매거진 글 페이지 (아티클) ───────── */
+  .art-hero{
+    position:relative; overflow:hidden;
+    padding:22px 0 80px;
+    background:
+      radial-gradient(900px 380px at 88% -10%, rgba(201,164,92,.22) 0%, rgba(201,164,92,0) 62%),
+      linear-gradient(180deg, #0B1426 0%, #101D35 60%, #16274A 100%);
+    color:#fff;
+  }
+  .art-hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,0));
+            mask-image:linear-gradient(180deg, rgba(0,0,0,.95), rgba(0,0,0,0));
+  }
+  .art-hero .wrap{ position:relative; z-index:1 }
+  .art-crumb{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px; font-weight:700; color:rgba(226,232,244,.62) }
+  .art-crumb a{ color:var(--gold-bright) }
+  .art-crumb .sep{ opacity:.45 }
+  .art-badges{ display:flex; flex-wrap:wrap; gap:6px; margin-top:20px }
+  .cat-badge{
+    display:inline-flex; align-items:center; height:26px; padding:0 11px; border-radius:999px;
+    font-size:11.5px; font-weight:800; letter-spacing:-.01em; line-height:1;
+    background:linear-gradient(180deg,#F0D9AA 0%, #D5B06C 100%); color:#0b1426;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 4px 10px -6px rgba(0,0,0,.5);
+  }
+  .cat-badge.ghost{ background:rgba(255,255,255,.06); border:1px solid rgba(201,164,92,.55); color:var(--gold-bright); box-shadow:none }
+  .art-title{
+    margin-top:12px; font-size:clamp(22px, 5.2vw, 35px); line-height:1.38; font-weight:900;
+    letter-spacing:-.035em; color:#fff; text-wrap:balance;
+  }
+  .art-meta{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:14px; font-size:12.5px; font-weight:600; color:rgba(226,232,244,.66) }
+  .art-meta .sep{ width:3px; height:3px; border-radius:50%; background:rgba(226,232,244,.4) }
+
+  .art-wrap{ position:relative; z-index:2 }
+  .art-cover{
+    max-width:540px; margin:-54px auto 0; border-radius:20px; overflow:hidden;
+    border:1px solid var(--gold-line); background:#FAF7F2;
+    box-shadow:0 30px 60px -34px rgba(11,20,38,.55), 0 2px 6px rgba(11,20,38,.08);
+  }
+  .art-cover img{ display:block; width:100%; height:auto }
+  @media (min-width:720px){ .art-cover{ border-radius:24px } }
+
+  .art-content{ max-width:720px; margin:0 auto; padding:30px 0 44px }
+  .art-content p{ margin-top:14px; font-size:16px; line-height:1.88; color:#2a3548; letter-spacing:-.01em }
+  .art-content .art-lead{
+    margin-top:0; padding-left:15px; border-left:3px solid var(--gold);
+    font-size:17px; line-height:1.82; font-weight:700; letter-spacing:-.015em; color:var(--ink);
+  }
+  @media (min-width:720px){ .art-content .art-lead{ font-size:18px } }
+  .art-content strong{ color:var(--ink); font-weight:800 }
+  .art-content h2{
+    display:flex; flex-direction:column; gap:7px;
+    margin-top:46px; padding-top:26px; border-top:1px solid var(--line);
+    font-size:clamp(19px, 3.4vw, 23px); line-height:1.42; font-weight:900; letter-spacing:-.03em; color:var(--ink);
+  }
+  .art-content h2 .sec-no{
+    display:inline-flex; align-items:center; gap:7px;
+    color:var(--gold-deep); font-size:12px; font-weight:900; letter-spacing:.16em; line-height:1;
+  }
+  .art-content h2 .sec-no::before{ content:""; width:18px; height:1.5px; border-radius:2px; background:var(--gold) }
+  .art-content h3{ margin-top:28px; font-size:16.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink) }
+  .art-content ul, .art-content ol{ margin:14px 0 0; display:grid; gap:8px }
+  .art-content ul li{ position:relative; padding-left:16px; font-size:15.5px; line-height:1.8; color:#2a3548 }
+  .art-content ul li::before{ content:""; position:absolute; left:2px; top:.78em; width:6px; height:6px; border-radius:50%; background:var(--gold) }
+  .art-content ol{ counter-reset:oli }
+  .art-content ol li{ position:relative; padding-left:31px; font-size:15.5px; line-height:1.8; color:#2a3548; counter-increment:oli }
+  .art-content ol li::before{
+    content:counter(oli); position:absolute; left:0; top:.26em; display:grid; place-items:center;
+    width:22px; height:22px; border-radius:7px; background:var(--navy-950); color:var(--gold-bright);
+    font-size:11px; font-weight:900; line-height:1;
+  }
+  .art-content figure{ margin:26px 0 0 }
+  .art-content figure img{
+    width:100%; height:auto; border-radius:16px; border:1px solid var(--gold-line); background:#FAF7F2;
+    box-shadow:0 22px 44px -32px rgba(11,20,38,.4);
+  }
+  .art-content figcaption{ display:flex; gap:9px; margin-top:10px; font-size:12.5px; line-height:1.6; color:var(--muted) }
+  .art-content figcaption::before{ content:""; flex:none; width:2px; border-radius:2px; background:var(--gold) }
+
+  /* 한눈에 보기 — 요약 수치 카드 */
+  .art-stats{ display:grid; gap:8px; margin-top:24px }
+  @media (min-width:640px){ .art-stats{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px } }
+  .art-stat{
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:2px 10px;
+    padding:13px 15px; border-radius:16px;
+    background:linear-gradient(180deg, #FFFFFF 0%, #FBF8F1 100%); border:1px solid var(--gold-line);
+    box-shadow:0 14px 30px -26px rgba(11,20,38,.35);
+  }
+  .art-stat-k{ font-size:12px; font-weight:800; color:var(--gold-deep); letter-spacing:-.01em; line-height:1.45 }
+  .art-stat-v{ font-size:19px; font-weight:900; letter-spacing:-.03em; color:var(--navy-950); font-variant-numeric:tabular-nums; white-space:nowrap; line-height:1.3 }
+  .art-stat-s{ grid-column:1 / -1; font-size:12px; line-height:1.55; color:var(--muted) }
+  @media (min-width:640px){
+    .art-stat{ display:block; padding:16px 16px 15px }
+    .art-stat-v{ display:block; margin-top:6px; font-size:25px }
+    .art-stat-s{ display:block; margin-top:4px }
+  }
+
+  /* 강조 메모 · 마무리 요약 */
+  .art-note{
+    margin-top:24px; padding:15px 16px; border-radius:16px;
+    background:var(--gold-tint); border:1px solid var(--gold-line);
+  }
+  .art-content .art-note p{ margin:0; font-size:15px; line-height:1.82; font-weight:600; color:var(--ink-2) }
+  .art-content .art-note p + p{ margin-top:8px }
+
+  /* 법정 고지 · 참고 안내 상자 */
+  .art-legal{
+    margin-top:30px; padding:16px 16px 15px; border-radius:16px;
+    background:var(--surface); border:1px dashed var(--line-2);
+  }
+  .art-content .art-legal p{ margin:0; font-size:12.5px; line-height:1.72; letter-spacing:0; color:var(--muted) }
+  .art-content .art-legal p + p{ margin-top:6px }
+  .art-content .art-legal p.law{ color:var(--ink-2); font-weight:700 }
+  .art-content .art-legal p.law + p{ padding-top:7px; border-top:1px dashed var(--line-2) }
+  .art-legal a{ color:var(--gold-deep); font-weight:700; text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere }
+
+  /* 하단 상담 CTA */
+  .art-cta{
+    position:relative; overflow:hidden; margin-top:34px; padding:24px 20px 20px; border-radius:22px;
+    background:radial-gradient(520px 220px at 92% 0%, rgba(201,164,92,.22) 0%, rgba(201,164,92,0) 70%), linear-gradient(155deg, #16274A 0%, #0B1426 72%);
+    border:1px solid rgba(201,164,92,.34); color:#fff;
+    box-shadow:0 30px 60px -40px rgba(11,20,38,.7);
+  }
+  .art-cta p{ margin-top:8px; font-size:13.5px; line-height:1.7; letter-spacing:-.01em; color:rgba(226,232,244,.74) }
+  .art-cta p.art-cta-k{ margin:0; color:var(--gold-bright); font-size:11.5px; font-weight:800; letter-spacing:.16em; line-height:1.4 }
+  .art-cta p.art-cta-t{ margin-top:8px; font-size:19px; font-weight:900; letter-spacing:-.03em; line-height:1.42; color:#fff }
+  .art-cta p.art-cta-d{ margin-top:8px; font-size:13.5px; line-height:1.7; color:rgba(226,232,244,.74) }
+  .art-cta-btns{ display:grid; gap:8px; margin-top:16px }
+  @media (min-width:560px){
+    .art-cta{ padding:28px 26px 24px }
+    .art-cta-btns{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
+    .art-cta-btns .abtn-main{ grid-column:1 / -1 }
+  }
+  .abtn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:48px; padding:0 14px; border-radius:14px;
+    font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.2; text-align:center;
+    transition:transform .1s var(--ease), filter .15s var(--ease);
+  }
+  .abtn:active{ transform:translateY(1px) scale(.99) }
+  .abtn svg{ flex:none }
+  .abtn-main{
+    background:linear-gradient(180deg,#F0D9AA 0%, #D8B36E 48%, #C39B50 100%); color:#0b1426;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(122,87,25,.42), 0 12px 22px -12px rgba(201,164,92,.75);
+  }
+  .abtn-stock{
+    background:linear-gradient(180deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.05) 100%); color:#fff;
+    border:1px solid rgba(255,255,255,.22); box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .abtn-kakao{
+    background:linear-gradient(180deg,#FFEE6B 0%, #FEE500 55%, #F0D800 100%); color:#191919;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(158,128,0,.42);
+  }
+  .art-back{ display:flex; justify-content:center; margin-top:22px }
+  .art-back a{
+    display:inline-flex; align-items:center; gap:7px; min-height:46px; padding:0 22px; border-radius:999px;
+    background:#fff; border:1.5px solid var(--line-2); color:var(--ink); font-size:13.5px; font-weight:800;
+    box-shadow:0 10px 20px -16px rgba(11,20,38,.4);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "2027년 장기렌터카 취득세·자동차세 개정 정리 — 언제부터 얼마나 바뀌고 기존 계약은 어떻게 될까",
+  "description": "2026년 12월 31일 공포된 지방세법 일부개정(법률 제22177호)으로 장기렌터카에 비영업용 취득세·자동차세율이 2029년 7월 1일 이후 취득분부터 단계 적용됩니다. 취득세·자동차세 단계별 세율, 2027년 7월 1일 전 계약 경과조치, 중소기업 2년 유예, 대통령령 위임 사항까지 정리했습니다.",
+  "image": [
+    "https://dsp-comm-pds.github.io/assets/blog/rental-car-local-tax-2027-01-01/thumb.png"
+  ],
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "ko-KR",
+  "articleSection": "세금·비용",
+  "keywords": "세금·비용",
+  "author": {
+    "@type": "Organization",
+    "name": "DSP커뮤니케이션",
+    "url": "https://dsp-comm-pds.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DSP커뮤니케이션",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dsp-comm-pds.github.io/assets/icon-512.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dsp-comm-pds.github.io/posts/rental-car-local-tax-2027-01-01.html"
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- ══════════ 헤더 ══════════ -->
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="../index.html" aria-label="DSP커뮤니케이션 고객 홈페이지로">
+      <span class="brand-mark" aria-hidden="true">DSP</span>
+      <span class="brand-txt">
+        <span class="brand-name">DSP커뮤니케이션</span>
+        <span class="brand-sub">매거진 · 신차 정보</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="h-btn h-share" id="shareBtn" aria-label="이 글 공유하기">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 15V4"/><path d="M8 7.5 12 3.5l4 4"/><path d="M7.5 11H5.5A1.5 1.5 0 0 0 4 12.5v6A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5h-2"/>
+        </svg>
+        <span class="h-label">공유</span>
+      </button>
+      <a class="h-btn h-tel" href="tel:01094919310" aria-label="전화 상담 010-9491-9310">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5.2 4h3.4l1.6 4-2 1.5a12.3 12.3 0 0 0 5.9 5.9l1.5-2 4 1.6v3.4c0 1-.8 1.8-1.8 1.7C11 20.7 3.3 13 3.5 5.8 3.5 4.8 4.3 4 5.2 4Z"/>
+        </svg>
+        <span class="h-label">전화 상담</span>
+      </a>
+      <a class="h-btn h-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오픈채팅 상담">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
+          <path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/>
+        </svg>
+        <span class="h-label">카톡 상담</span>
+      </a>
+    </div>
+  </div>
+  <nav class="nav-strip" id="nav" aria-label="주요 메뉴">
+    <div class="wrap nav-strip-in">
+      <a class="nav-home" href="../index.html">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 6.5 6 12l5.5 5.5"/></svg>
+        고객 홈페이지
+      </a>
+      <a href="../stock.html">오늘의 선구매 즉시출고</a>
+      <a href="../index.html#quote">간편견적</a>
+      <a href="../index.html#apply">상담신청</a>
+      <a href="../partner.html">에이전시 모집</a>
+      <a href="../blog.html" class="active" aria-current="true">렌트·리스 매거진</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<article class="art">
+  <header class="art-hero">
+    <div class="wrap">
+      <nav class="art-crumb" aria-label="현재 위치">
+        <a href="../blog.html">매거진</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>세금·비용</span>
+      </nav>
+      <p class="art-badges"><span class="cat-badge">세금·비용</span></p>
+      <h1 class="art-title">2027년 장기렌터카 취득세·자동차세 개정 정리 — 언제부터 얼마나 바뀌고 기존 계약은 어떻게 될까</h1>
+      <p class="art-meta">
+        <time datetime="2027-01-01">2027. 01. 01. (금)</time>
+        <span class="sep" aria-hidden="true"></span>
+        <span>읽는 시간 약 6분</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap art-wrap">
+    <figure class="art-cover">
+      <img src="../assets/blog/rental-car-local-tax-2027-01-01/thumb.png" alt="2027년 장기렌터카 취득세·자동차세 개정 정리 — 2027. 7. 1 시행, 2029. 7. 1부터 세율 인상" width="1080" height="1080">
+    </figure>
+
+    <div class="art-content">
+      <p class="art-lead">2026년 12월 31일 지방세법 일부개정법률(법률 제22177호)이 공포됐습니다. 장기렌터카에 비영업용(자가용) 취득세·자동차세율을 적용하는 근거가 신설됐고, 이 조항은 2027년 7월 1일부터 시행됩니다. 다만 실제 세율 인상은 2029년 7월 1일 이후 취득분부터, 중소기업은 2031년 7월 1일 이후 취득분부터 시작됩니다. 언제부터 무엇이 얼마나 바뀌고 기존 계약은 어떻게 되는지 순서대로 정리했습니다.</p>
+
+      <div class="art-stats" role="list" aria-label="한눈에 보기">
+        <div class="art-stat" role="listitem">
+          <span class="art-stat-k">장기렌터카 조항 시행</span>
+          <strong class="art-stat-v">2027. 7. 1</strong>
+          <span class="art-stat-s">제12조③·제20조②·제127조③ · 기존 계약 기준일</span>
+        </div>
+        <div class="art-stat" role="listitem">
+          <span class="art-stat-k">세율 인상 시작</span>
+          <strong class="art-stat-v">2029. 7. 1</strong>
+          <span class="art-stat-s">이후 취득분부터 · 중소기업은 2031. 7. 1</span>
+        </div>
+        <div class="art-stat" role="listitem">
+          <span class="art-stat-k">취득세 인상 폭</span>
+          <strong class="art-stat-v">4% → 7%</strong>
+          <span class="art-stat-s">경차 제외 승용 · 2029 → 2030 → 2031년 7월</span>
+        </div>
+      </div>
+
+      <h2><span class="sec-no">01</span>2027년 7월 1일은 세율 인상일이 아닙니다</h2>
+
+      <figure>
+        <img src="../assets/blog/rental-car-local-tax-2027-01-01/timeline.png" alt="2027년 시행, 세율 인상은 2029년부터 — 지방세법 개정 시간 순서" width="1200" height="900" loading="lazy" decoding="async">
+        <figcaption>2027년 시행, 세율 인상은 2029년부터 — 지방세법 개정 시간 순서</figcaption>
+      </figure>
+
+      <p>이번 개정의 대상은 「여객자동차 운수사업법」 제2조제4호에 따른 자동차대여사업에 쓰는 차량 가운데 동일인 또는 동일 법인에 장기 대여하는 차량으로, 대통령령으로 정하는 요건에 해당하는 차량입니다(제12조제3항 신설). 이런 차량을 비영업용으로 보아 취득세·자동차세의 비영업용 표준세율을 적용합니다(제127조제3항 신설).</p>
+
+      <p>법 전체는 2027년 1월 1일 시행되지만, 장기렌터카 관련 조항(제12조제3항·제20조제2항·제127조제3항)은 2027년 7월 1일부터 시행됩니다. 개정 과정에서 나온 '2027년 7월부터 인상'이라는 표현과 달리, 최종 공포안에서 2027년 7월 1일은 조항 시행일이자 기존 계약을 가르는 기준일입니다. 실제 세율 인상은 2029년 7월 1일 이후 취득분부터 시작됩니다.</p>
+
+      <p>'장기 대여'가 몇 개월, 몇 년을 뜻하는지와 2027년 7월 1일 전 계약 체결 사실을 어떤 방법으로 확인하는지는 법이 아니라 대통령령에 맡겨져 있습니다. 2027년 1월 1일 기준으로 이 시행령 내용은 확인되지 않았습니다.</p>
+
+      <p>세금을 내는 쪽은 렌터카 사업자입니다. 취득세는 차량을 취득한 자, 자동차세는 소유자가 납세의무자입니다. 리스차는 종전에도 비영업용 세율이 적용돼 왔기 때문에, 이번 개정으로 달라지는 쪽은 장기렌터카입니다.</p>
+
+      <h2><span class="sec-no">02</span>취득세 — 2029년 7월 5%, 2030년 7월 6%, 2031년 7월 7%</h2>
+
+      <figure>
+        <img src="../assets/blog/rental-car-local-tax-2027-01-01/tax-rates.png" alt="취득세·자동차세 단계별 세율 — 취득세 4%→7%, 자동차세 cc당 최대 200원" width="1200" height="900" loading="lazy" decoding="async">
+        <figcaption>취득세·자동차세 단계별 세율 — 취득세 4%→7%, 자동차세 cc당 최대 200원</figcaption>
+      </figure>
+
+      <p>경차를 제외한 승용자동차의 취득세율은 취득일을 기준으로 단계적으로 오릅니다. 종전 영업용 세율 4%가 2029년 7월 1일 이후 취득분부터 5%, 2030년 7월 1일 이후 취득분부터 6%, 2031년 7월 1일 이후 취득분부터 7%가 됩니다.</p>
+
+      <ul>
+        <li>일반: 2029년 6월 30일까지 4% → 2029년 7월 1일부터 5% → 2030년 7월 1일부터 6% → 2031년 7월 1일부터 7%</li>
+        <li>중소기업: 2031년 6월 30일까지 4% → 2031년 7월 1일부터 5% → 2032년 7월 1일부터 6% → 2033년 7월 1일부터 7%</li>
+      </ul>
+
+      <p>중소기업은 인상 단계가 2년씩 늦습니다. 여기서 중소기업은 2027년 7월 1일 당시 「중소기업기본법」 제2조제1항에 따른 중소기업을 뜻합니다.</p>
+
+      <p>경차는 4% 그대로라 결과적으로 변동이 없습니다. 승합·화물 등 승용 외 차량은 개정 원문에 별도 단계표가 없어, 적용 개시일(2029년 7월 1일, 중소기업 2031년 7월 1일)부터 비영업용 표준세율 5%가 적용되는 구조로 읽힙니다.</p>
+
+      <p>차량가 3,000만 원 기준으로 단순 계산하면 취득세는 120만 원에서 2029년 7월 150만 원, 2030년 7월 180만 원, 2031년 7월 210만 원이 됩니다.</p>
+
+      <h2><span class="sec-no">03</span>자동차세 — 2,000cc 승용차 연 38,000원에서 40만 원까지</h2>
+
+      <p>배기량을 기준으로 자동차세를 부과하는 승용차의 cc당 세액은 1,000cc 이하와 1,000~1,600cc가 현행 18원, 1,600cc 초과가 19원(2,500cc 이하) 또는 24원(2,500cc 초과)에서 출발해 세 차례 오릅니다.</p>
+
+      <ul>
+        <li>1,000cc 이하: 18원 → 2029년 7월 40원 → 2030년 7월 60원 → 2031년 7월 80원</li>
+        <li>1,000~1,600cc: 18원 → 60원 → 100원 → 140원</li>
+        <li>1,600cc 초과: 19~24원 → 80원 → 140원 → 200원</li>
+      </ul>
+
+      <p>비영업용으로 바뀌면 자동차세에 지방교육세 30%가 함께 붙습니다. 종전 영업용에는 없던 부담입니다.</p>
+
+      <p>2,000cc 승용차 1대를 단순 계산해 보면(지방교육세 제외, 신차 차령감면 없음) 연간 자동차세는 현행 영업용 38,000원에서 2029년 7월 160,000원, 2030년 7월 280,000원, 2031년 7월 400,000원이 됩니다.</p>
+
+      <p>중소기업은 같은 3단계가 2년 늦게 적용됩니다. 2031년 7월 40원·60원·80원, 2032년 7월 60원·100원·140원, 2033년 7월 80원·140원·200원 순입니다(구간 순서는 1,000cc 이하 / 1,000~1,600cc / 1,600cc 초과).</p>
+
+      <p>배기량 기준이 아닌 승용차(전기차 등)는 단계표 대상에서 빠져 있습니다. 원문에 별도 단계표가 없어, 적용 개시일부터 비영업용 표준세율 연 100,000원(종전 영업용 20,000원)이 적용되는 구조로 읽힙니다.</p>
+
+      <p>지방자치단체 조례로 표준세율의 50%까지 세율을 높일 수 있는데, 이 부분은 현행대로 유지됩니다. 실제 고지 세액은 지자체 조례에 따라 달라질 수 있습니다.</p>
+
+      <h2><span class="sec-no">04</span>기존 계약은 어떻게 되나 — 2027년 7월 1일 전 체결분 보호</h2>
+
+      <figure>
+        <img src="../assets/blog/rental-car-local-tax-2027-01-01/existing-contract.png" alt="2027. 7. 1 전 계약 경과조치 — 원 계약기간 종전 세율 유지, 연장·갱신분은 제외" width="1200" height="900" loading="lazy" decoding="async">
+        <figcaption>2027. 7. 1 전 계약 경과조치 — 원 계약기간 종전 세율 유지, 연장·갱신분은 제외</figcaption>
+      </figure>
+
+      <p>부칙 제19조는 2027년 7월 1일 전에 임대차계약을 체결한 사실이 대통령령으로 정하는 방법에 따라 확인되는 차량을 위한 경과조치입니다. 이런 차량은 세율 적용 대상인지 판단할 때 그 계약에 따른 대여기간을 고려하지 않습니다.</p>
+
+      <p>그래서 계약이 2029년 7월 이후로 이어져도 원래 계약기간 동안은 종전 영업용 세율이 유지됩니다. 같은 기간의 자동차세와 이에 따른 지방교육세도 영업용으로 봅니다.</p>
+
+      <p>다만 2027년 7월 1일 이후 계약을 연장하거나 갱신하면서 추가된 대여기간은 이 보호에서 빠집니다.</p>
+
+      <p>2027년 7월 1일 이후 새로 체결하는 계약도 2029년 6월 30일(중소기업은 2031년 6월 30일)까지의 대여기간은 '장기' 요건을 판단할 때 빼줍니다(부칙 제18조제1항).</p>
+
+      <h2><span class="sec-no">05</span>2027년 1월 1일부터 바뀌는 다른 세금과 구분하기</h2>
+
+      <p>이번 지방세법 개정은 장기렌터카의 지방세, 즉 취득세와 자동차세에 관한 내용입니다. 2027년 1월 1일부터 함께 바뀌는 국세 제도는 별개이므로 적용 시점과 기준을 나눠 봐야 합니다.</p>
+
+      <ul>
+        <li>하이브리드 개별소비세 감면: 2026년 12월 31일 제조장 반출분까지 적용되고, 2027년 1월 1일 이후 반출분부터는 감면이 종료됩니다.</li>
+        <li>업무용 승용차 비용처리(감가상각비 한도): 2027년 1월 1일 이후 취득·임차분부터 전기·수소차 연 1,000만 원, 내연기관·하이브리드차 연 700만 원 기준이 적용됩니다.</li>
+      </ul>
+
+      <h2><span class="sec-no">06</span>계약 전 체크포인트</h2>
+
+      <p>장기렌터카 지방세 개정을 두고 계약을 검토하고 있다면 아래 항목을 먼저 확인하시길 권합니다.</p>
+
+      <ol>
+        <li>2027년 7월 1일 전에 계약을 체결했거나 체결할 계획이라면, 경과조치 대상인지와 확인 방법(대통령령)을 계약서에서 먼저 확인합니다.</li>
+        <li>납세의무자는 렌터카 사업자입니다. 인상분이 월 렌트료에 어떻게 반영되는지는 법에 정해져 있지 않고, 계약서의 세금 변동 조항과 업체 정책에 따라 달라집니다.</li>
+        <li>'장기 대여'의 기간 요건이 시행령에서 확정되면 본인 계약이 대상인지 달라질 수 있으므로 시행령 내용을 확인합니다.</li>
+        <li>2027년 7월 1일 당시 중소기업에 해당하면 인상 단계가 2년 늦습니다. 해당 여부를 세무대리인과 확인합니다.</li>
+        <li>리스차는 종전에도 비영업용 세율 대상이었고, 이번 개정으로 달라지는 것은 장기렌터카입니다.</li>
+        <li>지자체 조례로 표준세율이 50%까지 높아질 수 있으므로 실제 고지액은 조례를 확인합니다.</li>
+      </ol>
+
+      <div class="art-note">
+        <p>정리하면 2027년 7월 1일은 장기렌터카 지방세 개정 조항의 시행일이자 기존 계약 기준일이고, 세율 인상은 2029년 7월 1일 이후 취득분부터(중소기업은 2031년 7월 1일 이후 취득분부터) 시작됩니다. 2027년 7월 1일 전에 체결한 임대차계약은 원 계약기간 동안 종전 영업용 세율이 유지되지만 연장·갱신으로 추가된 기간은 제외됩니다. '장기 대여'의 기간 기준과 계약 체결 확인 방법은 대통령령이 정해질 때까지 확정되지 않았습니다.</p>
+      </div>
+
+      <div class="art-cta">
+        <p class="art-cta-k">DSP커뮤니케이션</p>
+        <p class="art-cta-t">이 글에서 다룬 차량·조건이 궁금하신가요?</p>
+        <p class="art-cta-d">관심 차종과 계약 기간, 초기비용, 개인·사업자 여부를 함께 알려주시면 같은 기준으로 조건을 정리해 드립니다.</p>
+        <div class="art-cta-btns">
+          <a class="abtn abtn-main" href="../index.html#apply">
+            상담 신청 남기기
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5"/></svg>
+          </a>
+          <a class="abtn abtn-stock" href="../stock.html">오늘의 선구매 재고 보기</a>
+          <a class="abtn abtn-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>
+        </div>
+      </div>
+
+      <div class="art-legal">
+        <p class="law">DSP커뮤니케이션 | 여신금융협회 모집인등록번호 10-00014395 | 금융회사와 위탁계약으로 금융상품 판매를 중개하는 모집인이며, 금융상품 계약을 체결할 권한은 없습니다.</p>
+        <p>이 글은 2026년 12월 31일 공포된 지방세법 일부개정법률(법률 제22177호)과 국회 의안 2224180 의안원문을 바탕으로 정리한 참고 정보입니다. '장기 대여'의 기간 요건, 2027년 7월 1일 전 계약 체결 사실의 확인 방법 등 대통령령에 맡겨진 사항은 2027년 1월 1일 기준으로 확인되지 않았습니다. 실제 세액은 차량·지자체 조례·계약 조건에 따라 달라집니다. 실제 계약 조건은 금융사·렌트사 약정을 따르며, 계약 전 상품설명서와 약관을 확인하시길 권합니다. 세법과 한도는 해마다 바뀔 수 있어 세무대리인 확인을 권합니다.</p>
+        <p>공식 홈페이지: <a href="../index.html">https://dsp-comm-pds.github.io/</a><br>카카오톡 오픈채팅: <a href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">https://open.kakao.com/o/s1j11ir</a></p>
+      </div>
+
+      <div class="art-back">
+        <a href="../blog.html">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 6.5 6 12l5.5 5.5"/></svg>
+          매거진 목록으로
+        </a>
+      </div>
+    </div>
+  </div>
+</article>
+</main>
+
+<!-- ══════════ 푸터 ══════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">DSP</span>
+        <b>DSP커뮤니케이션</b>
+        <span>신차 장기렌트·리스 전문 중개</span>
+      </div>
+      <div class="foot-links">
+        <a class="foot-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a>
+        <a href="tel:01094919310">전화 010-9491-9310</a>
+        <a href="../index.html#apply">상담신청</a>
+        <a href="../stock.html">오늘의 선구매 즉시출고</a>
+        <a href="../index.html">고객 홈페이지</a>
+        <a href="../partner.html">에이전시·파트너 모집</a>
+        <a href="../blog.html" aria-current="page">렌트·리스 매거진</a>
+      </div>
+    </div>
+    <div class="foot-info">
+      <span>상호 <b>DSP커뮤니케이션</b></span>
+      <span>업종 <b>신차 장기렌트·리스 중개</b></span>
+      <span>전화 <b>010-9491-9310</b></span>
+      <span>카카오톡 <b>open.kakao.com/o/s1j11ir</b></span>
+    </div>
+    <p class="foot-note">
+      이 페이지의 재고·차량가·세금 정보는 확인 시점 기준의 참고 자료이며, 실제 계약 가능 여부와 조건은 금융사·렌터카사 심사 및 약정에 따릅니다.
+    </p>
+    <p class="foot-note foot-law">
+      DSP커뮤니케이션 | 여신금융협회 모집인등록번호 10-00014395 | 금융회사와 위탁계약으로 금융상품 판매를 중개하는 모집인이며, 금융상품 계약을 체결할 권한은 없습니다.
+    </p>
+    <p class="foot-copy">© 2026 DSP COMMUNICATION</p>
+  </div>
+</footer>
+
+<!-- 모바일 하단 고정 상담 바 -->
+<div class="dock" role="region" aria-label="빠른 상담">
+  <a class="dock-btn dock-tel" href="tel:01094919310">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5.2 4h3.4l1.6 4-2 1.5a12.3 12.3 0 0 0 5.9 5.9l1.5-2 4 1.6v3.4c0 1-.8 1.8-1.8 1.7C11 20.7 3.3 13 3.5 5.8 3.5 4.8 4.3 4 5.2 4Z"/>
+    </svg>
+    전화 상담
+  </a>
+  <a class="dock-btn dock-apply" href="../index.html#apply">
+    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 4.5h8A1.5 1.5 0 0 1 17.5 6v13a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 19V6A1.5 1.5 0 0 1 8 4.5Z"/><path d="M9.5 9.5h5M9.5 13h5M9.5 16.5h3"/>
+    </svg>
+    상담신청
+  </a>
+  <a class="dock-btn dock-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
+      <path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-.9 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.4.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1Z"/>
+    </svg>
+    카카오톡 상담
+  </a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ═══════════ 공유하기 (모바일 공유 시트 → 미지원 시 주소 복사) ═══════════ -->
+<script>
+(function () {
+  'use strict';
+
+  var btn = document.getElementById('shareBtn');
+  if (!btn) return;
+
+  var SHARE_URL = "https://dsp-comm-pds.github.io/posts/rental-car-local-tax-2027-01-01.html";
+  var SHARE_TITLE = "2027년 장기렌터카 취득세·자동차세 개정 정리 — 언제부터 얼마나 바뀌고 기존 계약은 어떻게 될까";
+  var SHARE_TEXT = "2026년 12월 31일 공포된 지방세법 일부개정(법률 제22177호)으로 장기렌터카에 비영업용 취득세·자동차세율이 2029년 7월 1일 이후 취득분부터 단계 적용됩니다. 취득세·자동차세 단계별 세율, 2027년 7월 1일 전 계약 경과조치, 중소기업 2년 유예, 대통령령 위임 사항까지 정리했습니다.";
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.setAttribute('aria-hidden', 'true');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copyUrl() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(SHARE_URL).then(function () {
+          showToast('주소가 복사되었어요');
+        }, function () {
+          legacyCopy(SHARE_URL);
+          showToast('주소가 복사되었어요');
+        });
+        return;
+      } catch (e) {}
+    }
+    legacyCopy(SHARE_URL);
+    showToast('주소가 복사되었어요');
+  }
+
+  function shareFailed(err) {
+    if (err && err.name === 'AbortError') return;
+    copyUrl();
+  }
+
+  btn.addEventListener('click', function () {
+    if (navigator.share) {
+      var p;
+      try {
+        p = navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL });
+      } catch (err) {
+        shareFailed(err);
+        return;
+      }
+      if (p && typeof p.then === 'function') p.then(function () {}, shareFailed);
+      return;
+    }
+    copyUrl();
+  });
+})();
+</script>
+<!-- ═══════════ 유입경로 추적 (UTM → sessionStorage → 상담폼 '유입경로' 필드) ═══════════ -->
+<script id="inflowTrack">
+(function () {
+  'use strict';
+  var KEY = 'dsp_inflow';
+  function clean(v) {
+    return String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 120);
+  }
+  function read() {
+    var v = '';
+    try { v = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+    return v;
+  }
+  function save(v) {
+    try { sessionStorage.setItem(KEY, v); } catch (e) {}
+  }
+  var s = '', m = '', c = '';
+  try {
+    var q = new URLSearchParams(location.search);
+    s = clean(q.get('utm_source'));
+    m = clean(q.get('utm_medium'));
+    c = clean(q.get('utm_campaign'));
+  } catch (e) {}
+  var val = '';
+  if (s || m || c) {
+    var parts = [s, m, c];
+    while (parts.length && !parts[parts.length - 1]) parts.pop();
+    for (var i = 0; i < parts.length; i++) if (!parts[i]) parts[i] = '-';
+    val = parts.join(' / ');
+  }
+  if (!val) {
+    val = read();
+    if (!val) {
+      var ref = '';
+      try {
+        var host = location.hostname.replace(/^www\./, '');
+        var r = document.referrer ? new URL(document.referrer) : null;
+        var rh = r && r.hostname ? r.hostname.replace(/^www\./, '') : '';
+        if (rh && rh !== host) ref = rh;
+      } catch (e) {}
+      val = ref || 'direct';
+    }
+  }
+  save(val);
+  window.DSPInflow = {
+    key: KEY,
+    get: function () { return read() || val; }
+  };
+  function fill() {
+    var els = document.querySelectorAll('input[name="유입경로"]');
+    for (var i = 0; i < els.length; i++) if (els[i].value !== val) els[i].value = val;
+  }
+  fill();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill);
+})();
+</script>
+
+<!-- PWA 서비스 워커 등록 -->
+<script>
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
