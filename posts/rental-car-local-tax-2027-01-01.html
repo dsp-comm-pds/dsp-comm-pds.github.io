@@ -568,95 +568,149 @@
     box-shadow:0 10px 20px -16px rgba(11,20,38,.4);
   }
 
-  /* ───────── 이 글에 질문 남기기 (로그인 없는 간편 질문 폼) ───────── */
-  .art-qna{
+  /* ───────── 댓글 · 답글 (Cloudflare Workers + D1 실시간 댓글) ───────── */
+  .art-cmt{
     position:relative; margin-top:26px; padding:20px 16px 18px; border-radius:22px;
     background:linear-gradient(180deg, #FFFFFF 0%, #FBF9F3 100%);
     border:1px solid var(--gold-line);
     box-shadow:0 26px 54px -40px rgba(11,20,38,.42), 0 1px 2px rgba(11,20,38,.04);
   }
-  @media (min-width:560px){ .art-qna{ padding:28px 26px 24px } }
-  .art-content .art-qna p{ margin:0; font-size:13.5px; line-height:1.65; color:var(--muted); letter-spacing:-.01em }
-  .art-content .art-qna .qna-k{
+  @media (min-width:560px){ .art-cmt{ padding:28px 26px 24px } }
+  .art-content .art-cmt p{ margin:0; font-size:13.5px; line-height:1.65; color:var(--muted); letter-spacing:-.01em }
+  .art-content .art-cmt .cmt-k{
     display:inline-flex; align-items:center; gap:8px;
     font-size:11px; font-weight:800; letter-spacing:.16em; line-height:1.4; color:var(--gold-deep); text-transform:uppercase;
   }
-  .art-content .art-qna .qna-k::before{ content:""; flex:none; width:18px; height:1.5px; border-radius:2px; background:var(--gold) }
-  .art-content .art-qna h2.qna-title{
-    display:block; margin:8px 0 0; padding:0; border:0;
+  .art-content .art-cmt .cmt-k::before{ content:""; flex:none; width:18px; height:1.5px; border-radius:2px; background:var(--gold) }
+  .art-content .art-cmt h2.cmt-title{
+    display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 8px; margin:8px 0 0; padding:0; border:0;
     font-size:20px; line-height:1.35; font-weight:900; letter-spacing:-.03em; color:var(--ink);
   }
-  .art-content .art-qna .qna-desc{ margin-top:6px; font-size:13px; line-height:1.65; color:var(--muted) }
-  .qna-form{ margin-top:16px; min-width:0 }
-  .qna-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; min-width:0 }
-  .qna-span{ grid-column:1 / -1 }
-  .qna-field,.qna-consent{ display:flex; flex-direction:column; gap:6px; min-width:0 }
-  .qna-label{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:12.5px; font-weight:800; line-height:1.4; color:var(--ink) }
-  .qna-tag{ font-style:normal; font-size:10px; font-weight:800; padding:2px 6px; border-radius:6px; line-height:1.3 }
-  .qna-tag.req{ background:var(--navy-950); color:var(--gold-bright) }
-  .qna-tag.opt{ background:var(--surface); color:var(--muted) }
-  .qna-input{
+  .art-content .art-cmt .cmt-count{ font-size:13px; font-weight:800; color:var(--gold-deep); letter-spacing:-.01em }
+  .art-content .art-cmt .cmt-count:empty{ display:none }
+  .art-content .art-cmt .cmt-desc{ margin-top:6px; font-size:13px; line-height:1.65; color:var(--muted) }
+  .art-content .art-cmt .cmt-desc b{ color:var(--ink-2); font-weight:800 }
+
+  .cmt-form{ margin-top:16px; min-width:0 }
+  .cmt-row{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; min-width:0 }
+  @media (max-width:380px){ .cmt-row{ grid-template-columns:minmax(0,1fr) } }
+  .cmt-field{ display:flex; flex-direction:column; gap:6px; min-width:0; margin-top:0 }
+  .cmt-form .cmt-field + .cmt-field, .cmt-form .cmt-row + .cmt-field{ margin-top:12px }
+  .cmt-label{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:12.5px; font-weight:800; line-height:1.4; color:var(--ink) }
+  .cmt-tag{ font-style:normal; font-size:10px; font-weight:800; padding:2px 6px; border-radius:6px; line-height:1.3 }
+  .cmt-tag.req{ background:var(--navy-950); color:var(--gold-bright) }
+  .cmt-tag.opt{ background:var(--surface); color:var(--muted) }
+  .cmt-input{
     display:block; width:100%; min-width:0; height:50px; padding:0 14px; border-radius:13px;
     border:1.5px solid var(--line-2); background:#fff; color:var(--ink);
     font-family:var(--ui); font-size:16px; font-weight:600; line-height:1.4; outline:none;
     -webkit-appearance:none; appearance:none;
     transition:border-color .15s var(--ease), box-shadow .15s var(--ease);
   }
-  .qna-input::placeholder{ color:var(--muted-2); font-weight:400 }
-  .qna-input:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,164,92,.20) }
-  textarea.qna-input{ height:auto; min-height:120px; padding:13px 14px; line-height:1.6; resize:vertical }
-  .qna-hint{ font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.5 }
-  .qna-err{ font-size:11.5px; font-weight:700; color:#c8453d; line-height:1.5 }
-  .qna-err:empty{ display:none }
-  .qna-field.has-error .qna-input{ border-color:#d0524a; box-shadow:0 0 0 3px rgba(208,82,74,.14) }
-  .qna-consent{ gap:8px }
-  .qna-chk{
-    display:flex; align-items:flex-start; gap:9px; cursor:pointer;
+  .cmt-input::placeholder{ color:var(--muted-2); font-weight:400 }
+  .cmt-input:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,164,92,.20) }
+  textarea.cmt-input{ height:auto; min-height:104px; padding:13px 14px; line-height:1.6; resize:vertical }
+  .cmt-input.has-error{ border-color:#d0524a; box-shadow:0 0 0 3px rgba(208,82,74,.14) }
+  .cmt-meta{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:2px }
+  .cmt-hint{ font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.5 }
+  .cmt-len{ flex:none; font-size:11.5px; font-weight:700; color:var(--muted-2); font-variant-numeric:tabular-nums }
+  .cmt-chk{
+    display:flex; align-items:flex-start; gap:9px; margin-top:12px; cursor:pointer;
     font-size:12.5px; font-weight:600; color:var(--ink-2); line-height:1.55;
   }
-  .qna-chk input[type="checkbox"]{ flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:var(--navy-950) }
-  .qna-chk-txt b{ color:var(--ink); font-weight:800 }
-  .qna-privacy{ font-size:12px; color:var(--muted); background:var(--surface); border-radius:12px; padding:10px 12px; line-height:1.6 }
-  .qna-privacy summary{ cursor:pointer; font-weight:700; color:var(--ink-2); line-height:1.5 }
-  .art-content .qna-privacy ul{ margin:8px 0 0; padding-left:15px; list-style:disc; display:grid; gap:4px }
-  .art-content .qna-privacy li{ position:static; padding-left:0; font-size:12px; line-height:1.6; color:var(--muted) }
-  .art-content .qna-privacy li::before{ display:none; content:none }
-  .qna-honey{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0 }
-  .qna-submit{
+  .cmt-chk input[type="checkbox"]{ flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:var(--navy-950) }
+  .cmt-chk b{ color:var(--ink); font-weight:800 }
+  .cmt-submit{
     position:relative; display:flex; align-items:center; justify-content:center; gap:9px;
-    width:100%; min-height:54px; margin-top:18px; padding:0 18px; border:0; border-radius:14px;
+    width:100%; min-height:52px; margin-top:14px; padding:0 18px; border:0; border-radius:14px;
     background:linear-gradient(180deg, #16274A 0%, #0B1426 100%); color:var(--gold-bright);
-    font-size:16px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+    font-family:var(--ui); font-size:15.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 16px 30px -18px rgba(11,20,38,.6);
     transition:filter .15s var(--ease), transform .1s var(--ease), opacity .15s var(--ease);
   }
-  .qna-submit:hover{ filter:brightness(1.18) }
-  .qna-submit:active{ transform:scale(.99) }
-  .qna-submit:disabled{ opacity:.62; cursor:default }
-  .qna-sp{
+  .cmt-submit:hover{ filter:brightness(1.18) }
+  .cmt-submit:active{ transform:scale(.99) }
+  .cmt-submit:disabled{ opacity:.62; cursor:default }
+  .cmt-sp{
     display:none; width:18px; height:18px; border-radius:50%;
     border:2.5px solid currentColor; border-right-color:transparent;
-    animation:qnaSpin .7s linear infinite;
+    animation:cmtSpin .7s linear infinite;
   }
-  .qna-submit.is-loading .qna-sp{ display:block }
-  @keyframes qnaSpin{ to{ transform:rotate(360deg) } }
-  .art-content .art-qna .qna-status{ margin-top:10px; text-align:center; font-size:13px; font-weight:800; line-height:1.55; color:var(--ink-2) }
-  .art-content .art-qna .qna-status:empty{ display:none }
-  .art-content .art-qna .qna-status.is-error{ color:#c8453d }
-  .art-content .art-qna .qna-status.is-ok{ color:#1f6b4a }
-  .art-content .art-qna .qna-fallback{
-    margin-top:12px; padding:14px; border-radius:14px; text-align:left;
-    background:var(--gold-tint); border:1px solid var(--gold-line);
+  .cmt-submit.is-loading .cmt-sp{ display:block }
+  @keyframes cmtSpin{ to{ transform:rotate(360deg) } }
+  .art-content .art-cmt .cmt-status{ margin-top:10px; text-align:center; font-size:13px; font-weight:800; line-height:1.55; color:var(--ink-2) }
+  .art-content .art-cmt .cmt-status:empty{ display:none }
+  .art-content .art-cmt .cmt-status.is-error{ color:#c8453d }
+  .art-content .art-cmt .cmt-status.is-ok{ color:#1f6b4a }
+
+  .cmt-list{ margin-top:20px; padding-top:16px; border-top:1px solid var(--line); display:grid; gap:12px; min-width:0 }
+  .art-content .art-cmt .cmt-empty{ padding:18px 6px; text-align:center; font-size:13px; color:var(--muted) }
+  .cmt-item{
+    background:#fff; border:1px solid var(--line); border-radius:16px; padding:13px 14px; min-width:0;
+    box-shadow:0 8px 22px -22px rgba(11,20,38,.4);
   }
-  .art-content .art-qna .qna-fallback p{ margin:0; font-size:12.5px; line-height:1.65; color:var(--ink-2) }
-  .art-content .art-qna .qna-fallback b{ color:var(--ink); font-weight:800 }
-  .qna-fb-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
-  .qna-fb-kakao,.qna-fb-tel{
-    display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    min-height:44px; padding:0 15px; border-radius:11px; font-size:13px; font-weight:800;
+  .cmt-item.is-new{ animation:cmtIn .35s var(--ease) }
+  @keyframes cmtIn{ from{ opacity:0; transform:translateY(6px) } to{ opacity:1; transform:none } }
+  .cmt-head{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; min-width:0 }
+  .cmt-ava{
+    flex:none; display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%;
+    background:var(--navy-950); color:var(--gold-bright); font-size:12px; font-weight:900; line-height:1;
   }
-  .qna-fb-kakao{ background:#fee500; color:#191919 }
-  .qna-fb-tel{ background:#fff; border:1.5px solid var(--line-2); color:var(--ink) }
+  .cmt-ava.dsp{ background:linear-gradient(180deg,#F0D9AA,#D5B06C); color:#0B1426; font-size:9.5px; letter-spacing:-.02em }
+  .cmt-who{ display:flex; align-items:center; flex-wrap:wrap; gap:5px; min-width:0; flex:1 }
+  .art-content .art-cmt .cmt-author{ font-size:13.5px; font-weight:800; color:var(--ink); letter-spacing:-.01em; line-height:1.4; word-break:break-all }
+  .cmt-badge{
+    display:inline-flex; align-items:center; gap:3px; height:20px; padding:0 7px; border-radius:999px;
+    font-size:10.5px; font-weight:900; letter-spacing:-.01em; line-height:1; white-space:nowrap;
+  }
+  .cmt-badge.admin{ background:linear-gradient(180deg,#F0D9AA,#D5B06C); color:#0B1426 }
+  .cmt-badge.secret{ background:#F3ECFA; color:#5A3690 }
+  .art-content .art-cmt time.cmt-time{ flex:none; font-size:11px; font-weight:600; color:var(--muted-2); letter-spacing:-.01em; white-space:nowrap }
+  .art-content .art-cmt .cmt-body{
+    margin:9px 0 0; font-size:14.5px; line-height:1.72; color:var(--ink-2); letter-spacing:-.01em;
+    white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;
+  }
+  .cmt-acts{ display:flex; align-items:center; gap:6px; margin-top:10px; flex-wrap:wrap }
+  .cmt-act{
+    display:inline-flex; align-items:center; gap:4px; min-height:36px; padding:0 11px; border-radius:999px;
+    border:1px solid var(--line-2); background:#fff; color:var(--ink-2);
+    font-family:var(--ui); font-size:12px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cmt-act:active{ transform:scale(.97) }
+  .cmt-act.reply{ color:var(--navy-800); border-color:#C9D2E4; background:#F6F9FD }
+  .cmt-act.del{ color:#a8413a; border-color:#E7B9B4 }
+  .cmt-act[disabled]{ opacity:.55; cursor:default }
+
+  .cmt-locked{
+    margin-top:10px; padding:12px 13px; border-radius:13px;
+    background:linear-gradient(180deg,#F8F5FC 0%,#F3EEFA 100%); border:1px dashed #D5C3EA;
+  }
+  .art-content .art-cmt .cmt-lockmsg{ font-size:13px; font-weight:800; color:#5A3690; line-height:1.55 }
+  .art-content .art-cmt .cmt-locksub{ margin-top:3px; font-size:12px; color:#7a6a93; line-height:1.5 }
+  .cmt-unlock{ display:flex; gap:7px; margin-top:9px; min-width:0 }
+  .cmt-unlock .cmt-input{ height:44px; font-size:15px; border-radius:11px; flex:1; min-width:0; padding:0 12px }
+  .cmt-btn{
+    flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 14px;
+    border-radius:11px; border:0; background:var(--navy-950); color:var(--gold-bright);
+    font-family:var(--ui); font-size:13px; font-weight:800; cursor:pointer;
+  }
+  .cmt-btn:disabled{ opacity:.6 }
+  .art-content .art-cmt .cmt-msg{ margin-top:7px; font-size:12px; font-weight:700; line-height:1.5; color:#c8453d }
+  .art-content .art-cmt .cmt-msg.ok{ color:#1f6b4a }
+  .art-content .art-cmt .cmt-msg:empty{ display:none }
+  .cmt-delbox{ display:flex; gap:7px; margin-top:8px; width:100%; min-width:0 }
+  .cmt-delbox .cmt-input{ height:42px; font-size:14.5px; border-radius:11px; flex:1; min-width:0; padding:0 12px }
+
+  .cmt-replies{ margin-top:12px; padding-left:12px; border-left:2px solid var(--gold-line); display:grid; gap:10px; min-width:0 }
+  .cmt-replies .cmt-item{ background:#FAF8F4; box-shadow:none; border-radius:14px; padding:11px 12px }
+  .cmt-reply-form{ margin-top:11px; padding:12px; border-radius:13px; background:#F6F8FB; border:1px solid #DCE4F0; min-width:0 }
+  .cmt-reply-form .cmt-row{ gap:8px }
+  .cmt-reply-form textarea.cmt-input{ min-height:84px }
+  .cmt-reply-form .cmt-acts{ margin-top:10px }
+  .art-content .art-cmt .cmt-reply-note{ margin-top:8px; font-size:11.5px; font-weight:700; color:#5A3690; line-height:1.5 }
+  @media (max-width:400px){ .cmt-replies{ padding-left:9px } }
+  .cmt-delarea{ margin-top:8px; min-width:0 }
 </style>
 <script type="application/ld+json">
 {
@@ -895,74 +949,46 @@
         </div>
       </div>
 
-      <!-- 이 글에 질문 남기기 (로그인 없는 간편 질문 폼 · Web3Forms) -->
-      <section class="art-qna" id="qna" aria-labelledby="qnaTitle">
-        <p class="qna-k">Ask a Question</p>
-        <h2 class="qna-title" id="qnaTitle">이 글에 질문 남기기</h2>
-        <p class="qna-desc">로그인 없이 간단히 남기실 수 있고, 공개 화면에는 노출되지 않습니다.</p>
+      <!-- 댓글 · 답글 (Cloudflare Workers + D1 실시간 댓글 · 로그인 없이 이름+비밀번호) -->
+      <section class="art-cmt" id="comments" aria-labelledby="cmtTitle" data-slug="rental-car-local-tax-2027-01-01" data-api="https://dsp-comments-api.pds9310.workers.dev">
+        <p class="cmt-k">Comments</p>
+        <h2 class="cmt-title" id="cmtTitle">댓글 <span class="cmt-count" id="cmtCount"></span></h2>
+        <p class="cmt-desc">로그인 없이 <b>이름</b>과 <b>4자리 이상 비밀번호</b>만 입력하면 바로 남길 수 있어요. <b>비밀글</b>로 남기면 작성자와 대표님만 볼 수 있고, 비밀글에 달린 답글도 자동으로 비밀 처리됩니다.</p>
 
-        <form class="qna-form" id="qnaForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-          <input type="hidden" name="access_key" value="27e0abeb-c1f9-4860-b588-1fa1bafcd654">
-          <input type="hidden" name="subject" value="[DSP 매거진 질문] 2027년 장기렌터카 취득세·자동차세 개정 정리 — 언제부터 얼마나 바뀌고 기존 계약은 어떻게 될까">
-          <input type="hidden" name="from_name" value="DSP 매거진 질문">
-          <input type="hidden" name="source" value="매거진: rental-car-local-tax-2027-01-01">
-          <input class="qna-honey" type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-          <div class="qna-grid">
-            <div class="qna-field">
-              <label class="qna-label" for="qnaName">닉네임 / 성함 <i class="qna-tag req">필수</i></label>
-              <input class="qna-input" id="qnaName" name="닉네임·성함" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동" required aria-required="true">
-              <span class="qna-err" data-qerr-for="qnaName" aria-live="polite"></span>
+        <form class="cmt-form" id="cmtNewForm" novalidate>
+          <div class="cmt-row">
+            <div class="cmt-field">
+              <label class="cmt-label" for="cmtName">이름 <i class="cmt-tag req">필수</i></label>
+              <input class="cmt-input" id="cmtName" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동">
             </div>
-
-            <div class="qna-field">
-              <label class="qna-label" for="qnaContact">연락처 또는 이메일 <i class="qna-tag opt">선택</i></label>
-              <input class="qna-input" id="qnaContact" name="연락처 또는 이메일" type="text" maxlength="60" autocomplete="email" inputmode="email" placeholder="010-0000-0000 또는 이메일" aria-describedby="qnaContactHint">
-              <span class="qna-hint" id="qnaContactHint">답변 받으실 분만 입력해 주세요.</span>
-              <span class="qna-err" data-qerr-for="qnaContact" aria-live="polite"></span>
-            </div>
-
-            <div class="qna-field qna-span">
-              <label class="qna-label" for="qnaBody">질문 내용 <i class="qna-tag req">필수</i></label>
-              <textarea class="qna-input" id="qnaBody" name="질문 내용" rows="4" maxlength="1000" placeholder="이 글에서 궁금한 점을 적어주세요." required aria-required="true"></textarea>
-              <span class="qna-err" data-qerr-for="qnaBody" aria-live="polite"></span>
-            </div>
-
-            <div class="qna-consent qna-span">
-              <label class="qna-chk" for="qnaAgree">
-                <input id="qnaAgree" name="개인정보 동의" type="checkbox" required aria-required="true">
-                <span class="qna-chk-txt"><b>[필수]</b> 질문 답변 목적의 개인정보 수집·이용에 동의합니다. 연락처·이메일을 입력하신 경우에만 답변 안내에 사용합니다.</span>
-              </label>
-              <details class="qna-privacy">
-                <summary>수집 항목과 이용 목적 보기</summary>
-                <ul>
-                  <li>수집 항목: 닉네임·성함, 질문 내용, (선택) 연락처 또는 이메일</li>
-                  <li>이용 목적: 질문 답변 및 관련 조건 안내</li>
-                  <li>보유 기간: 답변 완료 후 1년 이내 파기</li>
-                  <li>동의를 거부하실 수 있으며, 이 경우 온라인 질문 접수만 제한됩니다. 카카오톡·전화 상담은 동의 없이도 이용하실 수 있습니다.</li>
-                </ul>
-              </details>
-              <span class="qna-err" data-qerr-for="qnaAgree" aria-live="polite"></span>
+            <div class="cmt-field">
+              <label class="cmt-label" for="cmtPw">비밀번호 <i class="cmt-tag req">필수</i></label>
+              <input class="cmt-input" id="cmtPw" type="password" maxlength="32" autocomplete="new-password" placeholder="4~32자">
             </div>
           </div>
-
-          <button class="qna-submit" type="submit" id="qnaSubmit">
-            <span class="qna-sp" aria-hidden="true"></span>
-            <span class="qna-submit-txt">질문 남기기</span>
+          <div class="cmt-field">
+            <label class="cmt-label" for="cmtBody">댓글 내용 <i class="cmt-tag req">필수</i></label>
+            <textarea class="cmt-input" id="cmtBody" rows="4" maxlength="1000" placeholder="이 글에 대한 질문이나 의견을 남겨주세요."></textarea>
+            <div class="cmt-meta">
+              <span class="cmt-hint">댓글 삭제와 비밀글 열람에 비밀번호를 사용해요.</span>
+              <span class="cmt-len" id="cmtLen">0 / 1,000</span>
+            </div>
+          </div>
+          <label class="cmt-chk" for="cmtSecret">
+            <input type="checkbox" id="cmtSecret">
+            <span><b>비밀글로 남기기</b> — 작성자와 대표님만 볼 수 있어요</span>
+          </label>
+          <button class="cmt-submit" id="cmtSubmit" type="submit">
+            <span class="cmt-sp" aria-hidden="true"></span>
+            <span class="cmt-submit-txt">댓글 등록</span>
           </button>
-
-          <p class="qna-status" id="qnaStatus" role="status" aria-live="polite"></p>
-
-          <div class="qna-fallback" id="qnaFallback" hidden>
-            <p><b>질문 접수가 완료되지 않았습니다.</b> 잠시 후 다시 시도하시거나, 아래 카카오톡·전화로 바로 문의해 주시면 도와드리겠습니다.</p>
-            <div class="qna-fb-btns">
-              <a class="qna-fb-kakao" href="https://open.kakao.com/o/s1j11ir" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅</a>
-              <a class="qna-fb-tel" href="tel:01094919310">전화 010-9491-9310</a>
-            </div>
-          </div>
+          <p class="cmt-status" id="cmtStatus" role="status" aria-live="polite"></p>
         </form>
-      </section>
 
+        <div class="cmt-list" id="cmtList" aria-live="polite">
+          <p class="cmt-empty" id="cmtLoading">댓글을 불러오는 중…</p>
+        </div>
+      </section>
       <div class="art-legal">
         <p class="law">DSP커뮤니케이션 | 여신금융협회 모집인등록번호 10-00014395 | 금융회사와 위탁계약으로 금융상품 판매를 중개하는 모집인이며, 금융상품 계약을 체결할 권한은 없습니다.</p>
         <p>이 글은 2026년 12월 31일 공포된 지방세법 일부개정법률(법률 제22177호)과 국회 의안 2224180 의안원문을 바탕으로 정리한 참고 정보입니다. '장기 대여'의 기간 요건, 2027년 7월 1일 전 계약 체결 사실의 확인 방법 등 대통령령에 맡겨진 사항은 2027년 1월 1일 기준으로 확인되지 않았습니다. 실제 세액은 차량·지자체 조례·계약 조건에 따라 달라집니다. 실제 계약 조건은 금융사·렌트사 약정을 따르며, 계약 전 상품설명서와 약관을 확인하시길 권합니다. 세법과 한도는 해마다 바뀔 수 있어 세무대리인 확인을 권합니다.</p>
@@ -1176,262 +1202,625 @@
 })();
 </script>
 
-<!-- ═══════════ 이 글에 질문 남기기 폼 동작 (Web3Forms AJAX) ═══════════ -->
-<script id="qnaFormScript">
+<!-- ═══════════ 댓글 · 답글 (Cloudflare Workers + D1 실시간 댓글) ═══════════ -->
+<script id="commentsScript">
 (function () {
   'use strict';
 
-  var form = document.getElementById('qnaForm');
-  if (!form) return;
+  var root = document.getElementById('comments');
+  if (!root) return;
+  var API = root.getAttribute('data-api');
+  var SLUG = root.getAttribute('data-slug');
+  if (!API || !SLUG) return;
 
-  var ENDPOINT = 'https://api.web3forms.com/submit';
-  var ACCESS_KEY = '27e0abeb-c1f9-4860-b588-1fa1bafcd654';
-  var SUBJECT = "[DSP 매거진 질문] 2027년 장기렌터카 취득세·자동차세 개정 정리 — 언제부터 얼마나 바뀌고 기존 계약은 어떻게 될까";
-  var SOURCE = "매거진: rental-car-local-tax-2027-01-01";
-  var FROM_NAME = 'DSP 매거진 질문';
+  var listEl = document.getElementById('cmtList');
+  var countEl = document.getElementById('cmtCount');
+  var form = document.getElementById('cmtNewForm');
+  var nameEl = document.getElementById('cmtName');
+  var pwEl = document.getElementById('cmtPw');
+  var bodyEl = document.getElementById('cmtBody');
+  var secretEl = document.getElementById('cmtSecret');
+  var submitBtn = document.getElementById('cmtSubmit');
+  var submitTxt = submitBtn ? submitBtn.querySelector('.cmt-submit-txt') : null;
+  var statusEl = document.getElementById('cmtStatus');
+  var lenEl = document.getElementById('cmtLen');
 
-  var nameEl = document.getElementById('qnaName');
-  var contactEl = document.getElementById('qnaContact');
-  var bodyEl = document.getElementById('qnaBody');
-  var agreeEl = document.getElementById('qnaAgree');
-  var statusEl = document.getElementById('qnaStatus');
-  var fallbackEl = document.getElementById('qnaFallback');
-  var submitBtn = document.getElementById('qnaSubmit');
-  var submitTxt = submitBtn ? submitBtn.querySelector('.qna-submit-txt') : null;
-  var fieldEls = [nameEl, contactEl, bodyEl, agreeEl];
-
+  var comments = [];        // 서버가 내려준 공개 목록(비밀글은 마스킹된 상태)
+  var fullById = {};        // 비밀번호로 열람한 비밀 스레드의 전체 댓글
+  var unlockPw = {};        // threadRootId → 열람에 성공한 비밀번호 (메모리에만 보관)
+  var unlockErr = {};       // cid → 열람 오류 메시지
+  var replyDrafts = {};     // cid → { name, pw, body }
+  var delDrafts = {};       // cid → 비밀번호
+  var openReplyId = null;
+  var openDeleteId = null;
   var sending = false;
+  var replySending = false;
+  var deleteSending = false;
+  var lastSig = '';
+  var freshId = null;
+  var pollTimer = null;
 
-  function trim(v) {
-    return String(v == null ? '' : v).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  // ───────────── 유틸 ─────────────
+  function trim(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
+  function rawTrim(v) { return String(v == null ? '' : v).replace(/^\s+|\s+$/g, ''); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
   }
-  function rawTrim(v) {
-    return String(v == null ? '' : v).replace(/^\s+|\s+$/g, '');
-  }
-
-  function boxOf(el) {
-    if (!el || !el.closest) return null;
-    return el.closest('.qna-field, .qna-consent');
-  }
-  function errOf(el) {
-    return el ? form.querySelector('[data-qerr-for="' + el.id + '"]') : null;
-  }
-  function setError(el, msg) {
-    if (!el) return;
-    var box = boxOf(el);
-    if (box) box.classList.add('has-error');
-    var err = errOf(el);
-    if (err) err.textContent = msg;
-    el.setAttribute('aria-invalid', 'true');
-  }
-  function clearError(el) {
-    if (!el) return;
-    var box = boxOf(el);
-    if (box) box.classList.remove('has-error');
-    var err = errOf(el);
-    if (err) err.textContent = '';
-    el.removeAttribute('aria-invalid');
-  }
-  function clearAll() {
-    for (var i = 0; i < fieldEls.length; i++) clearError(fieldEls[i]);
-    if (statusEl) { statusEl.textContent = ''; statusEl.classList.remove('is-error', 'is-ok'); }
-    if (fallbackEl) fallbackEl.hidden = true;
-  }
-
-  function validContact(v) {
-    var s = trim(v);
-    if (!s) return true;
-    if (s.indexOf('@') !== -1) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
-    var d = s.replace(/[^\d]/g, '');
-    return d.length >= 9 && d.length <= 11;
-  }
-
-  function validate() {
-    var ok = true;
-    var first = null;
-    if (nameEl && !trim(nameEl.value)) {
-      setError(nameEl, '닉네임 또는 성함을 입력해 주세요.'); ok = false; first = first || nameEl;
-    }
-    if (contactEl && !validContact(contactEl.value)) {
-      setError(contactEl, '연락처는 숫자 9~11자리, 이메일은 name@example.com 형식으로 입력해 주세요.'); ok = false; first = first || contactEl;
-    }
-    if (bodyEl && rawTrim(bodyEl.value).length < 2) {
-      setError(bodyEl, '질문 내용을 입력해 주세요.'); ok = false; first = first || bodyEl;
-    }
-    if (agreeEl && !agreeEl.checked) {
-      setError(agreeEl, '개인정보 수집·이용에 동의해 주세요.'); ok = false; first = first || agreeEl;
-    }
-    return { ok: ok, first: first };
-  }
-
-  function stamp() {
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
     var now = new Date();
+    var diff = Math.floor((now.getTime() - d.getTime()) / 1000);
+    if (diff >= 0 && diff < 10) return '방금 전';
+    if (diff >= 0 && diff < 60) return diff + '초 전';
+    if (diff >= 0 && diff < 3600) return Math.floor(diff / 60) + '분 전';
+    if (diff >= 0 && diff < 86400) return Math.floor(diff / 3600) + '시간 전';
     try {
-      return now.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', hour12: false }) + ' (KST)';
+      var parts = new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(d);
+      var o = {};
+      for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+      return o.year + '.' + o.month + '.' + o.day + '. ' + o.hour + ':' + o.minute;
     } catch (e) {
-      return now.toISOString();
+      return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + '. ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
     }
   }
 
-  function inflow() {
-    var v = '';
-    try { v = window.DSPInflow ? window.DSPInflow.get() : ''; } catch (e) { v = ''; }
-    return v || 'direct';
-  }
-
-  function payload() {
-    return {
-      access_key: ACCESS_KEY,
-      subject: SUBJECT,
-      from_name: FROM_NAME,
-      source: SOURCE,
-      '닉네임·성함': trim(nameEl ? nameEl.value : ''),
-      '연락처 또는 이메일': trim(contactEl ? contactEl.value : '') || '미입력',
-      '질문 내용': rawTrim(bodyEl ? bodyEl.value : ''),
-      '개인정보 수집·이용 동의': '동의함',
-      '유입경로': inflow(),
-      '접수 시각': stamp(),
-      '접수 페이지': location.href.split('#')[0]
+  function api(path, opts) {
+    opts = opts || {};
+    var init = {
+      method: opts.method || 'GET',
+      headers: { 'Accept': 'application/json' },
+      cache: 'no-store'
     };
+    if (opts.body) {
+      init.headers['Content-Type'] = 'application/json';
+      init.body = JSON.stringify(opts.body);
+    }
+    return fetch(API + path, init).then(function (r) {
+      return r.text().then(function (t) {
+        var d = null;
+        try { d = t ? JSON.parse(t) : null; } catch (e) { d = null; }
+        if (!d || typeof d !== 'object') d = { ok: false, error: '서버 응답을 읽을 수 없습니다.' };
+        d._status = r.status;
+        return d;
+      });
+    }).catch(function () {
+      return { ok: false, error: '네트워크 연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요.', _status: 0 };
+    });
   }
 
+  function setStatus(msg, kind) {
+    if (!statusEl) return;
+    statusEl.textContent = msg || '';
+    statusEl.className = 'cmt-status' + (kind === 'err' ? ' is-error' : kind === 'ok' ? ' is-ok' : '');
+  }
+  function updateLen() {
+    if (lenEl && bodyEl) lenEl.textContent = bodyEl.value.length + ' / 1,000';
+  }
   function setSending(on) {
     sending = !!on;
     if (!submitBtn) return;
     submitBtn.disabled = !!on;
     submitBtn.classList.toggle('is-loading', !!on);
     submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
-    if (submitTxt) submitTxt.textContent = on ? '보내는 중…' : '질문 남기기';
+    if (submitTxt) submitTxt.textContent = on ? '등록 중…' : '댓글 등록';
   }
 
-  function showFailure(reason) {
-    if (statusEl) {
-      statusEl.classList.remove('is-ok');
-      statusEl.classList.add('is-error');
-      statusEl.textContent = '질문 접수가 완료되지 않았습니다. 잠시 후 다시 시도하시거나 아래 카카오톡·전화로 문의해 주세요.';
+  // ───────────── 목록 상태 ─────────────
+  function topLevel() {
+    return comments.filter(function (c) { return c.parent_id == null; })
+      .sort(function (a, b) { return a.id - b.id; });
+  }
+  function repliesOf(rootId) {
+    return comments.filter(function (c) { return c.parent_id === rootId; })
+      .sort(function (a, b) { return a.id - b.id; });
+  }
+  function threadSecret(rootId) {
+    for (var i = 0; i < comments.length; i++) {
+      if (comments[i].id === rootId) return !!comments[i].is_secret;
     }
-    if (fallbackEl) fallbackEl.hidden = false;
-    if (window.console && console.warn) console.warn('[DSP 매거진 질문폼] 전송 실패:', reason);
+    return !!fullById[rootId];
   }
 
-  function showSuccess() {
-    setSending(false);
-    if (fallbackEl) fallbackEl.hidden = true;
-    try { form.reset(); } catch (e) {}
-    for (var i = 0; i < fieldEls.length; i++) clearError(fieldEls[i]);
-    if (statusEl) {
-      statusEl.classList.remove('is-error');
-      statusEl.classList.add('is-ok');
-      statusEl.textContent = '질문이 접수됐어요! 확인 후 답변드릴게요.';
+  // ───────────── 렌더 ─────────────
+  function lockedNode(c, rootId, isReply) {
+    var art = el('article', 'cmt-item is-locked2' + (isReply ? ' is-reply' : ''));
+    art.setAttribute('data-cid', String(c.id));
+    var head = el('div', 'cmt-head');
+    var who = el('div', 'cmt-who');
+    who.appendChild(el('strong', 'cmt-author', '비밀 댓글'));
+    who.appendChild(el('span', 'cmt-badge secret', '🔒 비밀글'));
+    head.appendChild(who);
+    var tm = el('time', 'cmt-time', fmtTime(c.created_at));
+    tm.setAttribute('datetime', c.created_at || '');
+    head.appendChild(tm);
+    art.appendChild(head);
+
+    var box = el('div', 'cmt-locked');
+    box.appendChild(el('p', 'cmt-lockmsg', '🔒 비밀 댓글입니다.'));
+    box.appendChild(el('p', 'cmt-locksub', '작성자와 대표님만 내용을 볼 수 있어요. 작성할 때 입력한 비밀번호를 넣으면 열람됩니다.'));
+    var uf = el('form', 'cmt-unlock');
+    uf.setAttribute('data-unlock', String(c.id));
+    var inp = document.createElement('input');
+    inp.className = 'cmt-input';
+    inp.type = 'password';
+    inp.maxLength = 32;
+    inp.autocomplete = 'current-password';
+    inp.placeholder = '비밀번호';
+    inp.setAttribute('aria-label', '비밀 댓글 비밀번호');
+    var btn = el('button', 'cmt-btn', '열람');
+    btn.type = 'submit';
+    uf.appendChild(inp);
+    uf.appendChild(btn);
+    box.appendChild(uf);
+    var msg = el('p', 'cmt-msg', unlockErr[c.id] || '');
+    msg.setAttribute('data-unlock-msg', '1');
+    box.appendChild(msg);
+    art.appendChild(box);
+
+    if (!isReply) {
+      var kids = repliesOf(rootId);
+      if (kids.length) art.appendChild(el('p', 'cmt-reply-note', '비밀 답글 ' + kids.length + '개가 이어져 있어요. 열람하면 함께 보입니다.'));
     }
+    return art;
   }
 
-  function handleResponse(r) {
-    var text = r.text, statusCode = r.status, ok = r.ok;
-    var data = null;
-    try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
-    // Web3Forms는 성공 시 HTTP 200 + {"success": true, "message": "..."} JSON을 반환한다.
-    var isOk = !!ok && !!data && (data.success === true || data.success === 'true');
-    if (isOk) { showSuccess(); return; }
-    setSending(false);
-    var failMsg = data && data.message ? String(data.message) : String(text || '').slice(0, 160);
-    showFailure('HTTP ' + statusCode + ' / ' + failMsg);
+  function deleteBox(f, rootId) {
+    var wrap = el('div', 'cmt-delarea');
+    var fm = el('form', 'cmt-delbox');
+    fm.setAttribute('data-del', String(f.id));
+    fm.setAttribute('data-root', String(rootId));
+    var inp = document.createElement('input');
+    inp.className = 'cmt-input';
+    inp.type = 'password';
+    inp.maxLength = 32;
+    inp.autocomplete = 'current-password';
+    inp.placeholder = '비밀번호 확인';
+    inp.setAttribute('aria-label', '삭제용 비밀번호');
+    inp.value = delDrafts[f.id] || '';
+    inp.setAttribute('data-f', 'delpw');
+    var ok = el('button', 'cmt-btn', '삭제 확인');
+    ok.type = 'submit';
+    var cancel = el('button', 'cmt-act', '취소');
+    cancel.type = 'button';
+    cancel.setAttribute('data-act', 'del-cancel');
+    fm.appendChild(inp);
+    fm.appendChild(ok);
+    fm.appendChild(cancel);
+    wrap.appendChild(fm);
+    var msg = el('p', 'cmt-msg', '');
+    msg.setAttribute('data-delmsg', '1');
+    wrap.appendChild(msg);
+    return wrap;
   }
 
-  function send(body) {
-    if (typeof window.fetch === 'function') {
-      var opts = {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: body
-      };
-      var timer = null;
-      var settled = false;
-      var done = function (fn, arg) {
-        if (settled) return;
-        settled = true;
-        if (timer) { clearTimeout(timer); timer = null; }
-        fn(arg);
-      };
-      if (typeof window.AbortController === 'function') {
-        var ctrl = new AbortController();
-        opts.signal = ctrl.signal;
-        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 30000);
+  function replyForm(c, rootId) {
+    var isSecretThread = threadSecret(rootId);
+    var d = replyDrafts[c.id] || {};
+    var fm = el('form', 'cmt-reply-form');
+    fm.setAttribute('data-reply-form', String(c.id));
+    fm.setAttribute('data-root', String(rootId));
+    fm.setAttribute('novalidate', '');
+
+    var row = el('div', 'cmt-row');
+    var f1 = el('div', 'cmt-field');
+    var l1 = el('label', 'cmt-label', '이름');
+    l1.setAttribute('for', 'rvName' + c.id);
+    var i1 = document.createElement('input');
+    i1.className = 'cmt-input'; i1.id = 'rvName' + c.id; i1.type = 'text'; i1.maxLength = 20; i1.autocomplete = 'name'; i1.placeholder = '예: 홍길동';
+    i1.value = d.name || '';
+    i1.setAttribute('data-f', 'name');
+    f1.appendChild(l1); f1.appendChild(i1);
+    var f2 = el('div', 'cmt-field');
+    var l2 = el('label', 'cmt-label', '비밀번호');
+    l2.setAttribute('for', 'rvPw' + c.id);
+    var i2 = document.createElement('input');
+    i2.className = 'cmt-input'; i2.id = 'rvPw' + c.id; i2.type = 'password'; i2.maxLength = 32; i2.autocomplete = 'new-password'; i2.placeholder = '4~32자';
+    i2.value = d.pw || '';
+    i2.setAttribute('data-f', 'pw');
+    f2.appendChild(l2); f2.appendChild(i2);
+    row.appendChild(f1); row.appendChild(f2);
+    fm.appendChild(row);
+
+    var f3 = el('div', 'cmt-field');
+    var l3 = el('label', 'cmt-label', '답글 내용');
+    l3.setAttribute('for', 'rvBody' + c.id);
+    var ta = document.createElement('textarea');
+    ta.className = 'cmt-input'; ta.id = 'rvBody' + c.id; ta.rows = 3; ta.maxLength = 1000; ta.placeholder = '답글 내용을 입력해 주세요.';
+    ta.value = d.body || '';
+    ta.setAttribute('data-f', 'body');
+    f3.appendChild(l3); f3.appendChild(ta);
+    fm.appendChild(f3);
+
+    if (isSecretThread) fm.appendChild(el('p', 'cmt-reply-note', '비밀글 스레드의 답글은 자동으로 비밀 처리됩니다.'));
+
+    var acts = el('div', 'cmt-acts');
+    var ok = el('button', 'cmt-btn', '답글 등록');
+    ok.type = 'submit';
+    var cancel = el('button', 'cmt-act', '취소');
+    cancel.type = 'button';
+    cancel.setAttribute('data-act', 'reply-cancel');
+    acts.appendChild(ok); acts.appendChild(cancel);
+    fm.appendChild(acts);
+
+    var msg = el('p', 'cmt-msg', '');
+    msg.setAttribute('data-reply-msg', '1');
+    fm.appendChild(msg);
+    return fm;
+  }
+
+  function itemNode(c, rootId, isReply) {
+    var full = fullById[c.id];
+    if (!full && c.is_secret) return lockedNode(c, rootId, isReply);
+    var f = full || c;
+
+    var art = el('article', 'cmt-item' + (f.is_admin ? ' is-admin' : '') + (isReply ? ' is-reply' : ''));
+    art.setAttribute('data-cid', String(f.id));
+
+    var head = el('div', 'cmt-head');
+    var ava = el('span', 'cmt-ava' + (f.is_admin ? ' dsp' : ''), f.is_admin ? 'DSP' : (String(f.author || '?').trim().charAt(0) || '?'));
+    ava.setAttribute('aria-hidden', 'true');
+    head.appendChild(ava);
+    var who = el('div', 'cmt-who');
+    who.appendChild(el('strong', 'cmt-author', f.author));
+    if (f.is_admin) who.appendChild(el('span', 'cmt-badge admin', '공식 답글'));
+    if (f.is_secret) who.appendChild(el('span', 'cmt-badge secret', '🔒 비밀글'));
+    head.appendChild(who);
+    var tm = el('time', 'cmt-time', fmtTime(f.created_at));
+    tm.setAttribute('datetime', f.created_at || '');
+    head.appendChild(tm);
+    art.appendChild(head);
+
+    art.appendChild(el('p', 'cmt-body', f.body));
+
+    var acts = el('div', 'cmt-acts');
+    var rb = el('button', 'cmt-act reply', openReplyId === String(f.id) ? '답글 닫기' : '↳ 답글');
+    rb.type = 'button';
+    rb.setAttribute('data-act', 'reply');
+    rb.setAttribute('data-id', String(f.id));
+    rb.setAttribute('data-root', String(rootId));
+    acts.appendChild(rb);
+    var db = el('button', 'cmt-act del', '삭제');
+    db.type = 'button';
+    db.setAttribute('data-act', 'delete');
+    db.setAttribute('data-id', String(f.id));
+    db.setAttribute('data-root', String(rootId));
+    acts.appendChild(db);
+    art.appendChild(acts);
+
+    if (openDeleteId === String(f.id)) art.appendChild(deleteBox(f, rootId));
+    if (openReplyId === String(f.id)) art.appendChild(replyForm(f, rootId));
+    return art;
+  }
+
+  function render() {
+    if (!listEl) return;
+    var tops = topLevel();
+    if (countEl) countEl.textContent = comments.length ? (comments.length + '개') : '';
+    listEl.textContent = '';
+    if (!tops.length) {
+      listEl.appendChild(el('p', 'cmt-empty', '아직 댓글이 없어요. 첫 댓글을 남겨 보세요.'));
+      return;
+    }
+    for (var i = 0; i < tops.length; i++) {
+      var t = tops[i];
+      var card = itemNode(t, t.id, false);
+      var kids = repliesOf(t.id);
+      if (kids.length && (fullById[t.id] || !t.is_secret)) {
+        var wrap = el('div', 'cmt-replies');
+        for (var j = 0; j < kids.length; j++) wrap.appendChild(itemNode(kids[j], t.id, true));
+        card.appendChild(wrap);
       }
-      window.fetch(ENDPOINT, opts).then(function (res) {
-        return res.text().then(function (text) {
-          done(handleResponse, { text: text, status: res.status, ok: res.ok });
-        });
-      }).catch(function (err) {
-        done(function (e) {
-          var aborted = e && (e.name === 'AbortError' || /abort/i.test(String(e.message || '')));
-          setSending(false);
-          if (aborted) {
-            if (statusEl) {
-              statusEl.classList.remove('is-error', 'is-ok');
-              statusEl.textContent = '접수가 지연되고 있습니다. 잠시 후에도 답변이 없으시면 카카오톡·전화로 문의해 주세요.';
-            }
-            if (window.console && console.warn) console.warn('[DSP 매거진 질문폼] 응답 지연: 30초 안에 서버 응답을 받지 못했습니다.');
-            return;
-          }
-          showFailure('network error: ' + (e && e.message ? e.message : e));
-        }, err);
-      });
-      return;
+      listEl.appendChild(card);
     }
-    try {
-      var xhr = new XMLHttpRequest();
-      xhr.open('POST', ENDPOINT, true);
-      xhr.setRequestHeader('Content-Type', 'application/json');
-      xhr.setRequestHeader('Accept', 'application/json');
-      xhr.onload = function () {
-        handleResponse({ text: xhr.responseText, status: xhr.status, ok: xhr.status >= 200 && xhr.status < 300 });
-      };
-      xhr.onerror = function () { setSending(false); showFailure('network error'); };
-      xhr.send(body);
-    } catch (e) {
-      setSending(false);
-      showFailure('xhr error: ' + (e && e.message ? e.message : e));
+    if (freshId != null) {
+      var n = listEl.querySelector('[data-cid="' + freshId + '"]');
+      if (n) {
+        n.classList.add('is-new');
+        try { n.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { n.scrollIntoView(); } catch (e2) {} }
+      }
+      freshId = null;
     }
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (sending) return;
-    clearAll();
-    var v = validate();
-    if (!v.ok) {
-      if (v.first && v.first.focus) v.first.focus();
-      return;
-    }
-    setSending(true);
-    try {
-      send(JSON.stringify(payload()));
-    } catch (e) {
-      setSending(false);
-      showFailure('build error: ' + (e && e.message ? e.message : e));
-    }
-  });
+  // ───────────── 데이터 ─────────────
+  function reload() {
+    return api('/api/comments?slug=' + encodeURIComponent(SLUG)).then(function (res) {
+      if (!res.ok) {
+        if (!comments.length && listEl) {
+          listEl.textContent = '';
+          listEl.appendChild(el('p', 'cmt-empty', '댓글을 불러오지 못했어요. 잠시 후 자동으로 다시 시도합니다.'));
+        }
+        return false;
+      }
+      comments = Array.isArray(res.comments) ? res.comments : [];
+      lastSig = JSON.stringify(comments);
+      render();
+      return true;
+    });
+  }
 
-  function bindClear(el, evt) {
-    if (!el) return;
-    el.addEventListener(evt || 'input', function () {
-      clearError(el);
-      if (statusEl && statusEl.classList.contains('is-ok')) {
-        statusEl.textContent = '';
-        statusEl.classList.remove('is-ok');
+  function doUnlock(cid, password, silent) {
+    return api('/api/comments/' + cid + '/unlock', { method: 'POST', body: { password: password } }).then(function (res) {
+      if (!res.ok) {
+        if (!silent) {
+          unlockErr[cid] = res.error || '비밀번호가 맞지 않습니다.';
+          render();
+        }
+        return null;
+      }
+      var arr = res.comments || [];
+      for (var i = 0; i < arr.length; i++) fullById[arr[i].id] = arr[i];
+      var rid = res.root_id || cid;
+      unlockPw[rid] = password;
+      delete unlockErr[cid];
+      delete unlockErr[rid];
+      return rid;
+    });
+  }
+
+  function submitReply(fm) {
+    if (replySending) return;
+    var cid = fm.getAttribute('data-reply-form');
+    var rootId = Number(fm.getAttribute('data-root'));
+    var nameIn = fm.querySelector('[data-f="name"]');
+    var pwIn = fm.querySelector('[data-f="pw"]');
+    var bodyIn = fm.querySelector('[data-f="body"]');
+    var msg = fm.querySelector('[data-reply-msg]');
+    var name = trim(nameIn ? nameIn.value : '');
+    var pw = pwIn ? pwIn.value : '';
+    var body = rawTrim(bodyIn ? bodyIn.value : '');
+    function fail(m) { if (msg) msg.textContent = m; return false; }
+    if (!name) { fail('이름을 입력해 주세요.'); if (nameIn) nameIn.focus(); return; }
+    if (name.length > 20) { fail('이름은 20자 이하로 입력해 주세요.'); if (nameIn) nameIn.focus(); return; }
+    if (pw.length < 4 || pw.length > 32) { fail('비밀번호는 4~32자로 입력해 주세요.'); if (pwIn) pwIn.focus(); return; }
+    if (!body) { fail('답글 내용을 입력해 주세요.'); if (bodyIn) bodyIn.focus(); return; }
+    if (body.length > 1000) { fail('답글은 1,000자 이하로 입력해 주세요.'); if (bodyIn) bodyIn.focus(); return; }
+
+    var payload = { slug: SLUG, author: name, password: pw, body: body, parent_id: rootId };
+    if (threadSecret(rootId)) {
+      if (!unlockPw[rootId]) { fail('비밀글 비밀번호를 먼저 확인해 주세요.'); return; }
+      payload.parent_password = unlockPw[rootId];
+    }
+    replySending = true;
+    var btn = fm.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    api('/api/comments', { method: 'POST', body: payload }).then(function (res) {
+      replySending = false;
+      if (btn) btn.disabled = false;
+      if (!res.ok) { fail(res.error || '답글을 등록하지 못했어요. 잠시 후 다시 시도해 주세요.'); return; }
+      var secretThread = threadSecret(rootId);
+      delete replyDrafts[cid];
+      openReplyId = null;
+      var p = reload();
+      if (secretThread) p = p.then(function () { return doUnlock(rootId, unlockPw[rootId], true); });
+      p.then(function () {
+        freshId = res.id;
+        render();
+        setStatus('답글이 등록됐어요.', 'ok');
+      });
+    });
+  }
+
+  function submitDelete(fm) {
+    if (deleteSending) return;
+    var id = Number(fm.getAttribute('data-del'));
+    var pwIn = fm.querySelector('input');
+    var pw = pwIn ? pwIn.value : '';
+    var msg = fm.parentNode ? fm.parentNode.querySelector('[data-delmsg]') : null;
+    if (pw.length < 4) { if (msg) msg.textContent = '비밀번호를 4자 이상 입력해 주세요.'; return; }
+    deleteSending = true;
+    var btn = fm.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    api('/api/comments/' + id + '/delete', { method: 'POST', body: { password: pw } }).then(function (res) {
+      deleteSending = false;
+      if (btn) btn.disabled = false;
+      if (!res.ok) { if (msg) msg.textContent = res.error || '삭제하지 못했어요.'; return; }
+      delete delDrafts[id];
+      openDeleteId = null;
+      if (openReplyId === String(id)) openReplyId = null;
+      setStatus('댓글을 삭제했어요.', 'ok');
+      reload();
+    });
+  }
+
+  // ───────────── 이벤트: 목록 ─────────────
+  if (listEl) {
+    listEl.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!t) return;
+      var act = t.getAttribute('data-act');
+      if (act === 'reply') {
+        var id = t.getAttribute('data-id');
+        if (openReplyId === id) { openReplyId = null; }
+        else { openReplyId = id; openDeleteId = null; }
+        render();
+        if (openReplyId) {
+          var f = listEl.querySelector('form[data-reply-form="' + id + '"]');
+          if (f) { var fi = f.querySelector('[data-f="body"]'); if (fi) { try { fi.focus(); } catch (e1) {} } }
+        }
+        return;
+      }
+      if (act === 'reply-cancel') {
+        var rc = t.closest('form');
+        if (rc) replyDrafts[rc.getAttribute('data-reply-form')] = {};
+        openReplyId = null;
+        render();
+        return;
+      }
+      if (act === 'delete') {
+        var did = t.getAttribute('data-id');
+        openDeleteId = (openDeleteId === String(did)) ? null : String(did);
+        if (openDeleteId) openReplyId = null;
+        render();
+        if (openDeleteId) {
+          var df = listEl.querySelector('form[data-del="' + did + '"] input');
+          if (df) { try { df.focus(); } catch (e2) {} }
+        }
+        return;
+      }
+      if (act === 'del-cancel') {
+        openDeleteId = null;
+        render();
+        return;
+      }
+    });
+
+    listEl.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var rf = t.closest('form[data-reply-form]');
+      if (rf) {
+        var rid = rf.getAttribute('data-reply-form');
+        var key = t.getAttribute('data-f');
+        if (!key) return;
+        if (!replyDrafts[rid]) replyDrafts[rid] = {};
+        replyDrafts[rid][key] = t.value;
+        return;
+      }
+      var df = t.closest('form[data-del]');
+      if (df) delDrafts[df.getAttribute('data-del')] = t.value;
+    });
+
+    listEl.addEventListener('submit', function (e) {
+      var fm = e.target;
+      if (!fm || !fm.getAttribute) return;
+      if (fm.hasAttribute('data-unlock')) {
+        e.preventDefault();
+        var cid = fm.getAttribute('data-unlock');
+        var inp = fm.querySelector('input');
+        var pw = inp ? inp.value : '';
+        if (pw.length < 4) { unlockErr[cid] = '비밀번호를 4자 이상 입력해 주세요.'; render(); return; }
+        var btn = fm.querySelector('button');
+        if (btn) btn.disabled = true;
+        doUnlock(Number(cid), pw, false).then(function (rid) {
+          if (rid) render();
+        });
+        return;
+      }
+      if (fm.hasAttribute('data-reply-form')) {
+        e.preventDefault();
+        submitReply(fm);
+        return;
+      }
+      if (fm.hasAttribute('data-del')) {
+        e.preventDefault();
+        submitDelete(fm);
+        return;
       }
     });
   }
-  bindClear(nameEl);
-  bindClear(contactEl);
-  bindClear(bodyEl);
-  if (agreeEl) {
-    agreeEl.addEventListener('change', function () { clearError(agreeEl); });
+
+  // ───────────── 이벤트: 새 댓글 폼 ─────────────
+  function clearFieldErr() {
+    var els = [nameEl, pwEl, bodyEl];
+    for (var i = 0; i < els.length; i++) if (els[i]) els[i].classList.remove('has-error');
   }
+  if (bodyEl) bodyEl.addEventListener('input', function () { updateLen(); bodyEl.classList.remove('has-error'); });
+  if (nameEl) nameEl.addEventListener('input', function () { nameEl.classList.remove('has-error'); });
+  if (pwEl) pwEl.addEventListener('input', function () { pwEl.classList.remove('has-error'); });
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sending) return;
+      clearFieldErr();
+      setStatus('', '');
+      var name = trim(nameEl ? nameEl.value : '');
+      var pw = pwEl ? pwEl.value : '';
+      var body = rawTrim(bodyEl ? bodyEl.value : '');
+      if (!name) { if (nameEl) { nameEl.classList.add('has-error'); nameEl.focus(); } setStatus('이름을 입력해 주세요.', 'err'); return; }
+      if (name.length > 20) { if (nameEl) { nameEl.classList.add('has-error'); nameEl.focus(); } setStatus('이름은 20자 이하로 입력해 주세요.', 'err'); return; }
+      if (pw.length < 4 || pw.length > 32) { if (pwEl) { pwEl.classList.add('has-error'); pwEl.focus(); } setStatus('비밀번호는 4~32자로 입력해 주세요.', 'err'); return; }
+      if (!body) { if (bodyEl) { bodyEl.classList.add('has-error'); bodyEl.focus(); } setStatus('댓글 내용을 입력해 주세요.', 'err'); return; }
+      if (body.length > 1000) { if (bodyEl) { bodyEl.classList.add('has-error'); bodyEl.focus(); } setStatus('댓글은 1,000자 이하로 입력해 주세요.', 'err'); return; }
+      var isSecret = !!(secretEl && secretEl.checked);
+      setSending(true);
+      api('/api/comments', {
+        method: 'POST',
+        body: { slug: SLUG, author: name, password: pw, body: body, is_secret: isSecret }
+      }).then(function (res) {
+        if (!res.ok) {
+          setSending(false);
+          setStatus(res.error || '댓글을 등록하지 못했어요. 잠시 후 다시 시도해 주세요.', 'err');
+          return;
+        }
+        var newId = res.id;
+        try { form.reset(); } catch (e1) {}
+        updateLen();
+        setSending(false);
+        var p = reload();
+        if (isSecret) p = p.then(function () { return doUnlock(newId, pw, true); });
+        p.then(function () {
+          freshId = newId;
+          render();
+          setStatus(isSecret ? '비밀글로 등록됐어요. 내 비밀번호로만 열람됩니다.' : '댓글이 등록됐어요.', 'ok');
+        });
+      });
+    });
+  }
+
+  // ───────────── 실시간 갱신 (15초마다, 입력 중에는 건너뜀) ─────────────
+  function isBusy() {
+    if (sending || replySending || deleteSending) return true;
+    if (openReplyId !== null || openDeleteId !== null) return true;
+    var ae = document.activeElement;
+    if (ae && listEl && listEl.contains(ae) && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) return true;
+    return false;
+  }
+  function refreshSilently() {
+    if (document.hidden || isBusy()) return;
+    api('/api/comments?slug=' + encodeURIComponent(SLUG)).then(function (res) {
+      if (!res.ok) return;
+      var sig = JSON.stringify(res.comments);
+      if (sig !== lastSig) {
+        comments = Array.isArray(res.comments) ? res.comments : [];
+        lastSig = sig;
+        render();
+      }
+      // 열람해 둔 비밀 스레드는 새 답글(대표님 답글 등)이 달렸는지 조용히 다시 확인
+      var roots = Object.keys(unlockPw);
+      if (!roots.length) return;
+      var changed = false;
+      var chain = Promise.resolve();
+      roots.forEach(function (rid) {
+        chain = chain.then(function () {
+          return api('/api/comments/' + rid + '/unlock', { method: 'POST', body: { password: unlockPw[rid] } }).then(function (r2) {
+            if (!r2.ok) return;
+            var arr = r2.comments || [];
+            var before = JSON.stringify(arr);
+            for (var i = 0; i < arr.length; i++) {
+              if (JSON.stringify(fullById[arr[i].id] || null) !== JSON.stringify(arr[i])) changed = true;
+              fullById[arr[i].id] = arr[i];
+            }
+            if (before === '[]') changed = true;
+          });
+        });
+      });
+      chain.then(function () { if (changed && !isBusy()) render(); });
+    });
+  }
+  function schedulePoll() {
+    if (pollTimer) clearTimeout(pollTimer);
+    pollTimer = setTimeout(function () { refreshSilently(); schedulePoll(); }, 15000);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) refreshSilently();
+  });
+
+  // ───────────── 시작 ─────────────
+  updateLen();
+  reload();
+  schedulePoll();
 })();
 </script>
-
 <!-- PWA 서비스 워커 등록 -->
 <script>
 (function () {
